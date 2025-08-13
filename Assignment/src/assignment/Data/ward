@@ -1,0 +1,15 @@
+W001|General Ward A|General|2|OPEN
+W002|ICU Ward 1|ICU|1|FULL
+W003|Maternity Ward|Private|3|OPEN
+W004|Surgical Ward B|General|2|CLOSED
+W005|Pediatric Ward|General|1|OPEN
+W006|Cardiology Ward|Specialist|2|FULL
+W007|Neurology Ward|Specialist|3|OPEN
+W008|Orthopedic Ward|General|2|CLOSED
+W009|Oncology Ward|Specialist|4|OPEN
+W010|Psychiatry Ward|General|5|FULL
+W011|Rehabilitation Ward|General|1|OPEN
+W012|Dermatology Ward|Specialist|3|OPEN
+W013|ENT Ward|Specialist|2|CLOSED
+W014|Gastroenterology Ward|Specialist|4|FULL
+W015|Respiratory Ward|Specialist|3|OPEN

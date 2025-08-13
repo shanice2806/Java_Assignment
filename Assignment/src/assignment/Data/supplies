@@ -1,0 +1,16 @@
+MED001|Paracetamol|Analgesic|tablet|500 mg|tablet|Severe liver disease|50
+MED002|Amoxicillin|Antibiotic|syrup|250 mg/5 mL|mL|Penicillin allergy|20
+MED003|Omeprazole|PPI|capsule|20 mg|capsule|Hypersensitivity to omeprazole|30
+MED004|Diclofenac|NSAID|tablet|50 mg|tablet|Peptic ulcer, late pregnancy|40
+MED005|Salbutamol|Bronchodilator|inhaler|100 mcg/puff|puff|Tachyarrhythmias|15
+MED006|Atorvastatin|Statin|tablet|10 mg|tablet|Active liver disease|25
+MED007|Cetirizine|Antihistamine|tablet|10 mg|tablet|Severe renal impairment (use caution)|35
+MED008|Metformin|Antidiabetic|tablet|500 mg|tablet|Severe renal impairment|30
+MED009|Lisinopril|ACE Inhibitor|tablet|10 mg|tablet|Pregnancy, history of angioedema|25
+MED010|Dextromethorphan|Antitussive|syrup|15 mg/5 mL|mL|MAOI use|20
+MED011|Fluconazole|Antifungal|capsule|150 mg|capsule|Liver disease (use caution)|15
+MED012|Loperamide|Antidiarrheal|capsule|2 mg|capsule|Acute dysentery, children <2 years|20
+MED013|Ondansetron|Antiemetic|tablet|4 mg|tablet|QT prolongation (use caution)|20
+MED014|Calcium Carbonate|Antacid|tablet|500 mg|tablet|Hypercalcemia|30
+MED015|Amlodipine|Antihypertensive|tablet|5 mg|tablet|Severe hypotension|25
+
