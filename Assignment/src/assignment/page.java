@@ -8,6 +8,8 @@ package assignment;
  *
  * @author ACER
  */
+import java.io.InputStream;
+import java.util.Scanner;
 import javax.swing.JOptionPane;
 public class page extends javax.swing.JFrame {
     
