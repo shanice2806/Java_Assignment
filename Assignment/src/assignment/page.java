@@ -216,16 +216,16 @@ public class page extends javax.swing.JFrame {
                         }
                     }
                         else if (role.equalsIgnoreCase("DOCTOR")) {
-                            DoctorPage myMain = new DoctorPage(name); //your jFrame name
+                            Admin_GUI myMain = new Admin_GUI(name); //Doctor jFrame name
                             myMain.setVisible(true);
                             myMain.setLocationRelativeTo(null);
                             this.dispose();
                             return;
                     }
                         else if (role.equalsIgnoreCase("PATIENT")) {
-                            Patientpage myMain = new Patientpage(name); //your jFrame name
+                            Admin_GUI myMain = new Admin_GUI(name); //Patient jFrame name
                             myMain.setVisible(true);
-                            Mymain.setLocationRelativeTo(null);
+                            myMain.setLocationRelativeTo(null);
                             this.dispose();
                             return;
                 }
