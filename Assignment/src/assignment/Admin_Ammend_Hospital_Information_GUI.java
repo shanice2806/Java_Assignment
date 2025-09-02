@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
+import javax.swing.*;
 
 /**
  *
@@ -17,6 +18,8 @@ public class Admin_Ammend_Hospital_Information_GUI extends javax.swing.JFrame {
      */
     public Admin_Ammend_Hospital_Information_GUI() {
         initComponents();
+    JLabel[] hospitalLabels = { lblVD, lblVH, lblVP, lblCD, lblCH, lblSP, lblSER, lblANN };
+    assignment.File_Handling.loadtolabels("assignment/Data/hospital_info", 8, hospitalLabels);
     }
 
     /**
@@ -307,59 +310,26 @@ public class Admin_Ammend_Hospital_Information_GUI extends javax.swing.JFrame {
     }//GEN-LAST:event_selectionActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
-        String choice = (String) selection.getSelectedItem();
-        openScreen(choice);
-        // TODO add your handling code here:
+    String choice = (String) selection.getSelectedItem();
+    Admin.openscreen(choice);
     }//GEN-LAST:event_btnEnterActionPerformed
 
-    private void openScreen(String choice) {
-       
-        switch (choice) {
-            case "Assistance":
-                new Admin_Assistance_GUI().setVisible(true);
-                break;
-            case "Manage Inventory":
-                new Admin_Manage_Inventory_GUI().setVisible(true);
-                break;
-            case "Stock Report":
-                new Admin_Stock_Report_GUI().setVisible(true);
-                break;
-            case "Hospital Information":
-                new Admin_Ammend_Hospital_Information_GUI().setVisible(true);
-                break;
-            case "Healthcare Program":
-                new Admin_Healthcare_Program_GUI().setVisible(true);
-                break;
-            case "Ward Bed":
-                new Admin_Ward_Bed_GUI().setVisible(true);
-                break;
-            case "Manage User":
-                new Admin_Manage_User_GUI().setVisible(true);
-                break;
-        }
-    }
     
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
-    Admin_GUI home = new Admin_GUI();
-    home.setVisible(true);
-    home.setLocationRelativeTo(null); // center on screen
-
-    // close current window
-    this.dispose();
+    Admin.home(this);
     }//GEN-LAST:event_btnHomeActionPerformed
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-    page login = new page();
-    login.setVisible(true);
-    login.setLocationRelativeTo(null); // center on screen
-
-    // close current window
-    this.dispose();   // TODO add your handling code here:
+    Admin.logout(this);
     }//GEN-LAST:event_btnLogOutActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-        // TODO add your handling code here:
+    Admin.openoncommand(this, new Admin_Ammend_Hospital_Information_2());
+    };
+
     }//GEN-LAST:event_btnEditActionPerformed
+
+
 
     /**
      * @param args the command line arguments

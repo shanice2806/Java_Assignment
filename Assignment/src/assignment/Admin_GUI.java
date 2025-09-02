@@ -167,54 +167,18 @@ public class Admin_GUI extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
     String choice = (String) selection.getSelectedItem();
-    openScreen(choice);
-    // TODO add your handling code here:
+    Admin.openscreen(choice);
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
-    Admin_GUI home = new Admin_GUI();
-    home.setVisible(true);
-    home.setLocationRelativeTo(null); // center on screen
-
-    // close current window
-    this.dispose();        // TODO add your handling code here:
+    Admin.home(this);
     }//GEN-LAST:event_btnHomeActionPerformed
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-    page login = new page();
-    login.setVisible(true);
-    login.setLocationRelativeTo(null); // center on screen
-
-    // close current window
-    this.dispose();   // TODO add your handling code here:
+    Admin.logout(this);
     }//GEN-LAST:event_btnLogOutActionPerformed
 
-     private void openScreen(String choice) {
-       
-        switch (choice) {
-            case "Assistance":
-                new Admin_Assistance_GUI().setVisible(true);
-                break;
-            case "Manage Inventory":
-                new Admin_Manage_Inventory_GUI().setVisible(true);
-                break;
-            case "Stock Report":
-                new Admin_Stock_Report_GUI().setVisible(true);
-                break;
-            case "Hospital Information":
-                new Admin_Ammend_Hospital_Information_GUI().setVisible(true);
-                break;
-            case "Healthcare Program":
-                new Admin_Healthcare_Program_GUI().setVisible(true);
-                break;
-            case "Ward Bed Availability":
-                new Admin_Ward_Bed_GUI().setVisible(true);
-                break;
-            case "Manage User":
-                new Admin_Manage_User_GUI().setVisible(true);
-                break;
-        }
-    }
+             
     /**
      * @param args the command line arguments
      */
