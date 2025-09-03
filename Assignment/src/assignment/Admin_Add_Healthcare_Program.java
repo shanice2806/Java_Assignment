@@ -234,7 +234,7 @@ public class Admin_Add_Healthcare_Program extends javax.swing.JFrame {
     String date   = File_Handling.standard(tfD.getText());
     String time   = File_Handling.standard(tfTime.getText());
     String venue  = File_Handling.standard(tfV.getText());
-    Str capStr = File_Handling.standard(tfC.getText());
+    String capStr = File_Handling.standard(tfC.getText());
 
     // 2) All fields required
     if (id.isEmpty() || title.isEmpty() || desc.isEmpty() ||
