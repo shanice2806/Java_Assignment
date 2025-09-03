@@ -42,6 +42,7 @@ public class page extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         userpassword = new javax.swing.JPasswordField();
         userid = new javax.swing.JTextField();
+        jButton3 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -69,7 +70,7 @@ public class page extends javax.swing.JFrame {
 
         jButton2.setBackground(new java.awt.Color(146, 173, 203));
         jButton2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jButton2.setText("guest");
+        jButton2.setText("Register");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton2ActionPerformed(evt);
@@ -129,20 +130,33 @@ public class page extends javax.swing.JFrame {
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(12, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(userid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel2))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(userid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(userpassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3))
-                .addContainerGap())
+                    .addComponent(jLabel3)
+                    .addComponent(userpassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 170, 230, 80));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 170, 230, 90));
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/d7693e0f3455324867ea8563f9b767ef.jpg"))); // NOI18N
+        jButton3.setBackground(new java.awt.Color(146, 173, 203));
+        jButton3.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
+        jButton3.setText("Back");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 13, -1, -1));
+
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/blur-hospital (1).jpg"))); // NOI18N
         jLabel4.setMaximumSize(new java.awt.Dimension(700, 400));
         jLabel4.setMinimumSize(new java.awt.Dimension(700, 400));
         jLabel4.setPreferredSize(new java.awt.Dimension(700, 400));
@@ -179,7 +193,7 @@ public class page extends javax.swing.JFrame {
         Uid = userid.getText();
         Upass = userpassword.getText();
         if(Uid.equals("")&& Upass.equals("")){
-            Guest_gui myMain = new Guest_gui();
+            Admin_Add_Patient myMain = new Admin_Add_Patient();
             myMain.setVisible(true);
             myMain.setLocationRelativeTo(null);
             this.hide();
@@ -208,8 +222,11 @@ public class page extends javax.swing.JFrame {
             try (Scanner input = new Scanner(is)) {
                 while (input.hasNextLine()) {
                     String line = input.nextLine().trim();
+                    
                     if (line.isEmpty() || line.startsWith("#")) ;
+                    
                     String[] parts = line.split("\\|");
+                    
                     if (parts.length >=4) {
                         String ID = parts[0].trim();
                         String name = parts[1].trim();
@@ -248,6 +265,16 @@ public class page extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error reading file: " + e.getMessage());
         }
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        guest_browse myMain = new guest_browse();
+    myMain.setLocationRelativeTo(null);
+    myMain.setVisible(true);
+
+   
+    this.dispose(); 
+// TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
     
     /**
      * @param args the command line arguments
@@ -278,6 +305,7 @@ public class page extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
