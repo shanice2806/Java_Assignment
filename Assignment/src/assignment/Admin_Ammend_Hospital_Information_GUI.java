@@ -63,7 +63,6 @@ public class Admin_Ammend_Hospital_Information_GUI extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(700, 400));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
-        jPanel1.setBounds(new java.awt.Rectangle(0, 0, 700, 400));
         jPanel1.setMaximumSize(new java.awt.Dimension(700, 400));
         jPanel1.setMinimumSize(new java.awt.Dimension(700, 400));
         jPanel1.setPreferredSize(new java.awt.Dimension(700, 400));

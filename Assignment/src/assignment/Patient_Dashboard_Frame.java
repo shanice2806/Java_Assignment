@@ -56,7 +56,6 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(700, 400));
         setResizable(false);
 
         jScrollPane1.setBackground(java.awt.SystemColor.activeCaption);
@@ -131,7 +130,6 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         P_Appointments_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Appointments_Button.setText("Appointments");
         P_Appointments_Button.setMaximumSize(new java.awt.Dimension(80, 35));
-        P_Appointments_Button.setMinimumSize(null);
         P_Appointments_Button.setPreferredSize(new java.awt.Dimension(80, 35));
         P_Appointments_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -144,7 +142,6 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         P_Payments_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Payments_Button.setText("Payments");
         P_Payments_Button.setMaximumSize(new java.awt.Dimension(80, 35));
-        P_Payments_Button.setMinimumSize(null);
         P_Payments_Button.setPreferredSize(new java.awt.Dimension(80, 35));
 
         P_Medical_Records_Button.setBackground(new java.awt.Color(146, 173, 203));
@@ -152,7 +149,6 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         P_Medical_Records_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Medical_Records_Button.setText("Medical Records");
         P_Medical_Records_Button.setMaximumSize(new java.awt.Dimension(80, 35));
-        P_Medical_Records_Button.setMinimumSize(null);
         P_Medical_Records_Button.setPreferredSize(new java.awt.Dimension(80, 35));
         P_Medical_Records_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -165,9 +161,9 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(11, 11, 11)
+                .addGap(17, 17, 17)
                 .addComponent(P_Profile_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(P_Appointments_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(P_Medical_Records_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -216,9 +212,9 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(12, 12, 12)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(P_Main_Content_Panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 244, Short.MAX_VALUE))
         );
