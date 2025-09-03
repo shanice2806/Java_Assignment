@@ -186,8 +186,8 @@ public class page extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 }
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        String Uid = userid.getText();
-        String Upass = userpassword.getText();
+        String Uid = userid.getText().trim();
+        String Upass = new String(userpassword.getPassword()).trim();
         
         if (Uid.isEmpty() || Upass.isEmpty()) {
     JOptionPane.showMessageDialog(this,
@@ -208,6 +208,7 @@ public class page extends javax.swing.JFrame {
             try (Scanner input = new Scanner(is)) {
                 while (input.hasNextLine()) {
                     String line = input.nextLine().trim();
+                    if (line.isEmpty() || line.startsWith("#")) ;
                     String[] parts = line.split("\\|");
                     if (parts.length >=4) {
                         String ID = parts[0].trim();
@@ -216,32 +217,26 @@ public class page extends javax.swing.JFrame {
                         String role = parts[3].trim();
 
                         if (ID.equals(Uid) && password.equals(Upass)) {
-                            
-                            if (role.equalsIgnoreCase("ADMIN")){
-                            Admin_GUI myMain = new Admin_GUI(name); //your jFrame name
-                            myMain.setVisible(true);
-                            myMain.setLocationRelativeTo(null);
-                            this.dispose();
-                            return;
+                            javax.swing.JFrame myMain;
+                                if (role.equalsIgnoreCase("ADMIN")) {
+                                    myMain = new Admin_GUI(name);
+                                } else if (role.equalsIgnoreCase("DOCTOR")) {
+                                    myMain = new register(); // your Doctor JFrame
+                                } else if (role.equalsIgnoreCase("PATIENT")) {
+                                    myMain = new Patient_Appointment_Panel(); // your Patient JFrame
+                                } else {
+                                    JOptionPane.showMessageDialog(this, "Unknown role: " + role);
+                                    return;
+                                }
+                      
+                                myMain.setVisible(true);
+                                myMain.setLocationRelativeTo(null);
+                                this.dispose();
+                                return; // success
                         }
                     }
-                        else if (role.equalsIgnoreCase("DOCTOR")) {
-                            register myMain = new register (); //Doctor jFrame name
-                            myMain.setVisible(true);
-                            myMain.setLocationRelativeTo(null);
-                            this.dispose();
-                            return;
-                    }
-                        else if (role.equalsIgnoreCase("PATIENT")) {
-                            Patient_Appointment_Panel myMain = new Patient_Appointment_Panel (); //Patient jFrame name
-                            myMain.setVisible(true);
-                            myMain.setLocationRelativeTo(null);
-                            this.dispose();
-                            return;
                 }
             }
-        }
-    }
             userid.setText("");
             userpassword.setText("");
             JOptionPane.showMessageDialog(this,
@@ -253,7 +248,7 @@ public class page extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error reading file: " + e.getMessage());
         }
     }//GEN-LAST:event_jButton1ActionPerformed
-
+    
     /**
      * @param args the command line arguments
      */
