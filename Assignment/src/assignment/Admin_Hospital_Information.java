@@ -19,12 +19,14 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
      */
     public Admin_Hospital_Information() {
         initComponents();
+        loadHospitalInfo();
     }
-    
     private void loadHospitalInfo() {
     JLabel[] hospitalLabels = { lblVD, lblVH, lblVP,lblCD, lblCH, lblSP, lblSER, lblANN };
-    File_Handling.loadtolabels("assignment.Data/hospital_info", 8, hospitalLabels);
+    File_Handling.loadtolabels("assignment/Data/hospital_info", 8, hospitalLabels);
 }
+
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -74,6 +76,11 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Times New Roman", 2, 20)); // NOI18N
 
         btnEdit.setText("EDIT");
+        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditActionPerformed(evt);
+            }
+        });
 
         jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel6.setText("Visiting Policies :");
@@ -282,6 +289,10 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
     private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_selectionActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+    Admin.openoncommand(this, new Admin_Amend_Hospital_Information());        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditActionPerformed
 
     /**
      * @param args the command line arguments
