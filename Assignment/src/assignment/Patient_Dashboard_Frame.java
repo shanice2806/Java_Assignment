@@ -69,11 +69,12 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
         jLabel2.setBackground(new java.awt.Color(146, 173, 203));
-        jLabel2.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(146, 173, 203));
         jLabel2.setText("Welcome ! (Patient Name)");
 
         P_Log_Out_Button.setBackground(new java.awt.Color(146, 173, 203));
+        P_Log_Out_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Log_Out_Button.setText("Log Out");
         P_Log_Out_Button.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         P_Log_Out_Button.addActionListener(new java.awt.event.ActionListener() {
