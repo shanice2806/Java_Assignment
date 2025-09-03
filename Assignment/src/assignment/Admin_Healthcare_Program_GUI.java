@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author SHANICEWONG
@@ -18,21 +18,24 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
     public Admin_Healthcare_Program_GUI() {
         initComponents();
         loadProgramTable(); 
+        
     }
     
     private void loadProgramTable() {
-    // Show only the columns you want in the GUI: ID, Title, Date, Time, Venue
-    String[] headers   = { "Program ID", "Program Title", "Date", "Time", "Venue" };
-    int[] colsToShow   = { 0, 1, 3, 4, 5 };  // from program file: 0=id,1=title,2=desc,3=date,4=time,5=venue,6=capacity,7=available
+    // Columns you want to show in the JTable
+    String[] headers = { "Program ID", "Program Title", "Date", "Time", "Venue" };
+    // Indexes in the program file (programID|title|desc|date|time|venue|capacity|available)
+    int[] colsToShow = { 0, 1, 3, 4, 5 };
 
-    File_Handling.loadTable(
-        "assignment/Data/program",   // use "program.txt" here if your file has .txt extension
-        8,                           // expected total columns in the file
-        tblProgram,                  // <-- your JTable variable (e.g., jTable1)
-        headers,
-        colsToShow
-    );
+    // IMPORTANT: pass just "program" so it maps to src/assignment/Data/program
+    File_Handling.loadTable("program", 8, tblProgram, headers, colsToShow);
+
+    // (optional) nice-to-haves
+    tblProgram.setAutoCreateRowSorter(true);   // allow clicking headers to sort
+    tblProgram.setRowHeight(24);
 }
+    
+  
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,13 +51,13 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         selection = new javax.swing.JComboBox<>();
         btnEnter = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnHome = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblProgram = new javax.swing.JTable();
         btnAdd = new javax.swing.JButton();
         btnEdit = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
 
         jToggleButton1.setText("jToggleButton1");
 
@@ -87,19 +90,19 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
             }
         });
 
-        jButton4.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        jButton4.setText(" 🏠");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
+        btnHome.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        btnHome.setText(" 🏠");
+        btnHome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
+                btnHomeActionPerformed(evt);
             }
         });
 
-        jButton3.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        jButton3.setText("➜]");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        btnLogout.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        btnLogout.setText("➜]");
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                btnLogoutActionPerformed(evt);
             }
         });
 
@@ -130,7 +133,12 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
             }
         });
 
-        jButton6.setText("DELETE");
+        btnDelete.setText("DELETE");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -145,9 +153,9 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
@@ -156,7 +164,7 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                 .addGap(49, 49, 49)
                 .addComponent(btnEdit)
                 .addGap(45, 45, 45)
-                .addComponent(jButton6)
+                .addComponent(btnDelete)
                 .addGap(200, 200, 200))
         );
         jPanel1Layout.setVerticalGroup(
@@ -166,8 +174,8 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
@@ -176,7 +184,7 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAdd)
                     .addComponent(btnEdit)
-                    .addComponent(jButton6))
+                    .addComponent(btnDelete))
                 .addContainerGap())
         );
 
@@ -204,13 +212,13 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+    private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
+    Admin.home(this);        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHomeActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+    Admin.logOut(this);    // TODO add your handling code here:
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
     Admin.openOnCommand(this, new Admin_Add_Healthcare_Program());    // TODO add your handling code here:
@@ -219,6 +227,65 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
     Admin.openOnCommand(this, new Admin_Edit_Healthcare_Program());        // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    int viewRow = tblProgram.getSelectedRow();
+    if (viewRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a program to delete.");
+        return;
+    }      
+    int modelRow = tblProgram.convertRowIndexToModel(viewRow);
+    String programId = String.valueOf(tblProgram.getModel().getValueAt(modelRow, 0)).trim();
+
+    int ok = JOptionPane.showConfirmDialog(
+            this,
+            "Delete program " + programId + "?\nAll registrations for this program will also be removed.",
+            "Confirm Delete",
+            JOptionPane.YES_NO_OPTION
+    );
+    if (ok != JOptionPane.YES_OPTION) return;
+
+    String[][] prog = File_Handling.read("program", 8);
+    java.util.List<String[]> keptProg = new java.util.ArrayList<>();
+    boolean removedProgram = false;
+
+    for (String[] row : prog) {
+        if (row == null || row.length == 0) continue;
+        String id = (row[0] == null) ? "" : row[0].trim();
+        if (programId.equalsIgnoreCase(id)) {
+            removedProgram = true;          // skip this row (deletes it)
+            continue;
+        }
+        
+    if (row.length < 8) row = java.util.Arrays.copyOf(row, 8);
+        keptProg.add(row);
+    }
+
+    if (!removedProgram) {
+        JOptionPane.showMessageDialog(this, "Program not found or already deleted.");
+        return;
+    }
+    File_Handling.overwrite("program", keptProg.toArray(new String[keptProg.size()][8]));
+
+    // 4) Delete matching registrations (programID|patientID|registrationDate|pax)
+    String[][] regs = File_Handling.read("program_registration", 4);
+    java.util.List<String[]> keptRegs = new java.util.ArrayList<>();
+
+    for (String[] r : regs) {
+        if (r == null || r.length == 0) continue;
+        String rid = (r[0] == null) ? "" : r[0].trim();
+        if (programId.equalsIgnoreCase(rid)) continue;  // drop all regs for this program
+        if (r.length < 4) r = java.util.Arrays.copyOf(r, 4);
+        keptRegs.add(r);
+    }
+    File_Handling.overwrite("program_registration", keptRegs.toArray(new String[keptRegs.size()][4]));
+
+    // 5) UI
+    javax.swing.JOptionPane.showMessageDialog(this, "Program " + programId + " and its registrations were deleted.");
+    loadProgramTable();                 // re-read file and repopulate JTable
+    tblProgram.clearSelection();    
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
      * @param args the command line arguments
@@ -247,11 +314,11 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnEnter;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton6;
+    private javax.swing.JButton btnHome;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;

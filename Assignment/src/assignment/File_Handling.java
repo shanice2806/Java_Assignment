@@ -146,8 +146,16 @@ public final class File_Handling {
         }
         table.setModel(model);
     }
-}
+        
+        //
+    public static String standard (String s) {
+    if (s == null) return "";
+    String v = s.replaceFirst("^\\s+", "");  // remove leading spaces only
+    return v.replace("|", "/");
 
+    }
+}
+   
 
 
 
