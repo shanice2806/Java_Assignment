@@ -10,6 +10,8 @@ import java.util.Arrays;
 import java.util.Scanner;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -72,4 +74,32 @@ public final class File_Handling {
             for (JLabel lbl : labels) lbl.setText("N/A");
         }
     }
+    
+    //Load Data into Tables 
+public static void loadTable(String resourcePath,
+                             int expectedCols,
+                             JTable table,
+                             String[] headers,
+                             int[] colsToShow) {
+    String[][] data = read(resourcePath, expectedCols);  // your read(...) already splits by "|"
+
+    DefaultTableModel model = new DefaultTableModel(headers, 0) {
+        @Override public boolean isCellEditable(int r, int c) { return false; }
+    };
+
+    for (String[] row : data) {
+        // skip empty/short rows safely
+        if (row == null || row.length == 0) continue;
+
+        Object[] display = new Object[colsToShow.length];
+        for (int i = 0; i < colsToShow.length; i++) {
+            int idx = colsToShow[i];
+            display[i] = (idx < row.length) ? row[idx] : "";
+        }
+        model.addRow(display);
+    }
+    table.setModel(model);
 }
+
+}
+

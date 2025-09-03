@@ -53,7 +53,9 @@ public class Admin_GUI extends javax.swing.JFrame {
         AdminPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         AdminPanel.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
         AdminPanel.setMaximumSize(new java.awt.Dimension(700, 400));
+        AdminPanel.setMixingCutoutShape(null);
         AdminPanel.setRequestFocusEnabled(false);
+        AdminPanel.setSize(new java.awt.Dimension(700, 400));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
