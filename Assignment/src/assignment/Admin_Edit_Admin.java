@@ -53,7 +53,6 @@ public class Admin_Edit_Admin extends javax.swing.JFrame {
         setBounds(new java.awt.Rectangle(0, 25, 700, 400));
         setMaximumSize(new java.awt.Dimension(700, 400));
         setMinimumSize(new java.awt.Dimension(700, 400));
-        setPreferredSize(new java.awt.Dimension(700, 400));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
