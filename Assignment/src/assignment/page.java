@@ -188,6 +188,15 @@ public class page extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         String Uid = userid.getText();
         String Upass = userpassword.getText();
+        
+        if (Uid.isEmpty() || Upass.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+        "User ID and Password cannot be empty.",
+        "Login",
+        JOptionPane.WARNING_MESSAGE);
+    return;
+}
+        
         try {
             InputStream is = getClass().getResourceAsStream("/assignment/Data/user");
 
@@ -207,6 +216,7 @@ public class page extends javax.swing.JFrame {
                         String role = parts[3].trim();
 
                         if (ID.equals(Uid) && password.equals(Upass)) {
+                            
                             if (role.equalsIgnoreCase("ADMIN")){
                             Admin_GUI myMain = new Admin_GUI(name); //your jFrame name
                             myMain.setVisible(true);
@@ -216,14 +226,14 @@ public class page extends javax.swing.JFrame {
                         }
                     }
                         else if (role.equalsIgnoreCase("DOCTOR")) {
-                            Admin_GUI myMain = new Admin_GUI(name); //Doctor jFrame name
+                            register myMain = new register (); //Doctor jFrame name
                             myMain.setVisible(true);
                             myMain.setLocationRelativeTo(null);
                             this.dispose();
                             return;
                     }
                         else if (role.equalsIgnoreCase("PATIENT")) {
-                            Admin_GUI myMain = new Admin_GUI(name); //Patient jFrame name
+                            Patient_Appointment_Panel myMain = new Patient_Appointment_Panel (); //Patient jFrame name
                             myMain.setVisible(true);
                             myMain.setLocationRelativeTo(null);
                             this.dispose();
@@ -243,7 +253,7 @@ public class page extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error reading file: " + e.getMessage());
         }
     }//GEN-LAST:event_jButton1ActionPerformed
-       
+
     /**
      * @param args the command line arguments
      */
