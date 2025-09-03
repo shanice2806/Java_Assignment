@@ -1,6 +1,5 @@
-D001|U003|John Smith|Pulmonology|0123456789|john.smith@example.com|123456711|15-02-2016
-D002|U004|Sarah Lee|Cardiology|0134567890|sarah.lee@example.com|201400207|01-09-2015
-D003|U005|Jackson Wang|Endocrinology|0145678901|jackson.wang@example.com|201700399|20-07-2017
-D004|U006|Emily Chen|General Medicine|0112345678|emily.chen@example.com|201800405|05-03-2018
-D005|U007|Daniel Lim|Nutrition|0156789012|daniel.lim@example.com|201900556|12-11-2019
-D006|U021|sdfsdf|sdfsdf|sdfsdf|sdfdsf|sdfsdfsd|dsfsf
+D001|Dr. Lim|0172251234|Pulmonology|
+D002|Dr. Tan|0165443216|Cardiology|
+D003|Dr. Kumar|0187654321|Endocrinology|
+D004|Dr. Wong|0176018112|General Medicine|
+D005|Dr. Lee|0196671558|Nutrition|

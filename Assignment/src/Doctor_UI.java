@@ -4,13 +4,16 @@
  */
 package assignment;
 
+
 /**
  *
  * @author Amirul
  */
 public class Doctor_UI extends javax.swing.JFrame {
+   
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_UI.class.getName());
+    
 
     /**
      * Creates new form Doctor_UI
@@ -100,14 +103,14 @@ public class Doctor_UI extends javax.swing.JFrame {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         LblDocUI.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
-        LblDocUI.setText("DOCTOR UI");
-        jPanel1.add(LblDocUI, new org.netbeans.lib.awtextra.AbsoluteConstraints(269, 6, -1, 43));
+        LblDocUI.setText(" Welcome Doctor Xx");
+        jPanel1.add(LblDocUI, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, -1, 43));
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 164, -1, -1));
         jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 216, -1, -1));
         jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(251, 429, -1, -1));
 
         LblNoti.setText("Notifications");
-        jPanel1.add(LblNoti, new org.netbeans.lib.awtextra.AbsoluteConstraints(442, 22, -1, -1));
+        jPanel1.add(LblNoti, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 20, -1, -1));
 
         BtnCreateRep.setText("Create Report");
         BtnCreateRep.addActionListener(new java.awt.event.ActionListener() {
@@ -178,7 +181,7 @@ public class Doctor_UI extends javax.swing.JFrame {
 
         jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\Amirul\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\APU DI\\APU DI SEM 3\\Object Oriented Programming\\Stock Pictures\\Untitled design.png")); // NOI18N
         jLabel5.setText("jLabel5");
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 70, 270, 370));
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 60, 270, 370));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

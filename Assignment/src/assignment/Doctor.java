@@ -3,11 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package assignment;
+import javax.swing.SwingUtilities;
 
-/**
- *
- * @author SHANICEWONG
- */
 public class Doctor {
-    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new Doctor_UI().setVisible(true));
+    }
 }
+
+    
+
