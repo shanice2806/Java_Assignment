@@ -53,7 +53,9 @@ public class Admin_GUI extends javax.swing.JFrame {
         AdminPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         AdminPanel.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
         AdminPanel.setMaximumSize(new java.awt.Dimension(700, 400));
+        AdminPanel.setMixingCutoutShape(null);
         AdminPanel.setRequestFocusEnabled(false);
+        AdminPanel.setSize(new java.awt.Dimension(700, 400));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -165,7 +167,7 @@ public class Admin_GUI extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
     String choice = (String) selection.getSelectedItem();
-    Admin.openscreen(choice);
+    Admin.openScreen(choice);
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
@@ -173,7 +175,7 @@ public class Admin_GUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnHomeActionPerformed
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-    Admin.logout(this);
+    Admin.logOut(this);
     }//GEN-LAST:event_btnLogOutActionPerformed
 
              

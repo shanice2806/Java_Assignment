@@ -22,8 +22,10 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
         loadHospitalInfo();
     }
     private void loadHospitalInfo() {
-    JLabel[] hospitalLabels = { lblVD, lblVH, lblVP,lblCD, lblCH, lblSP, lblSER, lblANN };
-    File_Handling.loadtolabels("assignment/Data/hospital_info", 8, hospitalLabels);
+    JLabel[] hospitalLabels = { lblVD, lblVH, lblVP, lblCD, lblCH, lblSP, lblSER, lblANN };
+
+    File_Handling.loadToLabels("hospital_info", 8, hospitalLabels);
+
 }
 
     
@@ -265,16 +267,14 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-        Admin.logout(this);
+        Admin.logOut(this);
     }//GEN-LAST:event_btnLogOutActionPerformed
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
@@ -283,7 +283,7 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openscreen(choice);
+        Admin.openScreen(choice);
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
@@ -291,7 +291,7 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
     }//GEN-LAST:event_selectionActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-    Admin.openoncommand(this, new Admin_Amend_Hospital_Information());        // TODO add your handling code here:
+    Admin.openOnCommand(this, new Admin_Amend_Hospital_Information());        // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 
     /**

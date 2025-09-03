@@ -4,8 +4,12 @@
  */
 package assignment;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
@@ -21,67 +25,94 @@ import javax.swing.table.DefaultTableModel;
 public final class File_Handling {
     private File_Handling() {}
 
+// Get file directly from src/assignment/Data
     public static File resolveDataFile(String name) {
-    String base = System.getProperty("user.dir"); // your project root when running in NetBeans
-    File f = new File(
-        new File(
-            new File(
-                new File(base, "src"),
-            "assignment"),
-        "Data"),
-        name
-    );
-    // Ensure the folder exists (no-op if it already does)
-    File parent = f.getParentFile();
-    if (parent != null) parent.mkdirs();
-    return f;
-}
-    
-    
-    // Read File
+        String base = System.getProperty("user.dir"); // project root
+        return new File(base + "/src/assignment/Data/" + name);
+    }
+
+    /* ---------------- READ ---------------- */
     public static String[][] read(String name, int cols) {
-    File f = resolveDataFile(name);  // <-- points to src/assignment/Data/name
-    ArrayList<String[]> rows = new ArrayList<>();
-    try (Scanner sc = new Scanner(f)) {
-        while (sc.hasNextLine()) {
-            String line = sc.nextLine().trim();
-            if (line.isEmpty()) continue;
-            String[] c = line.split("\\|", -1);
-            if (c.length < cols) c = Arrays.copyOf(c, cols);
-            rows.add(c);
-        }
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null,
-            "File not found: " + f.getAbsolutePath(),
-            "File Error", JOptionPane.ERROR_MESSAGE);
-    }
-    return rows.toArray(new String[rows.size()][cols]);
-}
-
-
-    //overwrite
-    public static void overwriteWithPipe(String resourcePath, String[][] table) {
-    try {
-        java.net.URL url = File_Handling.class.getClassLoader().getResource(resourcePath);
-        if (url == null) throw new Exception("Resource not found: " + resourcePath);
-        java.io.File file = new java.io.File(url.toURI());
-
-        try (java.io.PrintWriter out = new java.io.PrintWriter(new java.io.FileWriter(file))) {
-            for (String[] row : table) {
-                out.println(String.join("|", row));
+        File f = resolveDataFile(name);
+        ArrayList<String[]> rows = new ArrayList<>();
+        try (Scanner sc = new Scanner(f)) {
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim();
+                if (line.isEmpty()) continue;
+                String[] c = line.split("\\|", -1);
+                if (c.length < cols) c = Arrays.copyOf(c, cols);
+                rows.add(c);
             }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null,
+                    "File not found: " + f.getAbsolutePath(),
+                    "File Error", JOptionPane.ERROR_MESSAGE);
         }
-    } catch (Exception e) {
-        e.printStackTrace();
-        javax.swing.JOptionPane.showMessageDialog(null, 
-            "Error updating file: " + resourcePath, 
-            "File Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return rows.toArray(new String[rows.size()][cols]);
     }
-}
+    
+     public static void append(String name, String[] row) {
+        File f = resolveDataFile(name);
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(f, true))) {
+            bw.write(String.join("|", row));
+            bw.newLine();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Error writing to: " + f.getAbsolutePath(),
+                    "File Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+     
+      /* ---------------- OVERWRITE ---------------- */
+    public static void overwrite(String name, String[][] table) {
+        File f = resolveDataFile(name);
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(f, false))) {
+            for (String[] row : table) {
+                bw.write(String.join("|", row));
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Error updating: " + f.getAbsolutePath(),
+                    "File Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+     
 
-    // Load Data into Labels
-    public static void loadtolabels(String resourcePath, int expectedCols, JLabel[] labels) {
-        String[][] data = read(resourcePath, expectedCols);
+    
+     /* ---------------- DELETE by ID ---------------- */
+    public static boolean deleteById(String name, String id) {
+        File src = resolveDataFile(name);
+        File tmp = new File(src.getAbsolutePath() + ".tmp");
+        boolean deleted = false;
+
+        try (Scanner sc = new Scanner(src);
+             PrintWriter out = new PrintWriter(new FileWriter(tmp))) {
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim();
+                if (line.isEmpty()) continue;
+                String first = line.split("\\|", -1)[0].trim();
+                if (first.equalsIgnoreCase(id)) {
+                    deleted = true; // skip this line
+                    continue;
+                }
+                out.println(line);
+            }
+        } catch (IOException e) {
+            return false;
+        }
+
+        if (deleted) {
+            if (src.delete()) tmp.renameTo(src);
+        } else {
+            tmp.delete();
+        }
+        return deleted;
+    }
+
+    /* ---------------- LOAD INTO LABELS ---------------- */
+    public static void loadToLabels(String name, int expectedCols, JLabel[] labels) {
+        String[][] data = read(name, expectedCols);
         if (data.length > 0) {
             String[] row = data[0];
             for (int i = 0; i < labels.length && i < row.length; i++) {
@@ -91,32 +122,32 @@ public final class File_Handling {
             for (JLabel lbl : labels) lbl.setText("N/A");
         }
     }
-    
-    //Load Data into Tables 
-    public static void loadTable(String resourcePath,
-                             int expectedCols,
-                             JTable table,
-                             String[] headers,
-                             int[] colsToShow) {
-    String[][] data = read(resourcePath, expectedCols);  // your read(...) already splits by "|"
 
-    DefaultTableModel model = new DefaultTableModel(headers, 0) {
-        @Override public boolean isCellEditable(int r, int c) { return false; }
-    };
+    /* ---------------- LOAD INTO TABLE ---------------- */
+    public static void loadTable(String name,
+                                 int expectedCols,
+                                 JTable table,
+                                 String[] headers,
+                                 int[] colsToShow) {
+        String[][] data = read(name, expectedCols);
 
-    for (String[] row : data) {
-        // skip empty/short rows safely
-        if (row == null || row.length == 0) continue;
+        DefaultTableModel model = new DefaultTableModel(headers, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
 
-        Object[] display = new Object[colsToShow.length];
-        for (int i = 0; i < colsToShow.length; i++) {
-            int idx = colsToShow[i];
-            display[i] = (idx < row.length) ? row[idx] : "";
+        for (String[] row : data) {
+            if (row == null || row.length == 0) continue;
+            Object[] display = new Object[colsToShow.length];
+            for (int i = 0; i < colsToShow.length; i++) {
+                int idx = colsToShow[i];
+                display[i] = (idx >= 0 && idx < row.length) ? row[idx] : "";
+            }
+            model.addRow(display);
         }
-        model.addRow(display);
+        table.setModel(model);
     }
-    table.setModel(model);
 }
 
-}
+
+
 

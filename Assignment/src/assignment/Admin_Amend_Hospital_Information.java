@@ -220,33 +220,37 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
     }//GEN-LAST:event_tfVDActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
-    Admin.openoncommand(this, new Admin_Hospital_Information());        // TODO add your handling code here:
+    Admin.openOnCommand(this, new Admin_Hospital_Information());        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-      String[][] data = File_Handling.read("assignment/Data/hospital_info", 8);
+        // 1) Read current row from the ORIGINAL txt file
+    String[][] data = File_Handling.read("hospital_info", 8);
     if (data.length == 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "No hospital info found to update.");
-        return;
+        // if file is empty, create one empty row of 8 columns
+        data = new String[][] { new String[8] };
     }
+    String[] row = data[0];
 
-    String[] row = data[0]; // existing hospital info
+    // 2) Replace only when user actually typed something (ignore leading spaces)
+    //    Also protect the file format: replace any '|' the user typed.
+    row[0] = Admin.editOrKeep(row[0], tfVD);   // Visiting Days
+    row[1] = Admin.editOrKeep(row[1], tfVH);   // Visiting Hours
+    row[2] = Admin.editOrKeep(row[2], tfVP);   // Visitor Policy
+    row[3] = Admin.editOrKeep(row[3], tfCD);   // Consultation Days
+    row[4] = Admin.editOrKeep(row[4], tfCH);   // Consultation Hours
+    row[5] = Admin.editOrKeep(row[5], tfSP);   // Specialities
+    row[6] = Admin.editOrKeep(row[6], tfSER);  // Services
+    row[7] = Admin.editOrKeep(row[7], tfANN);  // Announcement
 
-    // Replace only if field has input (trim to remove accidental spaces)
-    if (!tfVD.getText().trim().isEmpty()) row[0] = tfVD.getText().trim();
-    if (!tfVH.getText().trim().isEmpty()) row[1] = tfVH.getText().trim();
-    if (!tfVP.getText().trim().isEmpty()) row[2] = tfVP.getText().trim();
-    if (!tfCD.getText().trim().isEmpty()) row[3] = tfCD.getText().trim();
-    if (!tfCH.getText().trim().isEmpty()) row[4] = tfCH.getText().trim();
-    if (!tfSP.getText().trim().isEmpty()) row[5] = tfSP.getText().trim();
-    if (!tfSER.getText().trim().isEmpty()) row[6] = tfSER.getText().trim();
-    if (!tfANN.getText().trim().isEmpty()) row[7] = tfANN.getText().trim();
+    // 3) Overwrite the file with the updated single row
+    File_Handling.overwrite("hospital_info", new String[][] { row });
 
-    // Overwrite the file with the updated single row
-    String[][] newTable = { row };
-    File_Handling.overwriteWithPipe("assignment/Data/hospital_info", newTable);
+    // 4) Inform user + clear all fields so they can type new changes right away
+    javax.swing.JOptionPane.showMessageDialog(this, "Hospital info updated successfully!");
+    Admin.clearField(tfVD, tfVH, tfVP, tfCD, tfCH, tfSP, tfSER, tfANN);
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Hospital info updated successfully!");       // TODO add your handling code here:
+       // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 
     /**

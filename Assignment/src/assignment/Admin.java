@@ -4,6 +4,7 @@
  */
 package assignment;
 import javax.swing.JFrame;
+import javax.swing.text.JTextComponent;
 /**
  *
  * @author SHANICEWONG
@@ -19,7 +20,7 @@ public final class Admin {
     }
 
     //LOG OUT
-    public static void logout(JFrame currentFrame) {
+    public static void logOut(JFrame currentFrame) {
         page login = new page();
         login.setVisible(true);
         login.setLocationRelativeTo(null); 
@@ -27,7 +28,7 @@ public final class Admin {
     }
 
     //OPEN SCREEN
-    public static void openscreen(String choice) {
+    public static void openScreen(String choice) {
         switch (choice) {
             case "Assistance":
                 new Admin_Assistance_GUI().setVisible(true);
@@ -55,13 +56,31 @@ public final class Admin {
 
     
     //OPEN SCREEN (Button)
-    public static void openoncommand(JFrame currentFrame, JFrame targetFrame) {
+    public static void openOnCommand(JFrame currentFrame, JFrame targetFrame) {
         targetFrame.setVisible(true);
         targetFrame.setLocationRelativeTo(null);
         if (currentFrame != null) {
             currentFrame.dispose(); 
         }
     }
-
+    
+    //ClearField
+    public static void clearField(JTextComponent... fields) {
+        if (fields == null) return;
+        for (JTextComponent f : fields) if (f != null) f.setText("");
+    }
+    
+    //Keep Existing Value unless got Input
+    public static String editOrKeep(String current, JTextComponent field) {
+        if (field == null) return current;
+        String v = field.getText();
+        if (v == null) return current;
+        v = v.replaceFirst("^\\s+", "");   // left-trim only
+        v = v.replace("|", "/");           // don't break pipe-separated files
+        return v.isEmpty() ? current : v;
+    }
 }
+
+    
+
 
