@@ -43,7 +43,7 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         tfANN = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        tfCT = new javax.swing.JTextField();
+        tfCH = new javax.swing.JTextField();
         tfVH = new javax.swing.JTextField();
         tfSP = new javax.swing.JTextField();
         tfSER = new javax.swing.JTextField();
@@ -70,6 +70,11 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
         });
 
         btnEdit.setText("EDIT");
+        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditActionPerformed(evt);
+            }
+        });
 
         jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel6.setText("Visiting Policies :");
@@ -78,7 +83,7 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
         jLabel7.setText("Consultation Days :");
 
         jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
-        jLabel8.setText("Consultation Time :");
+        jLabel8.setText("Consultation Hours :");
 
         jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel9.setText("Specialities :");
@@ -117,7 +122,7 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
                         .addComponent(btnCancel)
                         .addGap(18, 18, 18)
                         .addComponent(btnEdit)))
-                .addContainerGap(32, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(43, 43, 43)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -138,7 +143,7 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(tfVD, javax.swing.GroupLayout.PREFERRED_SIZE, 444, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(tfVH, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(tfCT, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(tfCH, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(tfSP, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(tfSER, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
@@ -176,7 +181,7 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(tfCT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(tfCH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
@@ -217,6 +222,32 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
     Admin.openoncommand(this, new Admin_Hospital_Information());        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+      String[][] data = File_Handling.read("assignment/Data/hospital_info", 8);
+    if (data.length == 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "No hospital info found to update.");
+        return;
+    }
+
+    String[] row = data[0]; // existing hospital info
+
+    // Replace only if field has input (trim to remove accidental spaces)
+    if (!tfVD.getText().trim().isEmpty()) row[0] = tfVD.getText().trim();
+    if (!tfVH.getText().trim().isEmpty()) row[1] = tfVH.getText().trim();
+    if (!tfVP.getText().trim().isEmpty()) row[2] = tfVP.getText().trim();
+    if (!tfCD.getText().trim().isEmpty()) row[3] = tfCD.getText().trim();
+    if (!tfCH.getText().trim().isEmpty()) row[4] = tfCH.getText().trim();
+    if (!tfSP.getText().trim().isEmpty()) row[5] = tfSP.getText().trim();
+    if (!tfSER.getText().trim().isEmpty()) row[6] = tfSER.getText().trim();
+    if (!tfANN.getText().trim().isEmpty()) row[7] = tfANN.getText().trim();
+
+    // Overwrite the file with the updated single row
+    String[][] newTable = { row };
+    File_Handling.overwriteWithPipe("assignment/Data/hospital_info", newTable);
+
+    javax.swing.JOptionPane.showMessageDialog(this, "Hospital info updated successfully!");       // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditActionPerformed
 
     /**
      * @param args the command line arguments
@@ -259,7 +290,7 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField tfANN;
     private javax.swing.JTextField tfCD;
-    private javax.swing.JTextField tfCT;
+    private javax.swing.JTextField tfCH;
     private javax.swing.JTextField tfSER;
     private javax.swing.JTextField tfSP;
     private javax.swing.JTextField tfVD;

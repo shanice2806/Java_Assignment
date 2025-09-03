@@ -67,7 +67,7 @@
                           <Component id="btnEdit" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace pref="32" max="32767" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
               </Group>
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
@@ -91,7 +91,7 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="tfVD" min="-2" pref="444" max="-2" attributes="0"/>
                               <Component id="tfVH" min="-2" pref="443" max="-2" attributes="0"/>
-                              <Component id="tfCT" min="-2" pref="443" max="-2" attributes="0"/>
+                              <Component id="tfCH" min="-2" pref="443" max="-2" attributes="0"/>
                               <Component id="tfSP" min="-2" pref="443" max="-2" attributes="0"/>
                               <Component id="tfSER" min="-2" pref="443" max="-2" attributes="0"/>
                               <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
@@ -142,7 +142,7 @@
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="tfCT" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="tfCH" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -197,6 +197,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="EDIT"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel6">
           <Properties>
@@ -219,7 +222,7 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Times New Roman" size="15" style="0"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Consultation Time :"/>
+            <Property name="text" type="java.lang.String" value="Consultation Hours :"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel9">
@@ -263,7 +266,7 @@
             <Property name="text" type="java.lang.String" value="Visiting Hours :"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="tfCT">
+        <Component class="javax.swing.JTextField" name="tfCH">
         </Component>
         <Component class="javax.swing.JTextField" name="tfVH">
         </Component>
