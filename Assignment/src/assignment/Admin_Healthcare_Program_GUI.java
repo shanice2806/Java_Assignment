@@ -17,7 +17,22 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
      */
     public Admin_Healthcare_Program_GUI() {
         initComponents();
+        loadProgramTable(); 
     }
+    
+    private void loadProgramTable() {
+    // Show only the columns you want in the GUI: ID, Title, Date, Time, Venue
+    String[] headers   = { "Program ID", "Program Title", "Date", "Time", "Venue" };
+    int[] colsToShow   = { 0, 1, 3, 4, 5 };  // from program file: 0=id,1=title,2=desc,3=date,4=time,5=venue,6=capacity,7=available
+
+    File_Handling.loadTable(
+        "assignment/Data/program",   // use "program.txt" here if your file has .txt extension
+        8,                           // expected total columns in the file
+        tblProgram,                  // <-- your JTable variable (e.g., jTable1)
+        headers,
+        colsToShow
+    );
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,9 +51,9 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        tblProgram = new javax.swing.JTable();
+        btnAdd = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
 
         jToggleButton1.setText("jToggleButton1");
@@ -88,7 +103,7 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
             }
         });
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblProgram.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -99,16 +114,21 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                 "Program ID", "Program Title", "Date", "Time", "Venue"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblProgram);
 
-        jButton1.setText("ADD");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnAdd.setText("ADD");
+        btnAdd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnAddActionPerformed(evt);
             }
         });
 
-        jButton5.setText("EDIT");
+        btnEdit.setText("EDIT");
+        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditActionPerformed(evt);
+            }
+        });
 
         jButton6.setText("DELETE");
 
@@ -132,9 +152,9 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(203, Short.MAX_VALUE)
-                .addComponent(jButton1)
+                .addComponent(btnAdd)
                 .addGap(49, 49, 49)
-                .addComponent(jButton5)
+                .addComponent(btnEdit)
                 .addGap(45, 45, 45)
                 .addComponent(jButton6)
                 .addGap(200, 200, 200))
@@ -154,8 +174,8 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton5)
+                    .addComponent(btnAdd)
+                    .addComponent(btnEdit)
                     .addComponent(jButton6))
                 .addContainerGap())
         );
@@ -192,9 +212,13 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+    Admin.openoncommand(this, new Admin_Add_Healthcare_Program());    // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+    Admin.openoncommand(this, new Admin_Edit_Healthcare_Program);        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditActionPerformed
 
     /**
      * @param args the command line arguments
@@ -222,17 +246,17 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnEnter;
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JComboBox<String> selection;
+    private javax.swing.JTable tblProgram;
     // End of variables declaration//GEN-END:variables
 }

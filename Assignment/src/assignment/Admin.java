@@ -39,7 +39,7 @@ public final class Admin {
                 new Admin_Stock_Report_GUI().setVisible(true);
                 break;
             case "Hospital Information":
-                new Admin_Ammend_Hospital_Information_GUI().setVisible(true);
+                new Admin_Hospital_Information().setVisible(true);
                 break;
             case "Healthcare Program":
                 new Admin_Healthcare_Program_GUI().setVisible(true);
