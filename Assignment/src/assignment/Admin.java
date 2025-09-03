@@ -3,7 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package assignment;
+import java.awt.Component;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.TableModel;
 import javax.swing.text.JTextComponent;
 /**
  *
@@ -49,7 +58,7 @@ public final class Admin {
                 new Admin_Ward_Bed_GUI().setVisible(true);
                 break;
             case "Manage User":
-                new Admin_Manage_User_GUI().setVisible(true);
+                new Admin_Manage_User().setVisible(true);
                 break;
         }
     }
@@ -79,6 +88,95 @@ public final class Admin {
         v = v.replace("|", "/");           // don't break pipe-separated files
         return v.isEmpty() ? current : v;
     }
+    
+    //Delete from Table
+
+    public static Set<String> selectedKeys(JTable table, int keyColumnInView) {
+    Set<String> keys = new LinkedHashSet<>();
+    int[] sel = table.getSelectedRows();
+    if (sel == null) return keys;
+
+    TableModel model = table.getModel();
+    for (int viewRow : sel) {
+        int modelRow = table.convertRowIndexToModel(viewRow);
+        Object val = model.getValueAt(modelRow, keyColumnInView);
+        if (val != null) keys.add(val.toString().trim());
+    }
+    return keys;
+}
+
+private static boolean containsIgnoreCase(Set<String> keys, String k) {
+    if (k == null) return false;
+    String t = k.trim();
+    for (String s : keys) if (s.equalsIgnoreCase(t)) return true;
+    return false;
+}
+
+    /** Delete rows whose key (in file) matches any selected key. */
+    public static boolean deleteByKey(String fileName,
+                                      int expectedCols,
+                                      int keyIndexInFile,
+                                      Set<String> keys) {
+        String[][] rows = File_Handling.read(fileName, expectedCols);
+        if (rows == null) rows = new String[0][expectedCols];
+
+    List<String[]> keep = new ArrayList<>();
+    boolean removed = false;
+
+    for (String[] r : rows) {
+        if (r == null || r.length == 0) continue;
+        if (r.length < expectedCols) r = Arrays.copyOf(r, expectedCols);
+
+        String k = (r[keyIndexInFile] == null) ? "" : r[keyIndexInFile].trim();
+        if (containsIgnoreCase(keys, k)) {
+            removed = true;               // skip -> delete
+        } else {
+            keep.add(r);
+        }
+    }
+
+    if (removed) {
+        File_Handling.overwrite(fileName, keep.toArray(new String[keep.size()][expectedCols]));
+    }
+    return removed;
+}
+
+    public static void confirmDelete(Component parent,
+                                 JTable table,
+                                 int keyColumnInView,
+                                 String primaryFile, int primaryCols, int primaryKeyIndex,
+                                 String cascadeFile, int cascadeCols, int cascadeKeyIndex,
+                                 Runnable reload) {
+
+    Set<String> keys = selectedKeys(table, keyColumnInView);
+    if (keys.isEmpty()) {
+        JOptionPane.showMessageDialog(parent, "Please select at least one row to delete.");
+        return;
+    }
+
+    int ok = JOptionPane.showConfirmDialog(
+            parent,
+            "Delete " + keys.size() + " item(s)?"
+            + (cascadeFile != null ? "\nRelated records will also be removed." : ""),
+            "Confirm Delete",
+            JOptionPane.YES_NO_OPTION
+    );
+    if (ok != JOptionPane.YES_OPTION) return;
+
+    boolean removed = deleteByKey(primaryFile, primaryCols, primaryKeyIndex, keys);
+    if (!removed) {
+        JOptionPane.showMessageDialog(parent, "Nothing deleted (keys not found).");
+        return;
+    }
+
+    if (cascadeFile != null) {
+        deleteByKey(cascadeFile, cascadeCols, cascadeKeyIndex, keys);
+    }
+
+    JOptionPane.showMessageDialog(parent, "Delete completed.");
+    if (reload != null) reload.run();
+}
+
 }
 
     
