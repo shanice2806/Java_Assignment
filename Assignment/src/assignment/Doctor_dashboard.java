@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
+import service.DoctorService;
+import model.Entities.*;
 
 /**
  *
@@ -10,6 +12,7 @@ package assignment;
  */
 public class Doctor_dashboard extends javax.swing.JFrame {
     
+    private final DoctorService svc = new DoctorService("Doctor","D001")
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_dashboard.class.getName());
 
     /**
