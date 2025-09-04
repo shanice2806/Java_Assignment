@@ -5,14 +5,9 @@
 package assignment;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.io.*;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 /**
  *
  * @author ACER
@@ -29,9 +24,11 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         setTitle("Healthcare Programs");
         setLocationRelativeTo(null);
 
-        buildModelAndAttach();            // Table model with desired columns
+        buildModelAndAttach();            // our model (used for search results)
         wireEvents();                     // Search/refresh/listeners
-        loadPrograms();                   // Load data
+
+        // Initial load using your File_Handling helper + build caches
+        loadProgramsViaHelper();          // fills table via File_Handling              
     }
 
     /**
@@ -195,8 +192,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
-private void buildModelAndAttach() {
-        // Only show: Name, Date, Time, Venue, Capacity, Registered
+    private void buildModelAndAttach() {
         programModel = new DefaultTableModel(
                 new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"}, 0
         ) {
@@ -210,64 +206,77 @@ private void buildModelAndAttach() {
     }
 
     private void wireEvents() {
-        btnRefresh.addActionListener(e -> loadPrograms());
+        btnRefresh.addActionListener(e -> {
+            // Reload using helper and rebuild caches
+            loadProgramsViaHelper();
+            buildCaches();
+            txtDescription.setText("");
+        });
         btnSearch.addActionListener(e -> doSearch());
         txtSearch.addActionListener(e -> doSearch());
 
-        // When selecting a row, show its Description in the text field
+        // Selection -> show description
         tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
             if (evt.getValueIsAdjusting()) return;
             int row = tblPrograms.getSelectedRow();
-            if (row < 0 || row >= currentRows.size()) {
-                txtDescription.setText("");
-                return;
-            }
-            String[] full = currentRows.get(row); // full 8-field array
-            String desc = full.length >= 3 ? full[2] : "";
+            if (row < 0) { txtDescription.setText(""); return; }
+            Object val = tblPrograms.getValueAt(row, 0); // column 0 = Program Name
+            String name = val == null ? "" : val.toString();
+            String desc = descByName.getOrDefault(name, "");
             txtDescription.setText(desc);
         });
     }
 
-    private void loadPrograms() {
-        programModel.setRowCount(0);
-        allRows.clear();
-        currentRows.clear();
-        txtDescription.setText("");
-
-        List<String[]> rows = readPipeFile("/assignment/Data/program", 8);
-        for (String[] p : rows) {
-            // p[0]=ID, p[1]=Name, p[2]=Desc, p[3]=Date, p[4]=Time, p[5]=Venue, p[6]=Capacity, p[7]=Registered
-            int capacity   = safeParseInt(p[6], 0);
-            int registered = safeParseInt(p[7], 0);
-
-            // Cache full row
-            allRows.add(new String[]{ p[0], p[1], p[2], p[3], p[4], p[5], String.valueOf(capacity), String.valueOf(registered) });
-
-            // Add to table (only visible columns)
-            programModel.addRow(new Object[]{ p[1], p[3], p[4], p[5], capacity, registered });
-
-            // Keep currentRows aligned with table rows for description lookup
-            currentRows.add(allRows.get(allRows.size() - 1));
+    // ---------- Load via your helper ----------
+    private void loadProgramsViaHelper() {
+        // This fills the JTable directly using your utility
+        // file: src/assignment/Data/program
+        // expected 8 columns, we display columns (1,3,4,5,6,7)
+        try {
+            File_Handling.loadTable(
+                "program",
+                8,
+                tblPrograms,
+                new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
+                new int[]{1, 3, 4, 5, 6, 7}
+            );
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Failed to load programs via helper: " + ex.getMessage(),
+                    "Load error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
+    // ---------- Build caches for search & description ----------
+    private void buildCaches() {
+        allRows.clear();
+        descByName.clear();
+
+        List<String[]> rows = readPipeFile("/assignment/Data/program", 8);
+        for (String[] p : rows) {
+            // p: [0]=ID, [1]=Name, [2]=Desc, [3]=Date, [4]=Time, [5]=Venue, [6]=Capacity, [7]=Registered
+            allRows.add(p);
+            descByName.put(p[1], p[2] == null ? "" : p[2]);
+        }
+        // currentRows is only used by the old approach; not needed now
+        currentRows.clear();
+        currentRows.addAll(allRows);
+    }
+
+    // ---------- Search (replaces table model with filtered rows) ----------
     private void doSearch() {
         String q = txtSearch.getText().trim().toLowerCase();
-        programModel.setRowCount(0);
-        currentRows.clear();
-        txtDescription.setText("");
 
+        // Rebuild our own model with filtered rows
+        buildModelAndAttach();
         for (String[] r : allRows) {
-            // r = [ID, Name, Desc, Date, Time, Venue, Capacity, Registered]
             String hay = String.join(" ", r).toLowerCase();
             if (q.isEmpty() || hay.contains(q)) {
-                programModel.addRow(new Object[]{
-                        r[1], r[3], r[4], r[5],
-                        safeParseInt(r[6], 0), safeParseInt(r[7], 0)
-                });
-                currentRows.add(r);
+                int capacity   = safeParseInt(r[6], 0);
+                int registered = safeParseInt(r[7], 0);
+                programModel.addRow(new Object[]{ r[1], r[3], r[4], r[5], capacity, registered });
             }
         }
+        txtDescription.setText("");
     }
 
     // ---------------- Helpers ----------------
@@ -313,16 +322,7 @@ private void buildModelAndAttach() {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
+
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Guest_healthcare_programs().setVisible(true));
     }
@@ -341,6 +341,12 @@ private void buildModelAndAttach() {
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
     private DefaultTableModel programModel;
+    // Full rows from file: [ID, Name, Desc, Date, Time, Venue, Capacity, Registered]
     private final List<String[]> allRows = new ArrayList<>();
     private final List<String[]> currentRows = new ArrayList<>();
+    // For quick description lookup by Program Name
+    private final Map<String, String> descByName = new HashMap<>();
+
+    
+
 }

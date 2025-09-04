@@ -3,12 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-import javax.swing.table.DefaultTableModel;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+
+
+
+
 /**
  *
  * @author ACER
@@ -17,21 +15,12 @@ public class Guest_visitor_information extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger =
             java.util.logging.Logger.getLogger(Guest_visitor_information.class.getName());
-    private DefaultTableModel infoModel;
 
     public Guest_visitor_information() {
         initComponents();
         setTitle("Visitor Information");
         setLocationRelativeTo(null);
-
-        // Table model: read-only
-        infoModel = new DefaultTableModel(new String[]{"Category", "Details"}, 0) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-        };
-        tblVisitorInfo.setModel(infoModel);
-        tblVisitorInfo.setRowHeight(22);
-
-        loadVisitorInfo(); // read /assignment/Data/hospital_info and fill table
+        loadCategoryDetailsFromHospitalInfo(); // read /assignment/Data/hospital_info and fill table
     }
 
     /**
@@ -61,18 +50,18 @@ public class Guest_visitor_information extends javax.swing.JFrame {
 
         tblVisitorInfo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Title 1", "Title 2"
             }
         ));
         jScrollPane1.setViewportView(tblVisitorInfo);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 170, 710, 280));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 880, 280));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -107,61 +96,66 @@ public class Guest_visitor_information extends javax.swing.JFrame {
     this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
-private void loadVisitorInfo() {
-        infoModel.setRowCount(0);
+private void loadCategoryDetailsFromHospitalInfo() {
+    // Reads: src/assignment/Data/hospital_info
+    // Format (8 fields, single line):
+    
 
-        List<String> lines = readLines("/assignment/Data/hospital_info");
-        if (lines.isEmpty()) {
-            addRow("Info", "Visitor information is currently unavailable.");
+    // Set a 2-column model: Category | Details
+    javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
+        new String[]{"Category", "Details"}, 0
+    ) {
+        @Override public boolean isCellEditable(int r, int c) { return false; }
+    };
+
+    java.util.List<String> lines = new java.util.ArrayList<>();
+
+    // 1) Read the file from resources
+    try (java.io.InputStream is = getClass().getResourceAsStream("/assignment/Data/hospital_info")) {
+        if (is == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "hospital_info not found at /assignment/Data/hospital_info",
+                "File not found", javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
         }
-
-        // If first line has 8 fields → use your structured format.
-        String first = lines.get(0).trim();
-        String[] parts = first.split("\\|");
-        if (parts.length >= 8) {
-            addRow("Visiting Days",        parts[0].trim());
-            addRow("Visiting Hours",       parts[1].trim());
-            addRow("Visitor Limit",        parts[2].trim());
-            addRow("Clinic/Office Days",   parts[3].trim());
-            addRow("Clinic/Office Hours",  parts[4].trim());
-            addRow("Specialties",          parts[5].trim());
-            addRow("Services",             parts[6].trim());
-            addRow("Announcement",         parts[7].trim());
-        } else {
-            // Fallback: treat each line as "Category|Details"
-            for (String ln : lines) {
-                String[] p = ln.split("\\|");
-                if (p.length >= 2) {
-                    addRow(p[0].trim(), p[1].trim());
-                } else if (!ln.isEmpty() && !ln.startsWith("#")) {
-                    // If it's a plain line, put it under "Info"
-                    addRow("Info", ln.trim());
-                }
+        try (java.util.Scanner sc = new java.util.Scanner(is, java.nio.charset.StandardCharsets.UTF_8.name())) {
+            while (sc.hasNextLine()) {
+                String ln = sc.nextLine().trim();
+                if (ln.isEmpty() || ln.startsWith("#")) continue;
+                lines.add(ln);
             }
         }
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error reading hospital_info: " + e.getMessage(),
+            "Read error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
     }
 
-    private void addRow(String cat, String details) {
-        infoModel.addRow(new Object[]{cat, details});
-    }
+    if (lines.isEmpty()) return;
 
-    private List<String> readLines(String resourcePath) {
-        List<String> out = new ArrayList<>();
-        try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
-            if (is == null) return out;
-            try (Scanner sc = new Scanner(is, StandardCharsets.UTF_8.name())) {
-                while (sc.hasNextLine()) {
-                    String ln = sc.nextLine().trim();
-                    if (ln.isEmpty() || ln.startsWith("#")) continue;
-                    out.add(ln);
-                }
-            }
-        } catch (Exception e) {
-            logger.log(java.util.logging.Level.WARNING, "Failed to read: " + resourcePath, e);
+    // 2) Detect format
+    String first = lines.get(0);
+    String[] parts = first.split("\\|");
+    if (parts.length >= 8 && lines.size() == 1) {
+        // Format A: single 8-field line -> expand to pairs
+        String[] cats = new String[]{
+            "Visiting Days", "Visiting Hours", "Visitor Limit",
+            "Clinic/Office Days", "Clinic/Office Hours",
+            "Specialties", "Services", "Announcement"
+        };
+        for (int i = 0; i < 8; i++) {
+            model.addRow(new Object[]{ cats[i], parts[i].trim() });
         }
-        return out;
+    } else {
+        // Format B: multiple lines of Category|Details
+        for (String ln : lines) {
+            String[] p = ln.split("\\|", 2); // only split into 2 pieces
+            if (p.length < 2) continue;
+            model.addRow(new Object[]{ p[0].trim(), p[1].trim() });
+        }
     }
+}
 
     /**
      * @param args the command line arguments
@@ -183,16 +177,7 @@ private void loadVisitorInfo() {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
+
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Guest_visitor_information().setVisible(true));
     }
