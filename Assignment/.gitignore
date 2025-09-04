@@ -1,10 +1,4 @@
 # NetBeans / Java
+nbproject/private/
 build/
 dist/
-nbproject/private/
-**/build/
-**/dist/
-
-git rm -r --cached --ignore-unmatch nbproject/private build dist
-git commit -m "chore: ignore NetBeans private & build artifacts"
-git push
