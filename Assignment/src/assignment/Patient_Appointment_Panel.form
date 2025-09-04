@@ -116,7 +116,7 @@
               <Table columnCount="5" rowCount="1">
                 <Column editable="true" title="Appointment ID" type="java.lang.Object"/>
                 <Column editable="true" title="Doctor " type="java.lang.Object"/>
-                <Column editable="true" title="Appointment Date" type="java.lang.Object"/>
+                <Column editable="true" title=" Date" type="java.lang.Object"/>
                 <Column editable="true" title="Time" type="java.lang.Object"/>
                 <Column editable="true" title="Reason For Visit" type="java.lang.Object"/>
               </Table>

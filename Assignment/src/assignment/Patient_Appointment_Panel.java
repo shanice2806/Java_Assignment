@@ -69,7 +69,7 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Appointment ID", "Doctor ", "Appointment Date", "Time", "Reason For Visit"
+                "Appointment ID", "Doctor ", " Date", "Time", "Reason For Visit"
             }
         ));
         jScrollPane1.setViewportView(P_Upcoming_Appointments_Table);
