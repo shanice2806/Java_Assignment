@@ -110,7 +110,7 @@ public final class File_Handling {
         return deleted;
     }
 
-    /* ---------------- LOAD INTO LABELS ---------------- */
+    /* Load Into Labels */
     public static void loadToLabels(String name, int expectedCols, JLabel[] labels) {
         String[][] data = read(name, expectedCols);
         if (data.length > 0) {
@@ -121,7 +121,7 @@ public final class File_Handling {
         } else {
             for (JLabel lbl : labels) lbl.setText("N/A");
         }
-    }
+    } //////////////// put into Admin_Hospital_Information
 
     /* ---------------- LOAD INTO TABLE ---------------- */
     public static void loadTable(String name,
@@ -147,13 +147,41 @@ public final class File_Handling {
         table.setModel(model);
     }
         
-        //
+        //remove spacing 
     public static String standard (String s) {
     if (s == null) return "";
     String v = s.replaceFirst("^\\s+", "");  // remove leading spaces only
     return v.replace("|", "/");
 
     }
+    
+    // Find the row index in an already-read table by matching a key column
+    public static int indexOf(String[][] data, int keyCol, String key) {
+    if (data == null || key == null) return -1;
+    for (int i = 0; i < data.length; i++) {
+        String[] r = data[i];
+        if (r != null && r.length > keyCol && key.equalsIgnoreCase(r[keyCol] == null ? "" : r[keyCol].trim())) {
+            return i;
+        }
+    }
+    return -1;
+}
+    
+    public static void loadLabelsByID(String name, int expectedCols, int keyIndex, String key, JLabel[] labels) {
+    String target = (key == null) ? "" : key.trim();
+    String[][] data = read(name, expectedCols);
+    for (String[] row : data) {
+        if (row == null) continue;
+        String k = (keyIndex >= 0 && keyIndex < row.length) ? row[keyIndex].trim() : "";
+        if (k.equalsIgnoreCase(target)) {
+            for (int i = 0; i < labels.length && i < row.length; i++) labels[i].setText(row[i]);
+            return;
+        }
+    }
+    // not found
+    for (JLabel l : labels) l.setText("N/A");
+}
+
 }
    
 

@@ -39,9 +39,6 @@ public final class Admin {
     //OPEN SCREEN
     public static void openScreen(String choice) {
         switch (choice) {
-            case "Assistance":
-                new Admin_Assistance_GUI().setVisible(true);
-                break;
             case "Manage Inventory":
                 new Admin_Manage_Inventory_GUI().setVisible(true);
                 break;

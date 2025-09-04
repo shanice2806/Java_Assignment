@@ -1,4 +1,4 @@
-PR001|MED001|P001|D001|2025-08-13|2025-08-13|2025-08-20|three times daily|Take 1 tablet (500 mg)|21|Take after meals|DISPENSED|ACTIVE
+PR001|MED001|P001|D001|2025-08-13|2025-08-13|2025-08-20|three times daily|Take 1 tablet (500 mg)|21|Take after meals|PENDING|ACTIVE
 PR002|MED002|P001|D002|2025-08-10|2025-08-10|2025-08-17|twice daily|Take 5 mL syrup|14|Shake well before use|DISPENSED|ACTIVE
 PR003|MED003|P002|D003|2025-08-12|2025-08-12|2025-08-19|once daily|Take 1 capsule (250 mg)|7|Take before breakfast|DISPENSED|ACTIVE
 PR004|MED004|P002|D004|2025-08-09|2025-08-09|2025-08-16|three times daily|Take 1 tablet (50 mg)|21|Take after meals, avoid alcohol|DISPENSED|COMPLETED
@@ -14,5 +14,3 @@ PR013|MED001|P007|D003|2025-07-28|2025-07-28|2025-08-04|twice daily|Take 1 table
 PR014|MED002|P007|D004|2025-07-25|2025-07-25|2025-08-01|three times daily|Take 5 mL syrup|21|Shake before use|PENDING|EXPIRED
 PR015|MED003|P008|D005|2025-07-22|2025-07-22|2025-07-29|once daily|Take 1 capsule (250 mg)|7|Take before meals|DISPENSED|COMPLETED
 PR016|MED004|P008|D001|2025-07-20|2025-07-20|2025-07-27|three times daily|Take 1 tablet (50 mg)|21|After meals|PENDING|EXPIRED
-
-
