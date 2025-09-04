@@ -138,7 +138,7 @@ public class Admin_Ward_Bed_GUI extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        openScreen(choice);
+        Admin.openScreen(choice);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 

@@ -137,9 +137,42 @@ public static boolean deleteRoleRow(String roleFile, int roleCols, int userIdInd
     return removed;
 }
 
+// Trim null to "", compare case-insensitively everywhere
+public static String t(String s) { return (s == null) ? "" : s.trim(); }
 
+/** Find the first row whose key column equals key (ignore case). Returns -1 if not found.
+     * @param table
+     * @param keyCol
+     * @param key
+     * @return  */
+public static int findIndex(String[][] table, int keyCol, String key) {
+    String k = t(key);
+    for (int i = 0; i < table.length; i++) {
+        String[] r = table[i];
+        if (r == null || r.length == 0) continue;
+        String v = (r.length > keyCol && r[keyCol] != null) ? r[keyCol].trim() : "";
+        if (v.equalsIgnoreCase(k)) return i;
+    }
+    return -1;
+}
+
+/** If row is shorter than expected, pad it (so you can index safely). */
+public static String[] pad(String[] row, int expected) {
+    if (row == null) return new String[expected];
+    return (row.length < expected) ? java.util.Arrays.copyOf(row, expected) : row;
+}
+
+/** Copy selected columns from a row into text fields (same order). */
+public static void fillFields(javax.swing.text.JTextComponent[] fields,
+                              String[] row, int[] cols) {
+    for (int i = 0; i < fields.length && i < cols.length; i++) {
+        String v = (cols[i] >= 0 && cols[i] < row.length) ? row[cols[i]] : "";
+        fields[i].setText(v == null ? "" : v);
+    }
+}
 
 }
+
 
     
 
