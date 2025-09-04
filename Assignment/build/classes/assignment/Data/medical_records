@@ -1,0 +1,11 @@
+MR001|P001|2025-08-13|Asthma exacerbation|Patient reports wheezing and shortness of breath|D001|Continue inhaler, monitor symptoms|Yes|PR001|None|None|Open
+MR002|P003|2025-08-08|Type 2 Diabetes|Blood sugar levels elevated, dietary non-compliance|D001|Adjust medication, dietary counseling|Yes|PR006|Blood Test|None|Closed
+MR003|P005|2025-08-04|High Cholesterol|Patient advised to reduce fatty foods|D004|Start statins, review in 1 week|No|PR009|Lipid Panel|Cardiologist|Under Review
+MR004|P002|2025-08-14|Hypertension|BP 150/95, advised lifestyle changes|D002|Prescribe ACE inhibitors, monitor weekly|Yes|PR010|Blood Pressure Monitoring|None|Open
+MR005|P004|2025-08-15|General fatigue|No abnormal findings, possible stress|D004|Recommend rest, hydration, follow-up in 2 weeks|No|None|None|Psychologist|Open
+MR006|P006|2025-08-16|Migraine|Recurring headaches, light sensitivity|D002|Prescribe triptans, avoid triggers|Yes|PR011|None|Neurologist|Closed
+MR007|P007|2025-08-17|Iron-deficiency anemia|Low hemoglobin detected|D001|Start iron supplements, dietary advice|Yes|PR012|CBC|None|Open
+MR008|P008|2025-08-18|Gout flare-up|Swelling in joints, uric acid elevated|D003|Prescribe colchicine, reduce purine intake|Yes|PR013|Uric Acid Test|Rheumatologist|Open
+MR009|P002|2025-08-19|Chest pain|EKG normal, possible anxiety|D002|Refer to psychologist, monitor symptoms|Yes|None|EKG|Psychologist|Closed
+MR010|P003|2025-08-20|Diabetic foot check|No ulcers, mild neuropathy|D001|Continue glucose control, foot care education|Yes|PR014|Foot Sensation Test|None|Open
+

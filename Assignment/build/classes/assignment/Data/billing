@@ -1,0 +1,10 @@
+B001|P001|Consultation|80.00|Paid|2025-08-13|2025-08-20|SV001|Credit Card|AIA Insurance|D001|Routine asthma checkup|Paid
+B002|P003|Medication|120.00|Paid|2025-08-08|2025-08-15|SV006|Online Transfer|Great Eastern|D001|Includes diabetes meds|Paid
+B003|P005|Consultation|90.00|Unpaid|2025-08-04|2025-08-11|SV003|Cash|Prudential|D004|Cholesterol review|Overdue
+B004|P002|Lab Test|60.00|Paid|2025-08-14|2025-08-21|SV010|Credit Card|Prudential|D002|Blood pressure monitoring|Paid
+B005|P004|Consultation|70.00|Cancelled|2025-08-15|2025-08-22|SV004|None|AIA Insurance|D004|Appointment cancelled|Cancelled
+B006|P006|Medication|95.00|Paid|2025-08-16|2025-08-23|SV007|Online Transfer|Great Eastern|D002|Migraine treatment|Paid
+B007|P007|Consultation|85.00|Unpaid|2025-08-17|2025-08-24|SV008|Cash|AIA Insurance|D001|Anemia consultation|Open
+B008|P008|Lab Test|110.00|Paid|2025-08-18|2025-08-25|SV009|Credit Card|Prudential|D003|Uric acid test for gout|Paid
+B009|P002|Psych Evaluation|150.00|Unpaid|2025-08-19|2025-08-26|SV011|Online Transfer|Prudential|D002|Referral to psychologist|Open
+B010|P003|Foot Screening|65.00|Paid|2025-08-20|2025-08-27|SV012|Credit Card|Great Eastern|D001|Diabetic foot check|Paid
