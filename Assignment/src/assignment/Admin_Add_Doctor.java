@@ -4,6 +4,8 @@
  */
 package assignment;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author SHANICEWONG
@@ -32,25 +34,25 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         btnCancel = new javax.swing.JButton();
-        btnEdit = new javax.swing.JButton();
+        btnRegister = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
-        tfCH = new javax.swing.JTextField();
+        tfE = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        tfSP = new javax.swing.JTextField();
+        tfDJ = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        tfVP = new javax.swing.JTextField();
-        tfCD = new javax.swing.JTextField();
-        tfVD = new javax.swing.JTextField();
-        tfSP1 = new javax.swing.JTextField();
+        tfFN = new javax.swing.JTextField();
+        tfCN = new javax.swing.JTextField();
+        tfDID = new javax.swing.JTextField();
+        tfLN = new javax.swing.JTextField();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        tfSP2 = new javax.swing.JTextField();
+        tfSP = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        tfVH1 = new javax.swing.JTextField();
+        tfP = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
-        tfVH2 = new javax.swing.JTextField();
+        tfUID = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(700, 400));
@@ -70,10 +72,10 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
             }
         });
 
-        btnEdit.setText("ADD");
-        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+        btnRegister.setText("REGISTER");
+        btnRegister.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnEditActionPerformed(evt);
+                btnRegisterActionPerformed(evt);
             }
         });
 
@@ -92,9 +94,9 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel9.setText("Date Joined :");
 
-        tfVD.addActionListener(new java.awt.event.ActionListener() {
+        tfDID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfVDActionPerformed(evt);
+                tfDIDActionPerformed(evt);
             }
         });
 
@@ -128,8 +130,8 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
                                     .addComponent(jLabel13))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(tfSP1, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(tfSP2, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(tfLN, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(tfSP, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jLabel6)
@@ -140,17 +142,17 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
                                     .addComponent(jLabel5))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(tfCH, javax.swing.GroupLayout.DEFAULT_SIZE, 443, Short.MAX_VALUE)
-                                    .addComponent(tfSP)
-                                    .addComponent(tfVP)
-                                    .addComponent(tfCD)
-                                    .addComponent(tfVH1)
+                                    .addComponent(tfE, javax.swing.GroupLayout.DEFAULT_SIZE, 443, Short.MAX_VALUE)
+                                    .addComponent(tfDJ)
+                                    .addComponent(tfFN)
+                                    .addComponent(tfCN)
+                                    .addComponent(tfP)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(tfVD, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(tfDID, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(jLabel10)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(tfVH2)))))))
+                                        .addComponent(tfUID)))))))
                 .addContainerGap(59, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -158,7 +160,7 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(btnCancel)
                         .addGap(18, 18, 18)
-                        .addComponent(btnEdit)
+                        .addComponent(btnRegister)
                         .addGap(244, 244, 244))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel1)
@@ -175,41 +177,41 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel3)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(tfVD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(tfVH2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(tfDID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(tfUID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jLabel10)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(tfVH1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(tfP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfVP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfFN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfCD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfCN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfCH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfE, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel8))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfSP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfDJ, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel9))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfSP2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfSP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel12))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfSP1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfLN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel13))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancel)
-                    .addComponent(btnEdit))
+                    .addComponent(btnRegister))
                 .addGap(18, 18, 18))
         );
 
@@ -231,17 +233,51 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
         Admin.openOnCommand(this, new Admin_Manage_User());        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
 
-    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+    private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+    String did   = File_Handling.standard(tfDID.getText());
+    String uid   = File_Handling.standard(tfUID.getText());
+    String name = File_Handling.standard(tfFN.getText());
+    String pwd  = File_Handling.standard(tfP.getText());
+    String conNum = File_Handling.standard(tfCN.getText());
+    String email  = File_Handling.standard(tfE.getText());
+    String dateJoin = File_Handling.standard(tfDJ.getText());
+    String sp = File_Handling.standard(tfSP.getText());
+    String ln = File_Handling.standard(tfLN.getText());
+    
+     if (did.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||dateJoin.isEmpty()||sp.isEmpty()||ln.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "All fields are required.");
+        return;
+    }
+     
+    if (Admin.IDexist("user", 4, 0, uid, true)) {
+    JOptionPane.showMessageDialog(this, "User ID already exists.");
+    return;
+}
+    
+     if (Admin.IDexist("doctor",8 , 0, did, true)) {
+    JOptionPane.showMessageDialog(this, "Doctor ID already exists.");
+    return;
+}
+
+        
+    File_Handling.append("user", new String[]{ uid, name, pwd, "DOCTOR" });
+
+    // 5) Append to admin.txt (choose a simple schema: userID|full name|password)
+    File_Handling.append("doctor", new String[]{ did,uid, name, sp, conNum, email, ln, dateJoin });
+        
+    JOptionPane.showMessageDialog(this, "Doctor registered successfully!");
+    
+    Admin.clearField(tfDID,tfUID,tfP,tfFN,tfCN,tfE,tfDJ,tfSP,tfLN);
 
             // if file is empty, create one empty row of 8 columns
 
 
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnEditActionPerformed
+    }//GEN-LAST:event_btnRegisterActionPerformed
 
-    private void tfVDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfVDActionPerformed
+    private void tfDIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfDIDActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfVDActionPerformed
+    }//GEN-LAST:event_tfDIDActionPerformed
 
     /**
      * @param args the command line arguments
@@ -270,7 +306,7 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;
-    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnRegister;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel12;
@@ -283,14 +319,14 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField tfCD;
-    private javax.swing.JTextField tfCH;
+    private javax.swing.JTextField tfCN;
+    private javax.swing.JTextField tfDID;
+    private javax.swing.JTextField tfDJ;
+    private javax.swing.JTextField tfE;
+    private javax.swing.JTextField tfFN;
+    private javax.swing.JTextField tfLN;
+    private javax.swing.JTextField tfP;
     private javax.swing.JTextField tfSP;
-    private javax.swing.JTextField tfSP1;
-    private javax.swing.JTextField tfSP2;
-    private javax.swing.JTextField tfVD;
-    private javax.swing.JTextField tfVH1;
-    private javax.swing.JTextField tfVH2;
-    private javax.swing.JTextField tfVP;
+    private javax.swing.JTextField tfUID;
     // End of variables declaration//GEN-END:variables
 }

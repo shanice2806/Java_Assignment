@@ -176,6 +176,31 @@ private static boolean containsIgnoreCase(Set<String> keys, String k) {
     JOptionPane.showMessageDialog(parent, "Delete completed.");
     if (reload != null) reload.run();
 }
+    
+    // ID Exist (index 0)
+public static boolean IDexist(String fileBaseName, int cols, String id) {
+    // default: ID is column 0, case-insensitive
+    return IDexist(fileBaseName, cols, 0, id, true);
+}
+    //ID Exist (Flexible)
+public static boolean IDexist(String fileBaseName, int cols, int idColumn, String id, boolean ignoreCase) {
+    if (id == null) return false;
+    String[][] rows = File_Handling.read(fileBaseName, cols);
+    if (rows == null) return false;
+
+    String needle = id.trim();
+    for (String[] row : rows) {
+        if (row == null || row.length <= idColumn) continue;
+        String cell = row[idColumn];
+        if (cell == null) continue;
+
+        if (ignoreCase ? cell.trim().equalsIgnoreCase(needle) : cell.trim().equals(needle)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 
 }
 

@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author SHANICEWONG
@@ -32,7 +32,7 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         btnCancel = new javax.swing.JButton();
-        btnEdit = new javax.swing.JButton();
+        btnRegister = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -67,10 +67,10 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
             }
         });
 
-        btnEdit.setText("REGISTER");
-        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+        btnRegister.setText("REGISTER");
+        btnRegister.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnEditActionPerformed(evt);
+                btnRegisterActionPerformed(evt);
             }
         });
 
@@ -109,7 +109,7 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(btnCancel)
                 .addGap(18, 18, 18)
-                .addComponent(btnEdit)
+                .addComponent(btnRegister)
                 .addGap(231, 231, 231))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(55, 55, 55)
@@ -147,12 +147,11 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(47, 47, 47)
-                        .addComponent(jLabel2)
-                        .addGap(27, 27, 27))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
+                        .addComponent(jLabel2))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
                         .addComponent(jLabel1)))
-                .addGap(14, 14, 14)
+                .addGap(27, 27, 27)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(tfUID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -181,7 +180,7 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancel)
-                    .addComponent(btnEdit))
+                    .addComponent(btnRegister))
                 .addGap(32, 32, 32))
         );
 
@@ -203,11 +202,42 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
         Admin.openOnCommand(this, new Admin_Manage_User());        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
 
-    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+    private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+    
+    String aid   = File_Handling.standard(tfAID.getText());
+    String uid   = File_Handling.standard(tfUID.getText());
+    String name = File_Handling.standard(tfFN.getText());
+    String pwd  = File_Handling.standard(tfP.getText());
+    String conNum = File_Handling.standard(tfCN.getText());
+    String email  = File_Handling.standard(tfE.getText());
+    String dateJoin = File_Handling.standard(tfDJ.getText());
+    
+     if (aid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||dateJoin.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "All fields are required.");
+        return;
+    }
+     
+     if (Admin.IDexist("user", 4, 0, uid, true)) {
+    JOptionPane.showMessageDialog(this, "User ID already exists.");
+    return;
+}
+    
+     if (Admin.IDexist("admin",6 , 0, aid, true)) {
+    JOptionPane.showMessageDialog(this, "Admin ID already exists.");
+    return;
+}
+        
+    File_Handling.append("user", new String[]{ uid, name, pwd, "ADMIN" });
 
+    // 5) Append to admin.txt (choose a simple schema: userID|full name|password)
+    File_Handling.append("admin", new String[]{ aid,uid, name, conNum,email,dateJoin });
+        
+    JOptionPane.showMessageDialog(this, "Admin registered successfully!");
+    
+    Admin.clearField(tfAID,tfUID,tfP,tfFN,tfCN,tfE,tfDJ);
 
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnEditActionPerformed
+    }//GEN-LAST:event_btnRegisterActionPerformed
 
     private void tfAIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfAIDActionPerformed
         // TODO add your handling code here:
@@ -240,7 +270,7 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;
-    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnRegister;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
