@@ -288,7 +288,60 @@ public class Admin_Manage_User extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-        // TODO add your handling code here:
+ // 1) Get selection
+    int viewRow = tblUser.getSelectedRow();
+    if (viewRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a user to delete.");
+        return;
+    }
+    int modelRow = tblUser.convertRowIndexToModel(viewRow);
+
+    String userId = String.valueOf(tblUser.getModel().getValueAt(modelRow, 0));
+    String role   = String.valueOf(tblUser.getModel().getValueAt(modelRow, 3));
+    userId = (userId == null) ? "" : userId.trim();
+    role   = (role == null) ? "" : role.trim();
+
+    if (userId.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Invalid User ID.");
+        return;
+    }
+
+    // 2) Confirm
+    int ok = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Delete user " + userId + "?\nTheir record in the role file will also be removed.",
+            "Confirm Delete",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+    if (ok != javax.swing.JOptionPane.YES_OPTION) return;
+
+    // 3) Delete from user.txt (userID|full name|password|role) — key is column 0, 4 columns total
+    java.util.Set<String> ids = new java.util.LinkedHashSet<>();
+    ids.add(userId);
+    boolean removedUser = Admin.deleteRoleRow("user", 4, 0, userId);
+    if (!removedUser) {
+        javax.swing.JOptionPane.showMessageDialog(this, "User not found or already deleted in user.txt.");
+        return;
+    }
+
+    // 4) Cascade delete from the role file using your reusable function:
+    //    Admin.deleteRowRole(fileName, roleCols, userIdIndex, userId)
+    //    Adjust roleCols if your file layouts differ.
+    String r = role.toLowerCase();
+    if ("admin".equals(r)) {
+        Admin.deleteRoleRow("admin", 6, 1, userId);   // AdminID|UserID|FullName|Phone|Email|DateJoined
+    } else if ("doctor".equals(r)) {
+        Admin.deleteRoleRow("doctor", 8, 1, userId);  // Doctor file has 8 cols (per your note), UserID at index 1
+    } else if ("nurse".equals(r)) {
+        Admin.deleteRoleRow("nurse", 6, 1, userId);   // adjust cols if different
+    } else if ("patient".equals(r)) {
+        Admin.deleteRoleRow("patient", 6, 1, userId); // adjust cols if different
+    } // else: unknown role → no cascade
+
+    javax.swing.JOptionPane.showMessageDialog(this, "User " + userId + " and its registrations were deleted.");
+    loadUserTable();                
+    tblUser.clearSelection(); 
+// TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void cbRoleSelectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbRoleSelectionActionPerformed
