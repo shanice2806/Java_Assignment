@@ -80,7 +80,7 @@ public class guest_browse extends javax.swing.JFrame {
         jComboBox2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Patient & Visitor", "Safety Guidelines", "Visitor Guide" }));
         jComboBox2.setToolTipText("");
-        jPanel1.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 60, 120, -1));
+        jPanel1.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 60, 120, -1));
 
         jComboBox1.setBackground(new java.awt.Color(146, 173, 203));
         jComboBox1.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
@@ -102,9 +102,9 @@ public class guest_browse extends javax.swing.JFrame {
         });
         jPanel1.add(jComboBox3, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 60, -1, -1));
 
-        jLabel2.setFont(new java.awt.Font("Times New Roman", 3, 48)); // NOI18N
-        jLabel2.setText("Hospital ");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 3, 38)); // NOI18N
+        jLabel2.setText("APU Hospital ");
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
 
         RoundedPanel.setBackground(new java.awt.Color(153, 204, 255,210));
 
@@ -217,8 +217,8 @@ public class guest_browse extends javax.swing.JFrame {
 
 switch (choice) {
     case "A Doctor"   -> myMain = new Guest_hospital_services_overview();
-    case "Visitor Information" -> myMain = new page();
-    case "HealthCare programs" -> myMain = new register();
+    case "Visitor Information" -> myMain = new Guest_visitor_information ();
+    case "HealthCare programs" -> myMain = new Guest_healthcare_programs ();
     default -> {
         JOptionPane.showMessageDialog(this, "Unknown option: " + choice);
         return;
