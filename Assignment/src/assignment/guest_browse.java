@@ -74,13 +74,13 @@ public class guest_browse extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 10, 125, -1));
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 125, -1));
 
         jComboBox2.setBackground(new java.awt.Color(146, 173, 203));
         jComboBox2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Patient & Visitor", "Safety Guidelines", "Visitor Guide" }));
         jComboBox2.setToolTipText("");
-        jPanel1.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 60, 120, -1));
+        jPanel1.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 60, 120, -1));
 
         jComboBox1.setBackground(new java.awt.Color(146, 173, 203));
         jComboBox1.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
@@ -100,7 +100,7 @@ public class guest_browse extends javax.swing.JFrame {
                 jComboBox3ActionPerformed(evt);
             }
         });
-        jPanel1.add(jComboBox3, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 60, -1, -1));
+        jPanel1.add(jComboBox3, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 60, -1, -1));
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 3, 38)); // NOI18N
         jLabel2.setText("APU Hospital ");
@@ -140,8 +140,8 @@ public class guest_browse extends javax.swing.JFrame {
 
         jPanel1.add(RoundedPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, 170, 60));
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe Express - file.jpg"))); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 700, 280));
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe Express - file (2).jpg"))); // NOI18N
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, -1, 350));
 
         jButton2.setBackground(new java.awt.Color(146, 173, 203));
         jButton2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
@@ -151,10 +151,10 @@ public class guest_browse extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
-        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 15, -1, -1));
+        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 30, -1, -1));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe_Express_-_file__1_-removebg-preview.png"))); // NOI18N
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 0, -1, -1));
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 0, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 51, 204));
@@ -174,7 +174,7 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel10.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 0, 0));
         jLabel10.setText("+603-5432-0999");
-        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 20, -1, -1));
+        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 20, -1, -1));
 
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/images__2_-removebg-preview.png"))); // NOI18N
         jPanel1.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 630, -1, -1));
@@ -234,16 +234,6 @@ switch (choice) {
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        page myMain = new page();
-        myMain.setVisible(true);
-        myMain.setLocationRelativeTo(null); // Center on screen
-
-        // Close current page (optional)
-        this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
-
     private void jComboBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox3ActionPerformed
@@ -257,6 +247,16 @@ switch (choice) {
     this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        page myMain = new page();
+        myMain.setVisible(true);
+        myMain.setLocationRelativeTo(null); // Center on screen
+
+        // Close current page (optional)
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

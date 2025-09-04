@@ -156,7 +156,7 @@ public class page extends javax.swing.JFrame {
         });
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 13, -1, -1));
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/blur-hospital (1).jpg"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/blur-hospital (1) (1).jpg"))); // NOI18N
         jLabel4.setMaximumSize(new java.awt.Dimension(700, 400));
         jLabel4.setMinimumSize(new java.awt.Dimension(700, 400));
         jLabel4.setPreferredSize(new java.awt.Dimension(700, 400));
@@ -238,7 +238,7 @@ public class page extends javax.swing.JFrame {
                                 } else if (role.equalsIgnoreCase("DOCTOR")) {
                                     myMain = new register(); // your Doctor JFrame
                                 } else if (role.equalsIgnoreCase("PATIENT")) {
-                                    myMain = new Patient_Appointment_Panel(); // your Patient JFrame
+                                    myMain = new Guest_gui(); // your Patient JFrame
                                 } else {
                                     JOptionPane.showMessageDialog(this, "Unknown role: " + role);
                                     return;
