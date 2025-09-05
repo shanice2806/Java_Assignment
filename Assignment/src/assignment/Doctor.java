@@ -3,11 +3,78 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package assignment;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  *
  * @author SHANICEWONG
  */
 public class Doctor {
+    public static class Appointment {
+        public String id, patientId, status, reason;
+        public LocalDateTime dateTime;
+        public Appointment(String id, String patientId, LocalDateTime dt, String status, String reason) {
+            this.id = id; this.patientId = patientId; this.dateTime = dt; this.status = status; this.reason = reason;
+        }    
+    }
+    public static class Patient {
+        public String id, name;
+        public Patient(String id, String name) { this.id = id; this.name = name; }
+    }
+    public static class Inventory {
+        public String sku, name; public int stock;
+        public Inventory(String sku, String name, int stock){ this.sku=sku; this.name=name; this.stock=stock; }
+    }
+    private final File_Handling_Doctor store;
+    private final Map<String, Patient> patients = new LinkedHashMap<>();
+    private final List<Appointment> appts = new ArrayList<>();
+    private final List<Inventory> inventory = new ArrayList<>();
+    
+    public Doctor(baseFolder) {
+        this.store = new File_Handling_Doctor(baseFolder);
+        loadAll();
+    }
+    
+    private void loadAll(){
+        for (String line : store.readFile("patients.txt")) {
+            if (line.isBlank()) continue;
+            String[] a = line.split(",", -1);
+            patients.put(a[0], new Patient(a[0], a[1]));
+        }
+        for (String line : store.readFile("appointments.txt")) {
+            if (line.isBlank()) continue;
+            String[] a = line.split(",", -1);
+            appts.add(new Appointment(a[0], a[1], LocalDateTime.parse(a[2]), a[3], a[4]));
+        }
+        for (String line : store.readFile("inventory.txt")) {
+            if (line.isBlank()) continue;
+            String[] a = line.split(",", -1);
+            inventory.add(new Inventory(a[0], a[1], Integer.parseInt(a[2])));
+        }
+        appts.sort(Comparator.comparing(ap -> ap.dateTime));
+    }
+    public String todayString() { return LocalDate.now().toString(); }
+    
+    public Optional<Appointment> nextAppointmentFrom(LocalDate from) {
+        return appts.stream()
+                .filter(a -> !a.dateTime.toLocalDate().isBefore(from))
+                .min(Comparator.comparing(a -> a.dateTime));
+    }
+    public long pendingApprovalsCount() {
+        return appts.stream().filter(a -> "REQUESTED".equalsIgnoreCase(a.status)).count();
+    }
+    public List<Inventory> firstNInventory(int n) {
+        return inventory.stream().limit(n).collect(Collectors.toList());
+    }
+    public String patientName(String patientId) {
+        Patient p = patients.get(patientId);
+        return (p == null) ? patientId : p.name;
+    }
+    public static final DateTimeFormatter DT_DMY_HM = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    
     
 }
