@@ -17,28 +17,108 @@ public class Admin_GUI extends javax.swing.JFrame {
      */
     public Admin_GUI() {
         initComponents();
-        loadPrescriptionTable();
+        loadPendingPre();
+        loadExpiredItem();
+        loadLowStock();
         
     }
 
      public Admin_GUI(String fullname) {
         initComponents();
         lblWelcome.setText("Welcome, "+ fullname);
-        loadPrescriptionTable();
+        loadPendingPre();
+        loadExpiredItem();
+        loadLowStock();
+    }
+     //LOAD PRESCRIPTION TABLE
+     // Show only prescriptions whose status == PENDING
+    private void loadPendingPre() {
+
+    String[][] data = File_Handling.read("prescription", 13);
+
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Prescription ID","Patient ID","Item ID","Quantity","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    for (String[] r : data) {
+        if (r == null || r.length < 12) continue;              
+        String status = Admin.t(r[11]);                          // dispenseStatus
+        if (!"PENDING".equalsIgnoreCase(status)) continue;       // keep only PENDING
+
+        // map file cols -> table cols: 0, 2, 1, 9, 11
+        model.addRow(new Object[] {
+            Admin.t(r[0]),  // Prescription ID
+            Admin.t(r[2]),  // Patient ID
+            Admin.t(r[1]),  // Item ID
+            Admin.t(r[9]),  // Quantity
+            status          // Status
+        });
     }
 
-     private void loadPrescriptionTable() {
-        // Make sure this matches your JTable variable name in the form
-        // (from your screenshot it’s tblPre)
-        File_Handling.loadTable(
-            "prescription",              // file name in src/assignment/Data
-            13,                          // expected columns in file
-            tblPre,                      // your JTable variable
-            new String[]{"Prescription ID","Patient ID","Item ID","Quantity","Status"},
-            new int[]{0, 2, 1, 9, 11}    // file cols -> table cols (preID, patientID, itemID, qty, status)
-        );
-    }
+    tblPre.setModel(model);
+}
+
      
+     private static final int COL_PRE_ID = 0; 
+     
+     
+     //LOAD EXPIRY TABLE
+     private static java.time.LocalDate d(String s) {
+    try { return java.time.LocalDate.parse(Admin.t(s)); } catch (Exception e) { return null; }
+}
+
+private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
+    if (exp == null) return "Unknown";
+    if (!exp.isAfter(today)) return "Expired"; // today >= exp
+    long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
+    return (days <= 30) ? "Expiring Soon" : "Safe to Use";
+}
+
+     private void loadExpiredItem() {
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+
+    // supplies: itemID | name | category | form | strength | unit | contraindications | reorderLevel
+    String[][] sup = File_Handling.read("supplies", 8);
+
+    // Map itemID -> name (for display)
+    java.util.Map<String, String> nameByItem = new java.util.HashMap<>();
+    for (String[] r : sup) {
+        if (r == null || r.length < 2) continue;
+        nameByItem.put(Admin.t(r[0]), Admin.t(r[1]));
+    }
+
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Item ID","Name","Batch No","Expiry Date","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    java.time.LocalDate today = java.time.LocalDate.now();
+
+    for (String[] r : inv) {
+        if (r == null || r.length < 6) continue;
+        String itemId  = Admin.t(r[0]);
+        String batchNo = Admin.t(r[1]);
+        String expStr  = Admin.t(r[5]);
+        if (itemId.isEmpty()) continue;
+
+        java.time.LocalDate exp = d(expStr);
+        String status = expiryStatus(exp, today);
+
+        // keep ONLY expired rows
+        if (!"Expired".equals(status)) continue;
+
+        String name = nameByItem.getOrDefault(itemId, "N/A");
+        model.addRow(new Object[]{ itemId, name, batchNo, expStr, status });
+    }
+
+    // Set model into your table (bottom table in your GUI)
+    tblED.setModel(model);
+}
+
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -49,14 +129,9 @@ public class Admin_GUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jLabel3 = new javax.swing.JLabel();
         AdminPanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         lblWelcome = new javax.swing.JLabel();
-        selection = new javax.swing.JComboBox<>();
         btnEnter = new javax.swing.JButton();
         btnHome = new javax.swing.JButton();
         btnLogOut = new javax.swing.JButton();
@@ -64,30 +139,20 @@ public class Admin_GUI extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         tblPre = new javax.swing.JTable();
         jLabel4 = new javax.swing.JLabel();
-
-        jButton1.setText("Dispense");
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Patient ID", "Prescription", "Quantity", "Dispense Status"
-            }
-        ));
-        jTable1.setDoubleBuffered(true);
-        jScrollPane1.setViewportView(jTable1);
-
-        jLabel3.setText("Prescription");
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tblQuantity = new javax.swing.JTable();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tblED = new javax.swing.JTable();
+        btnAdd = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        btnDelete = new javax.swing.JButton();
+        selection2 = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(194, 208, 223));
         setBounds(new java.awt.Rectangle(0, 0, 900, 600));
-        setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
 
         AdminPanel.setBackground(new java.awt.Color(194, 208, 223));
         AdminPanel.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
@@ -98,22 +163,13 @@ public class Admin_GUI extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("ADMIN PANEL ");
+        jLabel1.setText("ADMIN DASHBOARD");
 
         lblWelcome.setFont(new java.awt.Font("Times New Roman", 2, 16)); // NOI18N
         lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblWelcome.setText("Welcome");
         lblWelcome.setToolTipText("");
         lblWelcome.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-
-        selection.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
-        selection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User" }));
-        selection.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        selection.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                selectionActionPerformed(evt);
-            }
-        });
 
         btnEnter.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         btnEnter.setText("➜");
@@ -159,41 +215,111 @@ public class Admin_GUI extends javax.swing.JFrame {
         tblPre.setDoubleBuffered(true);
         jScrollPane2.setViewportView(tblPre);
 
-        jLabel4.setText("Prescription");
+        jLabel4.setText("Pending Prescription");
+
+        tblQuantity.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(tblQuantity);
+
+        jLabel5.setText("Low Stock Item");
+
+        tblED.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane4.setViewportView(tblED);
+
+        btnAdd.setText("ADD ");
+        btnAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddActionPerformed(evt);
+            }
+        });
+
+        jLabel6.setText("Expired Item");
+
+        btnDelete.setText("DELETE");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+
+        selection2.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
+        selection2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Assistance", "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User", " ", " " }));
+        selection2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        selection2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                selection2ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout AdminPanelLayout = new javax.swing.GroupLayout(AdminPanel);
         AdminPanel.setLayout(AdminPanelLayout);
         AdminPanelLayout.setHorizontalGroup(
             AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(AdminPanelLayout.createSequentialGroup()
                 .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdminPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblWelcome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdminPanelLayout.createSequentialGroup()
-                        .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(AdminPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 888, Short.MAX_VALUE))
                     .addGroup(AdminPanelLayout.createSequentialGroup()
                         .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(AdminPanelLayout.createSequentialGroup()
-                                .addGap(302, 302, 302)
-                                .addComponent(btnDispense))
+                                .addGap(388, 388, 388)
+                                .addComponent(jLabel4))
                             .addGroup(AdminPanelLayout.createSequentialGroup()
-                                .addGap(291, 291, 291)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(AdminPanelLayout.createSequentialGroup()
-                                .addGap(414, 414, 414)
-                                .addComponent(jLabel4)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addGap(401, 401, 401)
+                                .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel5)
+                                    .addComponent(btnDispense))))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(AdminPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane2))
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addContainerGap())
+            .addGroup(AdminPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(AdminPanelLayout.createSequentialGroup()
+                        .addComponent(jScrollPane3)
+                        .addContainerGap())
+                    .addGroup(AdminPanelLayout.createSequentialGroup()
+                        .addComponent(selection2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(4, 4, 4)
+                        .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(130, 130, 130)
+                        .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 228, Short.MAX_VALUE)
+                        .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdminPanelLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdminPanelLayout.createSequentialGroup()
+                                .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(btnAdd)
+                                    .addComponent(jLabel6))
+                                .addGap(407, 407, 407))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdminPanelLayout.createSequentialGroup()
+                                .addComponent(btnDelete)
+                                .addGap(397, 397, 397))))))
         );
         AdminPanelLayout.setVerticalGroup(
             AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -201,20 +327,31 @@ public class Admin_GUI extends javax.swing.JFrame {
                 .addGap(15, 15, 15)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblWelcome)
-                .addGap(18, 18, 18)
                 .addGroup(AdminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblWelcome)
+                    .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(selection2, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 203, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnDispense, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -231,10 +368,6 @@ public class Admin_GUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_selectionActionPerformed
-
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
     String choice = (String) selection.getSelectedItem();
     Admin.openScreen(choice);
@@ -249,10 +382,161 @@ public class Admin_GUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLogOutActionPerformed
 
     private void btnDispenseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDispenseActionPerformed
-    Admin.openOnCommand(this, new Admin_Dispense());        // TODO add your handling code here:
+    // 1) Make sure a row is selected (UI index)
+    int viewRow = tblPre.getSelectedRow();
+    if (viewRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a prescription to view.");
+        return;
+    }
+
+    // 2) Convert to model row (important if table is sorted/filtered)
+    int modelRow = tblPre.convertRowIndexToModel(viewRow);
+
+    // 3) Read the Prescription ID cell from the model
+    Object cell = tblPre.getModel().getValueAt(modelRow, COL_PRE_ID);
+    String pid = Admin.t(cell == null ? "" : cell.toString());
+    if (pid.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Selected row has no Prescription ID.");
+        return;
+    }
+
+    // 4) Open the dispense frame with the ID pre-filled (labels stay empty)
+    try {
+        Admin.openOnCommand(this, new Admin_Dispense(pid));
+    } catch (Throwable ignore) {
+        // Fallback if you don't use Admin.openOnCommand
+        new Admin_Dispense(pid).setVisible(true);
+        this.dispose();
+    }      // TODO add your handling code here:
     }//GEN-LAST:event_btnDispenseActionPerformed
 
-             
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+    Admin.openOnCommand(this, new Admin_Add_Inventory());        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+ int viewRow = tblED.getSelectedRow();              // <-- use your table name here
+    if (viewRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a batch to delete.");
+        return;
+    }
+    int modelRow = tblED.convertRowIndexToModel(viewRow);
+
+    // Columns in loadExpiryStatusTable(): 0 Item ID | 1 Name | 2 Batch No | 3 Expiry | 4 Status
+    String itemId = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 0)));
+    String batchNo = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 2)));
+    String status  = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 4)));
+
+    // 2) Only allow delete if Expired
+    if (!"EXPIRED".equalsIgnoreCase(status)) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Only EXPired batches can be deleted.");
+        return;
+    }
+
+    int ok = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Delete expired batch?\nItem: " + itemId + "\nBatch: " + batchNo,
+            "Confirm Delete",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+    if (ok != javax.swing.JOptionPane.YES_OPTION) return;
+
+    // 3) Read file, keep everything except matching (itemID & batchNo)
+    String[][] inv = File_Handling.read("inventory", 7);   // itemID|batchNo|orderDate|quantity|unit|expiryDate|location
+    java.util.List<String[]> keep = new java.util.ArrayList<>();
+    boolean removed = false;
+
+    for (String[] r : inv) {
+        if (r == null || r.length == 0) continue;
+        String id = (r[0] == null) ? "" : r[0].trim();
+        String bn = (r[1] == null) ? "" : r[1].trim();
+
+        if (id.equalsIgnoreCase(itemId) && bn.equalsIgnoreCase(batchNo)) {
+            removed = true;                     // skip -> delete
+            continue;
+        }
+        if (r.length < 7) r = java.util.Arrays.copyOf(r, 7);
+        keep.add(r);
+    }
+
+    if (!removed) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Batch not found or already deleted.");
+        return;
+    }
+
+    // 4) Write back & refresh UI
+    File_Handling.overwrite("inventory", keep.toArray(new String[keep.size()][7]));
+    javax.swing.JOptionPane.showMessageDialog(this, "Batch " + batchNo + " of " + itemId + " deleted.");
+    loadExpiredItem();     // re-populate table
+    tblED.clearSelection();            // TODO add your handling code here:
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void selection2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selection2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_selection2ActionPerformed
+
+    
+    //LOAD LOW STOCK TABLE
+    
+    private static int toInt(String s) {
+    try { return Integer.parseInt(Admin.t(s)); } catch (Exception e) { return 0; }
+}
+
+
+// --- fill the FIRST table with ONLY "Low On Stock" items ---
+private void loadLowStock() {
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+
+    // supplies: itemID | name | category | form | strength | unit | contraindications | reorderLevel
+    String[][] sup = File_Handling.read("supplies", 8);
+
+    // 1) Sum quantity by item from inventory
+    java.util.Map<String, Integer> qtyByItem = new java.util.LinkedHashMap<>();
+    for (String[] r : inv) {
+        if (r == null || r.length < 4) continue;
+        String id = Admin.t(r[0]);
+        int q = toInt(r[3]);
+        if (id.isEmpty() || q <= 0) continue;        // ignore invalid / non-positive
+        qtyByItem.put(id, qtyByItem.getOrDefault(id, 0) + q);
+    }
+
+    // 2) From supplies: name + reorder level; union of item IDs (include items even if not in inventory)
+    java.util.Map<String, String>  nameByItem = new java.util.HashMap<>();
+    java.util.Map<String, Integer> rlByItem   = new java.util.HashMap<>();
+    java.util.LinkedHashSet<String> allIds    = new java.util.LinkedHashSet<>(qtyByItem.keySet());
+
+    for (String[] r : sup) {
+        if (r == null || r.length < 8) continue;
+        String id = Admin.t(r[0]);
+        if (id.isEmpty()) continue;
+        nameByItem.put(id, Admin.t(r[1]));           // name
+        rlByItem.put(id, toInt(r[7]));               // reorderLevel
+        allIds.add(id);
+    }
+
+    // 3) Build model (filter to only Low On Stock)
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Item ID","Name","Quantity","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    for (String id : allIds) {
+        int qty   = qtyByItem.getOrDefault(id, 0);
+        String nm = nameByItem.getOrDefault(id, "N/A");
+        int rl    = rlByItem.getOrDefault(id, 0);
+
+        // Keep ONLY Low On Stock rows
+        if (qty > rl) continue;
+
+        model.addRow(new Object[]{ id, nm, qty, "Low On Stock" });
+    }
+
+    // Put the model on your top table
+    tblQuantity.setModel(model);
+}
+
     /**
      * @param args the command line arguments
      */
@@ -280,19 +564,25 @@ public class Admin_GUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel AdminPanel;
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnDispense;
     private javax.swing.JButton btnEnter;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogOut;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JComboBox<String> selection;
+    private javax.swing.JComboBox<String> selection1;
+    private javax.swing.JComboBox<String> selection2;
+    private javax.swing.JTable tblED;
     private javax.swing.JTable tblPre;
+    private javax.swing.JTable tblQuantity;
     // End of variables declaration//GEN-END:variables
 }

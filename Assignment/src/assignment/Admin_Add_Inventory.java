@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author SHANICEWONG
@@ -41,18 +41,17 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
+        tfED = new javax.swing.JTextField();
+        tfBN = new javax.swing.JTextField();
         tfIID = new javax.swing.JTextField();
-        tfIID1 = new javax.swing.JTextField();
-        tfIID2 = new javax.swing.JTextField();
-        tfIID3 = new javax.swing.JTextField();
-        tfIID4 = new javax.swing.JTextField();
-        tfIID5 = new javax.swing.JTextField();
+        tfOD = new javax.swing.JTextField();
+        tfQ = new javax.swing.JTextField();
+        tfU = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
         setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -115,47 +114,47 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
         jLabel8.setText("Expiry Date :");
         jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 410, -1, 30));
 
+        tfED.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tfEDActionPerformed(evt);
+            }
+        });
+        jPanel1.add(tfED, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 410, 450, 30));
+
+        tfBN.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tfBNActionPerformed(evt);
+            }
+        });
+        jPanel1.add(tfBN, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, 450, 30));
+
         tfIID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfIIDActionPerformed(evt);
             }
         });
-        jPanel1.add(tfIID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 410, 450, 30));
+        jPanel1.add(tfIID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 130, 450, 30));
 
-        tfIID1.addActionListener(new java.awt.event.ActionListener() {
+        tfOD.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIID1ActionPerformed(evt);
+                tfODActionPerformed(evt);
             }
         });
-        jPanel1.add(tfIID1, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 123, 450, 30));
+        jPanel1.add(tfOD, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 230, 450, 30));
 
-        tfIID2.addActionListener(new java.awt.event.ActionListener() {
+        tfQ.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIID2ActionPerformed(evt);
+                tfQActionPerformed(evt);
             }
         });
-        jPanel1.add(tfIID2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, 450, 30));
+        jPanel1.add(tfQ, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 290, 450, 30));
 
-        tfIID3.addActionListener(new java.awt.event.ActionListener() {
+        tfU.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIID3ActionPerformed(evt);
+                tfUActionPerformed(evt);
             }
         });
-        jPanel1.add(tfIID3, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 230, 450, 30));
-
-        tfIID4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIID4ActionPerformed(evt);
-            }
-        });
-        jPanel1.add(tfIID4, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 290, 450, 30));
-
-        tfIID5.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIID5ActionPerformed(evt);
-            }
-        });
-        jPanel1.add(tfIID5, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 350, 450, 30));
+        jPanel1.add(tfU, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 350, 450, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -176,6 +175,58 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+           // 1) Read & sanitize inputs
+    String iid  = Admin.t(tfIID.getText()).replace("|","/");
+    String batchNo  = Admin.t(tfBN.getText()).replace("|","/");
+    String ordDate  = Admin.t(tfOD.getText()).replace("|","/");
+    String qtyStr   = Admin.t(tfQ.getText());
+    String unit     = Admin.t(tfU.getText()).replace("|","/");
+    String expDate  = Admin.t(tfED.getText()).replace("|","/");
+    String location = Admin.t(tfL.getText()).replace("|","/");
+
+    // 2) All fields required
+    if (iid.isEmpty() || batchNo.isEmpty() || ordDate.isEmpty()
+            || qtyStr.isEmpty() || unit.isEmpty() || expDate.isEmpty() || location.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+        return;
+    }
+
+    // 3) Quantity must be a positive integer
+    int qty;
+    try {
+        qty = Integer.parseInt(qtyStr);
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Quantity must be an integer.");
+        return;
+    }
+    if (qty <= 0) {
+        JOptionPane.showMessageDialog(this, "Quantity must be greater than 0.");
+        return;
+    }
+
+    // 4) Duplicate batch number check (batchNo must be unique across the file)
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+    for (String[] r : inv) {
+        if (r == null || r.length < 2) continue;
+        String existingBatch = (r[1] == null) ? "" : r[1].trim();
+        if (batchNo.equalsIgnoreCase(existingBatch)) {
+            JOptionPane.showMessageDialog(this, "Batch number already exists.");
+            return;
+        }
+    }
+
+    // 5) Append
+    String[] row = {
+            iid, batchNo, ordDate,
+            String.valueOf(qty), unit, expDate, location
+    };
+    File_Handling.append("inventory", row);
+
+    JOptionPane.showMessageDialog(this, "Inventory batch added successfully.");
+
+    // 6) Clear fields for next entry
+    Admin.clearField(tfIID, tfBN, tfOD, tfQ, tfU, tfED, tfL);
 
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
@@ -184,29 +235,29 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_tfLActionPerformed
 
+    private void tfEDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfEDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tfEDActionPerformed
+
+    private void tfBNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfBNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tfBNActionPerformed
+
     private void tfIIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIIDActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tfIIDActionPerformed
 
-    private void tfIID1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIID1ActionPerformed
+    private void tfODActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfODActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfIID1ActionPerformed
+    }//GEN-LAST:event_tfODActionPerformed
 
-    private void tfIID2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIID2ActionPerformed
+    private void tfQActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfQActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfIID2ActionPerformed
+    }//GEN-LAST:event_tfQActionPerformed
 
-    private void tfIID3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIID3ActionPerformed
+    private void tfUActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfUActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfIID3ActionPerformed
-
-    private void tfIID4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIID4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tfIID4ActionPerformed
-
-    private void tfIID5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIID5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tfIID5ActionPerformed
+    }//GEN-LAST:event_tfUActionPerformed
 
     /**
      * @param args the command line arguments
@@ -246,12 +297,12 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JTextField tfBN;
+    private javax.swing.JTextField tfED;
     private javax.swing.JTextField tfIID;
-    private javax.swing.JTextField tfIID1;
-    private javax.swing.JTextField tfIID2;
-    private javax.swing.JTextField tfIID3;
-    private javax.swing.JTextField tfIID4;
-    private javax.swing.JTextField tfIID5;
     private javax.swing.JTextField tfL;
+    private javax.swing.JTextField tfOD;
+    private javax.swing.JTextField tfQ;
+    private javax.swing.JTextField tfU;
     // End of variables declaration//GEN-END:variables
 }
