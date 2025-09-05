@@ -17,7 +17,117 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
      */
     public Admin_Stock_Report_GUI() {
         initComponents();
+        loadStockSummaryTable();
+        loadExpiryStatusTable();
     }
+    
+    // --- helpers (keep these once in the class) ---
+
+private static int toInt(String s) {
+    try { return Integer.parseInt(Admin.t(s)); } catch (Exception e) { return 0; }
+}
+
+// --- fill the FIRST table: Item ID | Name | Quantity | Status ---
+private void loadStockSummaryTable() {
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+
+    // supplies:  itemID | name | category | form | strength | unit | contraindications | reorderLevel
+    String[][] sup = File_Handling.read("supplies", 8);
+
+    // 1) sum quantity by item from inventory
+    java.util.Map<String, Integer> qtyByItem = new java.util.LinkedHashMap<>();
+    for (String[] r : inv) {
+        if (r == null || r.length < 4) continue;
+        String id = Admin.t(r[0]);
+        int q = toInt(r[3]);
+        if (id.isEmpty() || q <= 0) continue;
+        qtyByItem.put(id, qtyByItem.getOrDefault(id, 0) + q);
+    }
+
+    // 2) from supplies: name + reorder level; union of item IDs (even if zero stock)
+    java.util.Map<String, String>  nameByItem = new java.util.HashMap<>();
+    java.util.Map<String, Integer> rlByItem   = new java.util.HashMap<>();
+    java.util.LinkedHashSet<String> allIds    = new java.util.LinkedHashSet<>(qtyByItem.keySet());
+
+    for (String[] r : sup) {
+        if (r == null || r.length < 8) continue;
+        String id = Admin.t(r[0]);
+        if (id.isEmpty()) continue;
+        nameByItem.put(id, Admin.t(r[1]));   // name
+        rlByItem.put(id, toInt(r[7])); // reorder level
+        allIds.add(id);
+    }
+
+    // 3) build model
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(new Object[]{"Item ID","Name","Quantity","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    for (String id : allIds) {
+        int qty    = qtyByItem.getOrDefault(id, 0);
+        String nm  = nameByItem.getOrDefault(id, "N/A");
+        int rl     = rlByItem.getOrDefault(id, 0);
+        String st  = (qty <= rl) ? "Low On Stock" : "Sufficient";
+        model.addRow(new Object[]{ id, nm, qty, st });
+    }
+
+    // use your actual top-table variable name
+    tblQuantity.setModel(model);
+}
+
+private static java.time.LocalDate d(String s) {
+    try { return java.time.LocalDate.parse(Admin.t(s)); } catch (Exception e) { return null; }
+}
+
+private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
+    if (exp == null) return "Unknown";
+    if (!exp.isAfter(today)) return "Expired"; // today >= exp
+    long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
+    return (days <= 30) ? "Expiring Soon" : "Safe to Use";
+}
+
+private void loadExpiryStatusTable() {
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+
+    // supplies:  itemID | name | category | form | strength | unit | contraindications | reorderLevel
+    String[][] sup = File_Handling.read("supplies", 8);
+
+    // map itemID -> name (for display)
+    java.util.Map<String, String> nameByItem = new java.util.HashMap<>();
+    for (String[] r : sup) {
+        if (r == null || r.length < 2) continue;
+        nameByItem.put(Admin.t(r[0]), Admin.t(r[1]));
+    }
+
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Item ID","Name","Batch No","Expiry Date","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    java.time.LocalDate today = java.time.LocalDate.now();
+
+    for (String[] r : inv) {
+        if (r == null || r.length < 6) continue;
+        String itemId  = Admin.t(r[0]);
+        String batchNo = Admin.t(r[1]);
+        String expStr  = Admin.t(r[5]);
+
+        if (itemId.isEmpty()) continue;
+
+        String name   = nameByItem.getOrDefault(itemId, "N/A");
+        java.time.LocalDate exp = d(expStr);
+        String status = expiryStatus(exp, today);
+
+        model.addRow(new Object[]{ itemId, name, batchNo, expStr, status });
+    }
+
+    // TODO: change jTable2 to your bottom table variable name if different
+    tblED.setModel(model);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -34,14 +144,15 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblED = new javax.swing.JTable();
         selection = new javax.swing.JComboBox<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblQuantity = new javax.swing.JTable();
+        btnManageInventory = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
-        setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setMaximumSize(new java.awt.Dimension(700, 400));
@@ -78,7 +189,7 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
             }
         });
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblED.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -89,7 +200,7 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblED);
 
         selection.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
         selection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User" }));
@@ -100,6 +211,26 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
             }
         });
 
+        tblQuantity.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(tblQuantity);
+
+        btnManageInventory.setText("Manage Inventory");
+        btnManageInventory.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManageInventoryActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -107,7 +238,7 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 888, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -116,13 +247,18 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 888, Short.MAX_VALUE))
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnManageInventory)
+                .addGap(336, 336, 336))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
+                .addGap(26, 26, 26)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -132,9 +268,13 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(34, 34, 34)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(361, Short.MAX_VALUE))
+                .addGap(43, 43, 43)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addComponent(btnManageInventory)
+                .addGap(26, 26, 26))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -169,6 +309,10 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_selectionActionPerformed
 
+    private void btnManageInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageInventoryActionPerformed
+    Admin.openOnCommand(this, new Admin_Manage_Inventory_GUI());        // TODO add your handling code here:
+    }//GEN-LAST:event_btnManageInventoryActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -196,12 +340,15 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEnter;
+    private javax.swing.JButton btnManageInventory;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JComboBox<String> selection;
+    private javax.swing.JTable tblED;
+    private javax.swing.JTable tblQuantity;
     // End of variables declaration//GEN-END:variables
 }
