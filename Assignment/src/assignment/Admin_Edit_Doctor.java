@@ -17,7 +17,11 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
      */
     public Admin_Edit_Doctor() {
         initComponents();
+        
     }
+    private String[][] userTable, doctorTable;
+    private int userIndex = -1,doctorIndex = -1;
+    private String linkUserId = null;
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -33,12 +37,12 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         btnCancel = new javax.swing.JButton();
         btnEdit = new javax.swing.JButton();
-        tfD = new javax.swing.JTextField();
-        tfID = new javax.swing.JTextField();
-        tfDES = new javax.swing.JTextField();
-        tfTime = new javax.swing.JTextField();
-        tfT = new javax.swing.JTextField();
-        tfV = new javax.swing.JTextField();
+        tfCN = new javax.swing.JTextField();
+        tfDID = new javax.swing.JTextField();
+        tfFN = new javax.swing.JTextField();
+        tfE = new javax.swing.JTextField();
+        tfP = new javax.swing.JTextField();
+        tfS = new javax.swing.JTextField();
         btnEnter = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -46,10 +50,11 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
         jLabel12 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
+        lblUID = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 700, 400));
-        setMaximumSize(new java.awt.Dimension(700, 400));
         setMinimumSize(new java.awt.Dimension(700, 400));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
@@ -73,9 +78,9 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
             }
         });
 
-        tfID.addActionListener(new java.awt.event.ActionListener() {
+        tfDID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIDActionPerformed(evt);
+                tfDIDActionPerformed(evt);
             }
         });
 
@@ -105,6 +110,14 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel7.setText("Contact Number :");
 
+        lblUID.setBackground(new java.awt.Color(255, 255, 255));
+        lblUID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        lblUID.setOpaque(true);
+        lblUID.setPreferredSize(new java.awt.Dimension(64, 19));
+
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel4.setText("User ID :");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -114,31 +127,38 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(58, 58, 58)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel1)
-                                .addGap(81, 81, 81))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel7)
-                                    .addComponent(jLabel8)
-                                    .addComponent(jLabel12)
-                                    .addComponent(jLabel6)
-                                    .addComponent(jLabel5))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel1)
+                                        .addGap(81, 81, 81))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(jLabel7)
+                                            .addComponent(jLabel8)
+                                            .addComponent(jLabel12)
+                                            .addComponent(jLabel6)
+                                            .addComponent(jLabel5))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(tfE)
+                                            .addComponent(tfCN)
+                                            .addComponent(tfS, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE)
+                                            .addComponent(tfP)
+                                            .addComponent(tfFN)))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(tfDID, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(tfTime)
-                                    .addComponent(tfD)
-                                    .addComponent(tfV, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE)
-                                    .addComponent(tfT)
-                                    .addComponent(tfDES)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(tfID, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(42, 42, 42)
+                                .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(lblUID, javax.swing.GroupLayout.PREFERRED_SIZE, 446, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(265, 265, 265)
                         .addComponent(btnCancel)
@@ -158,34 +178,38 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
                         .addComponent(jLabel1)
                         .addGap(24, 24, 24)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(tfID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(tfDID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3))
-                        .addGap(13, 13, 13)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel5)
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel6))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(tfT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(tfDES, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jLabel3))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4)
+                    .addComponent(lblUID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel5)
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel7)
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(tfD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(tfTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(tfV, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel12))))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
+                        .addComponent(jLabel6))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(tfP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(tfFN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel7)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(tfCN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(tfE, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(tfS, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel12))))
+                .addGap(34, 34, 34)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancel)
                     .addComponent(btnEdit))
@@ -211,16 +235,120 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+   // Safety: make sure the Enter flow already ran and found a patient row
+    if (doctorTable == null || doctorIndex < 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please search a Doctor ID first (press the ➜ button).");
+        return;
+    }
 
+    // Ensure rows are the expected width before we write back
+    doctorTable[doctorIndex] = Admin.pad(doctorTable[doctorIndex], 8); // patient has 15 cols
+    String[] dr = doctorTable[doctorIndex];
+
+    String[] ur = null;
+    if (userTable != null && userIndex >= 0) {
+        userTable[userIndex] = Admin.pad(userTable[userIndex], 4);          // user has 4 cols
+        ur = userTable[userIndex];
+    }
+
+    /* ---------------- gather new values (blank input = keep old) ---------------- */
+    // From user.txt (userID | full name | password | role)
+    String newFullName = (ur != null) 
+            ? Admin.editOrKeep(ur[1], tfFN) 
+            : Admin.t(tfFN.getText());     // if user row missing, still allow a rename to sync into patient
+        String newPassword = (ur != null) 
+            ? Admin.editOrKeep(ur[2], tfP) 
+            : Admin.t(tfP.getText());
+
+    // From patient.txt
+    dr[2]  = newFullName;                            // keep patient fullName in sync with user
+    dr[4]  = Admin.editOrKeep(dr[4],  tfCN);    // contact_no
+    dr[5]  = Admin.editOrKeep(dr[5],  tfE);      // email
+    dr[3]  = Admin.editOrKeep(dr[3],  tfS);    // address
+ 
+    // (We’re not touching nationality, IC, DOB, gender, blood type.)
+
+    // Write back to user if we actually have a user row
+    if (ur != null) {
+        ur[1] = newFullName;   // full name
+        ur[2] = newPassword;   // password
+    } else {
+        // If the linked user row is missing, warn but still save patient part
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Warning: Linked user record (User ID: " + (linkUserId == null ? "" : linkUserId) + ") was not found.\n" +
+            "Doctor details saved; name and password not updated.");
+    }
+
+    /* ---------------- persist both files ---------------- */
+    File_Handling.overwrite("doctor", doctorTable);
+    if (ur != null) {
+        File_Handling.overwrite("user", userTable);
+    }
+
+    javax.swing.JOptionPane.showMessageDialog(this, "Doctor details updated successfully.");
+
+    // Reset and clear for next edit
+    linkUserId = null;
+    userIndex = -1;
+    doctorIndex = -1;
+    userTable = null;
+    doctorTable = null;
+
+    Admin.clearField(tfDID, tfP, tfFN, tfCN, tfE, tfS);
+    lblUID.setText("");
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 
-    private void tfIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIDActionPerformed
+    private void tfDIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfDIDActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfIDActionPerformed
+    }//GEN-LAST:event_tfDIDActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
+        String did = Admin.t(tfDID.getText());   
+    if (did.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please enter a Doctor ID.");
+        return;
+    }
 
+    // 2) Find patient row by PatientID (col 0) in patient.txt
+    doctorTable = File_Handling.read("doctor", 8);
+    doctorIndex  = Admin.findIndex(doctorTable, /*PatientID col*/0, did);
+    if (doctorIndex == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Doctor ID \"" + did + "\" not found.");
+        Admin.clearField(tfP, tfFN, tfCN, tfE, tfS);
+        return;
+    }
+    String[] dr = Admin.pad(doctorTable[doctorIndex], 8);
+
+    // 3) Linked USER ID is column 1 in patient.txt
+    linkUserId = Admin.t(dr[1]);
+
+    // 4) Load full name + password from user.txt using that USER ID
+    userTable = File_Handling.read("user", 4);              // userID|full name|password|role
+    userIndex = Admin.findIndex(userTable, /*userID col*/0, linkUserId);
+
+    if (userIndex == -1) {
+        // user row missing: clear name/pw but still show the patient fields
+        tfFN.setText("");
+        tfP.setText("");
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Linked user record (User ID: " + linkUserId + ") not found. You can still view patient details.");
+    } else {
+        String[] ur = Admin.pad(userTable[userIndex], 4);
+        tfFN.setText(Admin.t(ur[1]));     // full name from user.txt
+        tfP.setText(Admin.t(ur[2]));       // password from user.txt
+        lblUID.setText(Admin.t(ur [0]));
+    }
+
+    // 5) Fill the patient-only fields from patient.txt
+    // patient: [0]patientID [1]userID [2]fullName [3]nationality [4]IC [5]DOB [6]gender
+    //          [7]contact [8]email [9]address [10]emergency [11]chronic [12]allergy [13]insurance [14]blood
+    tfCN.setText(   Admin.t(dr[4])  );
+    tfE.setText(     Admin.t(dr[5])  );
+    tfS.setText(   Admin.t(dr[3])  );
+   
+
+    javax.swing.JOptionPane.showMessageDialog(this, "Doctor found. You can edit now.");
     }//GEN-LAST:event_btnEnterActionPerformed
 
     /**
@@ -256,16 +384,18 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField tfD;
-    private javax.swing.JTextField tfDES;
-    private javax.swing.JTextField tfID;
-    private javax.swing.JTextField tfT;
-    private javax.swing.JTextField tfTime;
-    private javax.swing.JTextField tfV;
+    private javax.swing.JLabel lblUID;
+    private javax.swing.JTextField tfCN;
+    private javax.swing.JTextField tfDID;
+    private javax.swing.JTextField tfE;
+    private javax.swing.JTextField tfFN;
+    private javax.swing.JTextField tfP;
+    private javax.swing.JTextField tfS;
     // End of variables declaration//GEN-END:variables
 }
