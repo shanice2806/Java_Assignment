@@ -18,6 +18,8 @@ public class Admin_GUI extends javax.swing.JFrame {
     public Admin_GUI() {
         initComponents();
         loadPrescriptionTable();
+        loadExpiredItem();
+        loadLowStock();
         
     }
 
@@ -26,7 +28,7 @@ public class Admin_GUI extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, "+ fullname);
         loadPrescriptionTable();
     }
-
+     //LOAD PRESCRIPTION TABLE
      private void loadPrescriptionTable() {
         // Make sure this matches your JTable variable name in the form
         // (from your screenshot it’s tblPre)
@@ -41,6 +43,62 @@ public class Admin_GUI extends javax.swing.JFrame {
      
      private static final int COL_PRE_ID = 0; 
      
+     
+     //LOAD EXPIRY TABLE
+     private static java.time.LocalDate d(String s) {
+    try { return java.time.LocalDate.parse(Admin.t(s)); } catch (Exception e) { return null; }
+}
+
+private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
+    if (exp == null) return "Unknown";
+    if (!exp.isAfter(today)) return "Expired"; // today >= exp
+    long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
+    return (days <= 30) ? "Expiring Soon" : "Safe to Use";
+}
+
+     private void loadExpiredItem() {
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+
+    // supplies: itemID | name | category | form | strength | unit | contraindications | reorderLevel
+    String[][] sup = File_Handling.read("supplies", 8);
+
+    // Map itemID -> name (for display)
+    java.util.Map<String, String> nameByItem = new java.util.HashMap<>();
+    for (String[] r : sup) {
+        if (r == null || r.length < 2) continue;
+        nameByItem.put(Admin.t(r[0]), Admin.t(r[1]));
+    }
+
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Item ID","Name","Batch No","Expiry Date","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    java.time.LocalDate today = java.time.LocalDate.now();
+
+    for (String[] r : inv) {
+        if (r == null || r.length < 6) continue;
+        String itemId  = Admin.t(r[0]);
+        String batchNo = Admin.t(r[1]);
+        String expStr  = Admin.t(r[5]);
+        if (itemId.isEmpty()) continue;
+
+        java.time.LocalDate exp = d(expStr);
+        String status = expiryStatus(exp, today);
+
+        // keep ONLY expired rows
+        if (!"Expired".equals(status)) continue;
+
+        String name = nameByItem.getOrDefault(itemId, "N/A");
+        model.addRow(new Object[]{ itemId, name, batchNo, expStr, status });
+    }
+
+    // Set model into your table (bottom table in your GUI)
+    tblED.setModel(model);
+}
+
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -361,10 +419,124 @@ public class Admin_GUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-        // TODO add your handling code here:
+ int viewRow = tblED.getSelectedRow();              // <-- use your table name here
+    if (viewRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a batch to delete.");
+        return;
+    }
+    int modelRow = tblED.convertRowIndexToModel(viewRow);
+
+    // Columns in loadExpiryStatusTable(): 0 Item ID | 1 Name | 2 Batch No | 3 Expiry | 4 Status
+    String itemId = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 0)));
+    String batchNo = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 2)));
+    String status  = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 4)));
+
+    // 2) Only allow delete if Expired
+    if (!"EXPIRED".equalsIgnoreCase(status)) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Only EXPired batches can be deleted.");
+        return;
+    }
+
+    int ok = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Delete expired batch?\nItem: " + itemId + "\nBatch: " + batchNo,
+            "Confirm Delete",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+    if (ok != javax.swing.JOptionPane.YES_OPTION) return;
+
+    // 3) Read file, keep everything except matching (itemID & batchNo)
+    String[][] inv = File_Handling.read("inventory", 7);   // itemID|batchNo|orderDate|quantity|unit|expiryDate|location
+    java.util.List<String[]> keep = new java.util.ArrayList<>();
+    boolean removed = false;
+
+    for (String[] r : inv) {
+        if (r == null || r.length == 0) continue;
+        String id = (r[0] == null) ? "" : r[0].trim();
+        String bn = (r[1] == null) ? "" : r[1].trim();
+
+        if (id.equalsIgnoreCase(itemId) && bn.equalsIgnoreCase(batchNo)) {
+            removed = true;                     // skip -> delete
+            continue;
+        }
+        if (r.length < 7) r = java.util.Arrays.copyOf(r, 7);
+        keep.add(r);
+    }
+
+    if (!removed) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Batch not found or already deleted.");
+        return;
+    }
+
+    // 4) Write back & refresh UI
+    File_Handling.overwrite("inventory", keep.toArray(new String[keep.size()][7]));
+    javax.swing.JOptionPane.showMessageDialog(this, "Batch " + batchNo + " of " + itemId + " deleted.");
+    loadExpiredItem();     // re-populate table
+    tblED.clearSelection();            // TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed
 
-             
+    
+    //LOAD LOW STOCK TABLE
+    
+    private static int toInt(String s) {
+    try { return Integer.parseInt(Admin.t(s)); } catch (Exception e) { return 0; }
+}
+
+
+// --- fill the FIRST table with ONLY "Low On Stock" items ---
+private void loadLowStock() {
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[][] inv = File_Handling.read("inventory", 7);
+
+    // supplies: itemID | name | category | form | strength | unit | contraindications | reorderLevel
+    String[][] sup = File_Handling.read("supplies", 8);
+
+    // 1) Sum quantity by item from inventory
+    java.util.Map<String, Integer> qtyByItem = new java.util.LinkedHashMap<>();
+    for (String[] r : inv) {
+        if (r == null || r.length < 4) continue;
+        String id = Admin.t(r[0]);
+        int q = toInt(r[3]);
+        if (id.isEmpty() || q <= 0) continue;        // ignore invalid / non-positive
+        qtyByItem.put(id, qtyByItem.getOrDefault(id, 0) + q);
+    }
+
+    // 2) From supplies: name + reorder level; union of item IDs (include items even if not in inventory)
+    java.util.Map<String, String>  nameByItem = new java.util.HashMap<>();
+    java.util.Map<String, Integer> rlByItem   = new java.util.HashMap<>();
+    java.util.LinkedHashSet<String> allIds    = new java.util.LinkedHashSet<>(qtyByItem.keySet());
+
+    for (String[] r : sup) {
+        if (r == null || r.length < 8) continue;
+        String id = Admin.t(r[0]);
+        if (id.isEmpty()) continue;
+        nameByItem.put(id, Admin.t(r[1]));           // name
+        rlByItem.put(id, toInt(r[7]));               // reorderLevel
+        allIds.add(id);
+    }
+
+    // 3) Build model (filter to only Low On Stock)
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Item ID","Name","Quantity","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    for (String id : allIds) {
+        int qty   = qtyByItem.getOrDefault(id, 0);
+        String nm = nameByItem.getOrDefault(id, "N/A");
+        int rl    = rlByItem.getOrDefault(id, 0);
+
+        // Keep ONLY Low On Stock rows
+        if (qty > rl) continue;
+
+        model.addRow(new Object[]{ id, nm, qty, "Low On Stock" });
+    }
+
+    // Put the model on your top table
+    tblQuantity.setModel(model);
+}
+
     /**
      * @param args the command line arguments
      */
