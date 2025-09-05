@@ -105,7 +105,7 @@ public class Patient_Update_Profile_Dialog extends javax.swing.JDialog {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-        Admin.logout(this);
+        
     }//GEN-LAST:event_btnLogOutActionPerformed
 
     /**

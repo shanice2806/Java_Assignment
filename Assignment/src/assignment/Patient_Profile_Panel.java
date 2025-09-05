@@ -409,7 +409,7 @@ public class Patient_Profile_Panel extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-        Admin.logout(this);
+     
     }//GEN-LAST:event_btnLogOutActionPerformed
 
 

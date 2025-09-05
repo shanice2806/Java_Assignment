@@ -105,7 +105,7 @@ public class Patient_View_Doctor_Availability extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-        Admin.logout(this);
+     
     }//GEN-LAST:event_btnLogOutActionPerformed
 
     /**
