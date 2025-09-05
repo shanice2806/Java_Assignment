@@ -3,9 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.time.LocalDate;
+import java.util.logging.Logger;
 
 
 /**
@@ -44,7 +46,7 @@ public class Doctor_dashboard extends javax.swing.JFrame {
     }
 
         }
-    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
