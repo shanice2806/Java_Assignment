@@ -224,7 +224,66 @@ public class Admin_Edit_Nurse extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+            // Safety: make sure the Enter flow already ran and found a patient row
+    if (nurseTable == null || nurseIndex < 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please search a Nurse ID first (press the ➜ button).");
+        return;
+    }
 
+    // Ensure rows are the expected width before we write back
+    nurseTable[nurseIndex] = Admin.pad(nurseTable[nurseIndex], 7); // patient has 15 cols
+    String[] nu = nurseTable[nurseIndex];
+
+    String[] ur = null;
+    if (userTable != null && userIndex >= 0) {
+        userTable[userIndex] = Admin.pad(userTable[userIndex], 4);          // user has 4 cols
+        ur = userTable[userIndex];
+    }
+
+    /* ---------------- gather new values (blank input = keep old) ---------------- */
+    // From user.txt (userID | full name | password | role)
+    String newFullName = (ur != null) 
+            ? Admin.editOrKeep(ur[1], tfFN) 
+            : Admin.t(tfFN.getText());     // if user row missing, still allow a rename to sync into patient
+        String newPassword = (ur != null) 
+            ? Admin.editOrKeep(ur[2], tfP) 
+            : Admin.t(tfP.getText());
+
+    // From patient.txt
+    nu[2]  = newFullName;                            // keep patient fullName in sync with user
+    nu[3]  = Admin.editOrKeep(nu[3],  tfCN);    // contact_no
+    nu[4]  = Admin.editOrKeep(nu[4],  tfE);      // email
+
+
+
+    // Write back to user if we actually have a user row
+    if (ur != null) {
+        ur[1] = newFullName;   // full name
+        ur[2] = newPassword;   // password
+    } else {
+        // If the linked user row is missing, warn but still save patient part
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Warning: Linked user record (User ID: " + (linkUserId == null ? "" : linkUserId) + ") was not found.\n" +
+            "Nurse details saved; name and password not updated.");
+    }
+
+    /* ---------------- persist both files ---------------- */
+    File_Handling.overwrite("nurse", nurseTable);
+    if (ur != null) {
+        File_Handling.overwrite("user", userTable);
+    }
+
+    javax.swing.JOptionPane.showMessageDialog(this, "Nurse details updated successfully.");
+
+    // Reset and clear for next edit
+    linkUserId = null;
+    userIndex = -1;
+    nurseIndex = -1;
+    userTable = null;
+    nurseTable = null;
+
+    Admin.clearField(tfNID, tfP, tfFN, tfCN, tfE);
+    lblUID.setText("");
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 
@@ -240,14 +299,14 @@ public class Admin_Edit_Nurse extends javax.swing.JFrame {
     }
 
     // 2) Find patient row by PatientID (col 0) in patient.txt
-    nurseTable = File_Handling.read("nurse", 15);
+    nurseTable = File_Handling.read("nurse", 7);
     nurseIndex  = Admin.findIndex(nurseTable, /*NurseID col*/0, nid);
     if (nurseIndex == -1) {
         javax.swing.JOptionPane.showMessageDialog(this, "Nurse ID \"" + nid + "\" not found.");
         Admin.clearField(tfP, tfFN, tfCN, tfE);
         return;
     }
-    String[] nu = Admin.pad(nurseTable[nurseIndex], 15);
+    String[] nu = Admin.pad(nurseTable[nurseIndex], 7);
 
     // 3) Linked USER ID is column 1 in patient.txt
     linkUserId = Admin.t(nu[1]);
@@ -272,8 +331,8 @@ public class Admin_Edit_Nurse extends javax.swing.JFrame {
     // 5) Fill the patient-only fields from patient.txt
     // patient: [0]patientID [1]userID [2]fullName [3]nationality [4]IC [5]DOB [6]gender
     //          [7]contact [8]email [9]address [10]emergency [11]chronic [12]allergy [13]insurance [14]blood
-    tfCN.setText(   Admin.t(nu[7])  );
-    tfE.setText(     Admin.t(nu[8])  );
+    tfCN.setText(   Admin.t(nu[3])  );
+    tfE.setText(     Admin.t(nu[4])  );
 
 
     javax.swing.JOptionPane.showMessageDialog(this, "Nurse found. You can edit now.");

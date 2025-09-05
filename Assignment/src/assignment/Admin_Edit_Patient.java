@@ -387,7 +387,7 @@ public class Admin_Edit_Patient extends javax.swing.JFrame {
 
     // From patient.txt
     pr[2]  = newFullName;                            // keep patient fullName in sync with user
-    pr[7]  = Admin.editOrKeep(pr[7],  tfCC);    // contact_no
+    pr[7]  = Admin.editOrKeep(pr[7],  tfCN);    // contact_no
     pr[8]  = Admin.editOrKeep(pr[8],  tfE);      // email
     pr[9]  = Admin.editOrKeep(pr[9],  tfAdd);    // address
     pr[10] = Admin.editOrKeep(pr[10], tfECN);  // emergency_contact_no
