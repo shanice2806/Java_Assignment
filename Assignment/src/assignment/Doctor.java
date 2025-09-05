@@ -30,6 +30,7 @@ public class Doctor {
         public Inventory(String sku, String name, int stock){ this.sku=sku; this.name=name; this.stock=stock; }
     }
     private final File_Handling_Doctor store;
+    private String doctorId;
     private final Map<String, Patient> patients = new LinkedHashMap<>();
     private final List<Appointment> appts = new ArrayList<>();
     private final List<Inventory> inventory = new ArrayList<>();
@@ -38,7 +39,10 @@ public class Doctor {
         this.store = new File_Handling_Doctor(baseFolder);
         loadAll();
     }
-    
+    public Doctor(String baseFolder, String doctorId) {
+        this(baseFolder);          // reuse the 1-arg constructor
+        this.doctorId = doctorId;  // store it if you need it later
+    }
     private void loadAll(){
         for (String line : store.readFile("patients.txt")) {
             if (line.isBlank()) continue;
