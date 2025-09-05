@@ -20,7 +20,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
     public Admin_Dispense() {
         initComponents();
     }
-    
     private void setPrescriptionLabels(String[] r) {
     final String NA = "N/A";
     String[] a = (r == null) ? new String[13] : r;
@@ -38,6 +37,14 @@ public class Admin_Dispense extends javax.swing.JFrame {
     lblDS.setText(  a.length > 11 && a[11] != null ? a[11] : NA ); // dispenseStatus
     lblTS.setText(  a.length > 12 && a[12] != null ? a[12] : NA ); // therapyStatus
 }
+    public Admin_Dispense(String pid) {
+    this(); // calls the no-arg constructor (initComponents)
+    tfPID.setText(Admin.t(pid));
+    // Optional: make ID non-editable if you prefer
+    }
+    
+   
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -47,7 +54,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        btnEnter = new javax.swing.JButton();
         lblPD = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -67,7 +73,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
         jLabel20 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
-        btnEnter1 = new javax.swing.JButton();
+        btnEnter = new javax.swing.JButton();
         lblDID = new javax.swing.JLabel();
         lblPID = new javax.swing.JLabel();
         lblIID = new javax.swing.JLabel();
@@ -81,26 +87,16 @@ public class Admin_Dispense extends javax.swing.JFrame {
         lblTS = new javax.swing.JLabel();
         lblDS = new javax.swing.JLabel();
 
-        btnEnter.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnEnter.setText("➜");
-        btnEnter.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnEnterActionPerformed(evt);
-            }
-        });
-
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBounds(new java.awt.Rectangle(0, 25, 700, 400));
-        setMaximumSize(new java.awt.Dimension(700, 40));
-        setMinimumSize(new java.awt.Dimension(700, 400));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        setBounds(new java.awt.Rectangle(0, 25, 900, 600));
+        setMinimumSize(new java.awt.Dimension(900, 600));
 
         lblPD.setBackground(new java.awt.Color(194, 208, 223));
         lblPD.setMaximumSize(new java.awt.Dimension(700, 400));
         lblPD.setPreferredSize(new java.awt.Dimension(700, 400));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
-        jLabel1.setText("DISPENSE PRESCRIPTION");
+        jLabel1.setText("PRESCRIPTION");
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 2, 20)); // NOI18N
 
@@ -163,17 +159,21 @@ public class Admin_Dispense extends javax.swing.JFrame {
         jLabel19.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel19.setText("Doctor ID :");
 
-        btnEnter1.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnEnter1.setText("➜");
-        btnEnter1.addActionListener(new java.awt.event.ActionListener() {
+        btnEnter.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        btnEnter.setText("➜");
+        btnEnter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnEnter1ActionPerformed(evt);
+                btnEnterActionPerformed(evt);
             }
         });
 
-        lblDID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblDID.setBackground(new java.awt.Color(204, 204, 204));
+        lblDID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        lblDID.setOpaque(true);
 
-        lblPID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblPID.setBackground(new java.awt.Color(204, 204, 204));
+        lblPID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        lblPID.setOpaque(true);
 
         lblIID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
@@ -199,12 +199,11 @@ public class Admin_Dispense extends javax.swing.JFrame {
         lblPD.setLayout(lblPDLayout);
         lblPDLayout.setHorizontalGroup(
             lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, lblPDLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(141, 141, 141))
             .addGroup(lblPDLayout.createSequentialGroup()
                 .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(lblPDLayout.createSequentialGroup()
+                        .addGap(642, 642, 642)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(lblPDLayout.createSequentialGroup()
                         .addGap(89, 89, 89)
                         .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -238,7 +237,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPDLayout.createSequentialGroup()
                                 .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 319, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnEnter1, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPDLayout.createSequentialGroup()
                                 .addComponent(lblQ, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(8, 8, 8)
@@ -260,9 +259,9 @@ public class Admin_Dispense extends javax.swing.JFrame {
                             .addComponent(lblF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lblI, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(lblPDLayout.createSequentialGroup()
-                        .addGap(642, 642, 642)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(257, 257, 257)
+                        .addComponent(jLabel1)))
+                .addContainerGap(204, Short.MAX_VALUE))
         );
         lblPDLayout.setVerticalGroup(
             lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -275,7 +274,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
                     .addGroup(lblPDLayout.createSequentialGroup()
                         .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnEnter1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(11, 11, 11)
                         .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblDID, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -321,10 +320,19 @@ public class Admin_Dispense extends javax.swing.JFrame {
                     .addComponent(btnDispense))
                 .addGap(22, 22, 22)
                 .addComponent(jLabel2)
-                .addContainerGap(10, Short.MAX_VALUE))
+                .addContainerGap(210, Short.MAX_VALUE))
         );
 
-        getContentPane().add(lblPD, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 400));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lblPD, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lblPD, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -450,10 +458,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
     }//GEN-LAST:event_tfPIDActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
-
-    }//GEN-LAST:event_btnEnterActionPerformed
-
-    private void btnEnter1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnter1ActionPerformed
     String pid = (tfPID.getText() == null) ? "" : tfPID.getText().trim();
     if (pid.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Please enter a Prescription ID.");
@@ -481,7 +485,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
     // load into labels
     String[] row = table[found];
     setPrescriptionLabels(row);        
-    }//GEN-LAST:event_btnEnter1ActionPerformed
+    }//GEN-LAST:event_btnEnterActionPerformed
 
     
     
@@ -515,7 +519,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
     private javax.swing.JButton btnCancel;
     private javax.swing.JButton btnDispense;
     private javax.swing.JButton btnEnter;
-    private javax.swing.JButton btnEnter1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel12;

@@ -20,8 +20,19 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
     public Admin_Edit_Inventory() {
         initComponents();
     }
-    private String[][] inventoryTable = new String[0][0];
-    private int editIndex = -1;
+private String[][] invTable;
+private int invIndex = -1;
+
+private void setInvLabels(String[] r) {
+    final String NA = "N/A";
+    if (tfBN != null) tfBN.setText(r != null && r.length > 1 ? Admin.t(r[1]) : NA);
+    lblIID.setText(r != null && r.length > 0 ? Admin.t(r[0]) : NA);  // itemID
+    lblOD.setText(r != null && r.length > 2 ? Admin.t(r[2]) : NA);  // orderDate
+    lblQ.setText (r != null && r.length > 3 ? Admin.t(r[3]) : NA);  // quantity
+    lblU.setText (r != null && r.length > 4 ? Admin.t(r[4]) : NA);  // unit
+    lblED.setText(r != null && r.length > 5 ? Admin.t(r[5]) : NA);  // expiryDate
+}
+
 
 
     /**
@@ -43,7 +54,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         btnEnter = new javax.swing.JButton();
-        lblBN = new javax.swing.JLabel();
+        lblIID = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         lblOD = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -52,7 +63,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         lblU = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         lblED = new javax.swing.JLabel();
-        tfIID = new javax.swing.JTextField();
+        tfBN = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
@@ -97,11 +108,11 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel3.setText("Item ID :");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 130, 70, -1));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 190, 70, -1));
 
         jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel4.setText("Batch Number :");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 180, -1, 30));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 120, -1, 30));
 
         btnEnter.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         btnEnter.setText("➜");
@@ -112,11 +123,11 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         });
         jPanel1.add(btnEnter, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 120, 54, 40));
 
-        lblBN.setBackground(new java.awt.Color(204, 204, 204));
-        lblBN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        lblBN.setOpaque(true);
-        lblBN.setPreferredSize(new java.awt.Dimension(64, 19));
-        jPanel1.add(lblBN, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, 460, 30));
+        lblIID.setBackground(new java.awt.Color(204, 204, 204));
+        lblIID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        lblIID.setOpaque(true);
+        lblIID.setPreferredSize(new java.awt.Dimension(64, 19));
+        jPanel1.add(lblIID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, 460, 30));
 
         jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel5.setText("Order Date :");
@@ -158,12 +169,12 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         lblED.setPreferredSize(new java.awt.Dimension(64, 19));
         jPanel1.add(lblED, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 410, 460, 30));
 
-        tfIID.addActionListener(new java.awt.event.ActionListener() {
+        tfBN.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfIIDActionPerformed(evt);
+                tfBNActionPerformed(evt);
             }
         });
-        jPanel1.add(tfIID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 123, 381, 30));
+        jPanel1.add(tfBN, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 123, 381, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -184,7 +195,42 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-        
+// Must have loaded a row with the Enter button first
+    if (invTable == null || invIndex < 0 || invIndex >= invTable.length) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please search a Batch Number first.");
+        return;
+    }
+
+    // Get new location (trim, protect pipe)
+    String newLoc = Admin.t(tfL.getText()).replace("|", "/");
+    if (newLoc.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Location cannot be empty.");
+        tfL.requestFocus();
+        return;
+    }
+
+    // inventory row: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    String[] row = invTable[invIndex];
+    if (row == null) row = new String[7];
+    if (row.length < 7) row = java.util.Arrays.copyOf(row, 7);
+
+    row[6] = newLoc;               // update location only
+    invTable[invIndex] = row;      // write back into table
+
+    // Persist to the original txt file
+    File_Handling.overwrite("inventory", invTable);
+
+    javax.swing.JOptionPane.showMessageDialog(
+        this, "Location updated for batch " + Admin.t(row[1]) + "."
+    );
+
+    Admin.clearField(tfBN, tfL);
+    lblIID.setText("");
+    lblOD.setText("");
+    lblED.setText("");
+    lblQ.setText("");
+    lblU.setText("");
+    
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 
@@ -193,45 +239,41 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
     }//GEN-LAST:event_tfLActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
-        String id = (tfIID.getText() == null) ? "" : tfIID.getText().trim();
-        if (id.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please enter a Item ID.");
-            return;
+    String bn = Admin.t(tfBN.getText());
+    if (bn.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a Batch Number.");
+        return;
+    }
+
+    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    invTable = File_Handling.read("inventory", 7);
+
+    invIndex = -1;
+    for (int i = 0; i < invTable.length; i++) {
+        String[] r = invTable[i];
+        if (r != null && r.length > 1 && bn.equalsIgnoreCase(Admin.t(r[1]))) {
+            invIndex = i;
+            break;
         }
+    }
 
-        inventoryTable = File_Handling.read("inventory", 7);
-        editIndex = -1;
+    if (invIndex == -1) {
+        JOptionPane.showMessageDialog(this, "Batch \"" + bn + "\" not found.");
+        setInvLabels(null);
+        Admin.clearField(tfL);
+        return;
+    }
 
-        for (int i = 0; i < inventoryTable.length; i++) {
-            String[] row = inventoryTable[i];
-            if (row != null && row.length > 0 &&
-                id.equalsIgnoreCase(String.valueOf(row[0]).trim())) {
-                editIndex = i;
-                break;
-            }
-        }
-        if (editIndex == -1) {
-            JOptionPane.showMessageDialog(this, "Item ID \"" + id + "\" not found.");
-            Admin.clearField(tfIID,tfL);
-            return;
-        }
-
-        // Found → load existing values so the user can edit
-        String[] r = inventoryTable[editIndex];
-        tfL.setText(r[6]);
-        lblBN.setText(r[1]);
-        lblOD.setText(r[2]);
-        lblQ.setText(r[3]);
-        lblU.setText(r[4]);
-        lblED.setText(r[5]);
-
-        JOptionPane.showMessageDialog(this, "Item found. You can edit the fields now.");
+    // Found → show details
+    String[] r = invTable[invIndex];
+    setInvLabels(r);
+    tfL.setText(Admin.t(r[6]));   // location is editable
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
-    private void tfIIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfIIDActionPerformed
+    private void tfBNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfBNActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfIIDActionPerformed
+    }//GEN-LAST:event_tfBNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -272,12 +314,12 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lblBN;
     private javax.swing.JLabel lblED;
+    private javax.swing.JLabel lblIID;
     private javax.swing.JLabel lblOD;
     private javax.swing.JLabel lblQ;
     private javax.swing.JLabel lblU;
-    private javax.swing.JTextField tfIID;
+    private javax.swing.JTextField tfBN;
     private javax.swing.JTextField tfL;
     // End of variables declaration//GEN-END:variables
 }
