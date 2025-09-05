@@ -3,12 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-import javax.swing.DefaultListModel;
-import javax.swing.table.DefaultTableModel;
-import java.io.InputStream;
-import java.util.*;
-import java.util.stream.Collectors;
-import java.util.Scanner;
+
+import javax.swing.JOptionPane;
+
 
 
 /**
@@ -24,45 +21,10 @@ public class Guest_hospital_services_overview extends javax.swing.JFrame {
      */
 public Guest_hospital_services_overview() {
     initComponents();
-    setTitle("Hospital - Search a Doctor");
+    setTitle("Hospital - Search Doctor");
     setLocationRelativeTo(null);
+    loadServicesViaHelper();
 
-    // Configure table model (read-only)
-    doctorModel = new DefaultTableModel(new String[]{"DoctorID","Doctor Name","Specialty","Schedule"}, 0) {
-        @Override public boolean isCellEditable(int r, int c) { return false; }
-    };
-    tblServices.setModel(doctorModel);
-    tblServices.setRowHeight(22);
-
-    // Right list: specialties
-    specialtyModel = new DefaultListModel<>();
-    listDoctors.setModel(specialtyModel);
-
-    // Nice labels
-    jLabel1.setText("Search a Doctor");
-    btnSearchService.setText("Search");
-    jLabel2.setText("Specialties");
-
-    // Load data
-    loadDoctorSchedule();     // fills table + caches allDoctorRows
-    loadSpecialtiesFromRows(); // builds specialty list from cached rows
-
-    // Events
-    btnSearchService.addActionListener(e -> onSearch());
-    txtSearchService.addActionListener(e -> onSearch());
-
-    tblServices.getSelectionModel().addListSelectionListener(evt -> {
-        if (!evt.getValueIsAdjusting()) onRowSelected();
-    });
-
-    listDoctors.addListSelectionListener(evt -> {
-        if (!evt.getValueIsAdjusting()) onSpecialtySelected();
-    });
-
-    // Text area settings
-    txtServiceDetail.setEditable(false);
-    txtServiceDetail.setLineWrap(true);
-    txtServiceDetail.setWrapStyleWord(true);
 }
 
 
@@ -94,7 +56,7 @@ public Guest_hospital_services_overview() {
         jPanel1.setPreferredSize(new java.awt.Dimension(700, 400));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
-        jLabel1.setText("Search Doctor");
+        jLabel1.setText("Search Doctor :");
 
         txtSearchService.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         txtSearchService.addActionListener(new java.awt.event.ActionListener() {
@@ -160,10 +122,10 @@ public Guest_hospital_services_overview() {
                             .addComponent(jLabel2))
                         .addGap(58, 58, 58))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtSearchService, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(31, 31, 31)
+                        .addGap(18, 18, 18)
                         .addComponent(btnSearchService)
                         .addGap(209, 209, 209))))
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -212,14 +174,6 @@ public Guest_hospital_services_overview() {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchServiceActionPerformed
- onSearch();        // TODO add your handling code here:
-    }//GEN-LAST:event_txtSearchServiceActionPerformed
-
-    private void btnSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchServiceActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnSearchServiceActionPerformed
-
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         guest_browse myMain = new guest_browse();
         myMain.setLocationRelativeTo(null);
@@ -229,10 +183,41 @@ public Guest_hospital_services_overview() {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void btnSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchServiceActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchServiceActionPerformed
+
+    private void txtSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchServiceActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchServiceActionPerformed
+private void loadServicesViaHelper() {
+        try {
+            // Example: doctor file format = ID|Name|Specialty|Days|Time|Room|Phone
+            File_Handling.loadTable(
+                "doctor_schedule",   // file: src/assignment/Data/doctor
+                6,          // expect at least 6 columns
+                tblServices,
+                new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
+                new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
+            );
+
+            tblServices.setRowHeight(22);
+            tblServices.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+            tblServices.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Failed to load services: " + ex.getMessage(),
+                "Load error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String args[]){
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -248,124 +233,9 @@ public Guest_hospital_services_overview() {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
-
+        //</editor-fold>        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Guest_hospital_services_overview().setVisible(true));
-    }
-/* --------------------- Loaders --------------------- */
-
-// Read doctor_schedule and populate table + cache allDoctorRows
-private void loadDoctorSchedule() {
-    doctorModel.setRowCount(0);
-    allDoctorRows.clear();
-
-    // Expect at least: ID | Name | Specialty (| Schedule optional)
-    List<String[]> rows = readPipeFile("/assignment/Data/doctor_schedule", 3);
-
-    for (String[] p : rows) {
-        String id   = safeGet(p, 0);
-        String name = safeGet(p, 1);
-        String spec = safeGet(p, 2);
-        String sch  = p.length >= 4 ? p[3].trim() : "";
-
-        allDoctorRows.add(new String[]{id, name, spec, sch});
-        doctorModel.addRow(new Object[]{id, name, spec, sch});
-    }
-
-    txtServiceDetail.setText("");
-}
-
-// Build specialty list (unique, sorted)
-private void loadSpecialtiesFromRows() {
-    specialtyModel.clear();
-    Set<String> specs = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-    for (String[] r : allDoctorRows) {
-        if (r.length >= 3) specs.add(r[2]);
-    }
-    for (String s : specs) specialtyModel.addElement(s);
-}
-
-/* --------------------- Actions --------------------- */
-
-// Search by keyword across ID/Name/Specialty/Schedule
-private void onSearch() {
-    String q = txtSearchService.getText().trim().toLowerCase();
-
-    doctorModel.setRowCount(0);
-    for (String[] r : allDoctorRows) {
-        String hay = String.join(" ", r).toLowerCase();
-        if (q.isEmpty() || hay.contains(q)) {
-            doctorModel.addRow(r);
-        }
-    }
-    txtServiceDetail.setText("");
-    // optional: clear specialty selection when doing a free search
-    listDoctors.clearSelection();
-}
-
-// When selecting a specialty from the list → filter table
-private void onSpecialtySelected() {
-    String sel = listDoctors.getSelectedValue();
-    if (sel == null) return;
-    String spec = sel.trim().toLowerCase();
-
-    doctorModel.setRowCount(0);
-    for (String[] r : allDoctorRows) {
-        String rSpec = (r.length >= 3 ? r[2] : "").toLowerCase();
-        if (rSpec.contains(spec)) {
-            doctorModel.addRow(r);
-        }
-    }
-    txtServiceDetail.setText("");
-    // optional: clear search box when applying specialty
-    // txtSearchService.setText("");
-}
-
-// Show row detail in the text area
-private void onRowSelected() {
-    int row = tblServices.getSelectedRow();
-    if (row < 0) {
-        txtServiceDetail.setText("");
-        return;
-    }
-    String id   = String.valueOf(tblServices.getValueAt(row, 0));
-    String name = String.valueOf(tblServices.getValueAt(row, 1));
-    String spec = String.valueOf(tblServices.getValueAt(row, 2));
-    String sch  = String.valueOf(tblServices.getValueAt(row, 3));
-
-    txtServiceDetail.setText(
-        "Doctor ID: " + id   + "\n" +
-        "Name: "      + name + "\n" +
-        "Specialty: " + spec + "\n" +
-        "Schedule: "  + sch
-    );
-}
-
-/* --------------------- Helpers --------------------- */
-
-// Generic '|' file reader from resources; skips blank and '#' comment lines
-private List<String[]> readPipeFile(String resourcePath, int minFields) {
-    List<String[]> out = new ArrayList<>();
-    try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
-        if (is == null) return out;
-        try (Scanner sc = new Scanner(is, "UTF-8")) {
-            while (sc.hasNextLine()) {
-                String line = sc.nextLine().trim();
-                if (line.isEmpty() || line.startsWith("#")) continue;
-                String[] parts = line.split("\\|");
-                if (parts.length < minFields) continue;
-                for (int i = 0; i < parts.length; i++) parts[i] = parts[i].trim();
-                out.add(parts);
-            }
-        }
-    } catch (Exception ignored) { }
-    return out;
-}
-
-// Safe get with bounds
-private String safeGet(String[] arr, int idx) {
-    return (arr != null && idx >= 0 && idx < arr.length && arr[idx] != null) ? arr[idx].trim() : "";
 }
 
 
@@ -384,11 +254,7 @@ private String safeGet(String[] arr, int idx) {
     private javax.swing.JTextArea txtServiceDetail;
     // End of variables declaration//GEN-END:variables
 // data models
-private DefaultTableModel doctorModel;
-private DefaultListModel<String> specialtyModel;
 
-// cached original rows to support filtering without re-reading the file
-private List<String[]> allDoctorRows = new ArrayList<>();
 
 
 }

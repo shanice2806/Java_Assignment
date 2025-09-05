@@ -11,3 +11,4 @@ package assignment;
 public class Guest {
     
 }
+
