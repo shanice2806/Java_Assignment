@@ -3,14 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Scanner;
 import javax.swing.JOptionPane;
 
 
@@ -30,10 +22,7 @@ public class guest_browse extends javax.swing.JFrame {
     public guest_browse() {
         initComponents();
         this.setLocationRelativeTo(null); // centre your jframe
-        // Announcements UI
-        buildAnnouncementsUI();
         // Load announcements from /assignment/Data/program
-        loadAnnouncements();
     }
 
     /**
@@ -67,10 +56,6 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel14 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel18 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jList1 = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(900, 600));
@@ -92,7 +77,7 @@ public class guest_browse extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 10, 125, -1));
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 125, -1));
 
         jComboBox1.setBackground(new java.awt.Color(146, 173, 203));
         jComboBox1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
@@ -152,7 +137,7 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel10.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 0, 0));
         jLabel10.setText("+603-5432-0999");
-        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 20, -1, -1));
+        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 20, -1, -1));
 
         jLabel12.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel12.setText("WhatsApp");
@@ -162,14 +147,14 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel13.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(51, 102, 255));
         jLabel13.setText("+6016-313-0888");
-        jPanel1.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 60, -1, -1));
+        jPanel1.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 60, -1, -1));
 
         jLabel15.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel15.setText("2, Jalan Bandar Kinara, 59100 Kuala Lumpur, Malaysia");
         jPanel1.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 590, -1, -1));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe_Express_-_file__1_-removebg-preview.png"))); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 0, 50, -1));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 0, 50, -1));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download__3_-removebg-preview.png"))); // NOI18N
         jLabel6.setToolTipText("");
@@ -194,39 +179,7 @@ public class guest_browse extends javax.swing.JFrame {
         jPanel1.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 660, -1, -1));
 
         jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download__1_-removebg-preview (1).png"))); // NOI18N
-        jPanel1.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(465, 50, -1, -1));
-
-        jLabel18.setText("jLabel18");
-
-        jList1.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        jScrollPane2.setViewportView(jList1);
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addComponent(jLabel18)
-                .addGap(95, 95, 95)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(157, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jLabel18)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 12, Short.MAX_VALUE)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 400, 360, -1));
+        jPanel1.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(555, 50, -1, -1));
 
         jScrollPane1.setViewportView(jPanel1);
 
@@ -269,73 +222,6 @@ switch (choice) {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
     Guest.openOnCommand(this,new page());
     }//GEN-LAST:event_jButton1ActionPerformed
-private void loadAnnouncements() {
-    annListModel.clear();
-    List<ProgramRow> all = readPrograms("/assignment/Data/program");
-
-    // 过滤今天及未来日期，按日期升序，取前3个
-    LocalDate today = LocalDate.now();
-    all.stream()
-       .filter(p -> p.date != null && !p.date.isBefore(today))
-       .sorted(Comparator.comparing(p -> p.date))
-       .limit(3)
-       .forEach(p -> {
-           // 展示格式：📅 2025-09-15 10:00  |  Diabetes Awareness Talk  @ Main Hall
-           String line = String.format("📅 %s %s  |  %s  @ %s",
-                   p.date != null ? p.date.toString() : "-",
-                   p.time != null ? p.time : "-",
-                   p.name != null ? p.name : "-",
-                   p.venue != null ? p.venue : "-");
-           annListModel.addElement(line);
-       });
-
-    if (annListModel.isEmpty()) {
-        annListModel.addElement("No upcoming programs.");
-    }
-}
-
-// 读取 /assignment/Data/program
-private List<ProgramRow> readPrograms(String resourcePath) {
-    List<ProgramRow> out = new ArrayList<>();
-    try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
-        if (is == null) return out;
-        try (Scanner sc = new Scanner(is, StandardCharsets.UTF_8.name())) {
-            while (sc.hasNextLine()) {
-                String line = sc.nextLine().trim();
-                if (line.isEmpty() || line.startsWith("#")) continue;
-                // 期望格式：ID|Name|Desc|Date(yyyy-MM-dd)|Time|Venue|Capacity|Registered
-                String[] p = line.split("\\|");
-                if (p.length < 8) continue;
-
-                ProgramRow row = new ProgramRow();
-                row.id   = p[0].trim();
-                row.name = p[1].trim();
-                row.desc = p[2].trim();
-
-                try { row.date = LocalDate.parse(p[3].trim(), PROGRAM_DATE); }
-                catch (Exception ignore) { row.date = null; }
-
-                row.time  = p[4].trim();
-                row.venue = p[5].trim();
-                row.capacity   = p[6].trim();
-                row.registered = p[7].trim();
-                out.add(row);
-            }
-        }
-    } catch (Exception ignore) { }
-    return out;
-}
-
-    private void buildAnnouncementsUI() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-// 简单数据结构
-private static class ProgramRow {
-    String id, name, desc, time, venue, capacity, registered;
-    LocalDate date;
-}
-
     /**
      * @param args the command line arguments
      */
@@ -374,7 +260,6 @@ private static class ProgramRow {
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -383,30 +268,7 @@ private static class ProgramRow {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     // End of variables declaration//GEN-END:variables
-private final DateTimeFormatter PROGRAM_DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
-    private static class annListModel {
-
-        private static void addElement(String no_upcoming_programs) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-        }
-
-        private static boolean isEmpty() {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-        }
-
-        private static void clear() {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-        }
-
-        public annListModel() {
-        }
-    }
-
 }

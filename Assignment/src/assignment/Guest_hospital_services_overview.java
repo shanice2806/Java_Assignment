@@ -51,6 +51,7 @@ public Guest_hospital_services_overview() {
         jScrollPane3 = new javax.swing.JScrollPane();
         txtServiceDetail = new javax.swing.JTextArea();
         jButton3 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -59,9 +60,9 @@ public Guest_hospital_services_overview() {
         jPanel1.setPreferredSize(new java.awt.Dimension(700, 400));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         jLabel1.setText("Search Doctor :");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(361, 102, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 103, -1, -1));
 
         txtSearchService.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         txtSearchService.addActionListener(new java.awt.event.ActionListener() {
@@ -69,7 +70,7 @@ public Guest_hospital_services_overview() {
                 txtSearchServiceActionPerformed(evt);
             }
         });
-        jPanel1.add(txtSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 99, 114, -1));
+        jPanel1.add(txtSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 100, 114, -1));
 
         btnSearchService.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnSearchService.setText("Search");
@@ -78,7 +79,7 @@ public Guest_hospital_services_overview() {
                 btnSearchServiceActionPerformed(evt);
             }
         });
-        jPanel1.add(btnSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(612, 99, -1, -1));
+        jPanel1.add(btnSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 100, -1, -1));
 
         tblServices.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         tblServices.setModel(new javax.swing.table.DefaultTableModel(
@@ -113,8 +114,12 @@ public Guest_hospital_services_overview() {
         });
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, -1, -1));
 
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 3, 60)); // NOI18N
+        jLabel2.setText("APU Hospital ");
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 50, -1, -1));
+
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/d7693e0f3455324867ea8563f9b767ef (1).jpg"))); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 600));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 600));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -261,6 +266,7 @@ private void wireEvents() {
     private javax.swing.JButton btnSearchService;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
