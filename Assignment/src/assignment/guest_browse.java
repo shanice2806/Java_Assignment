@@ -67,6 +67,7 @@ public class guest_browse extends javax.swing.JFrame {
 
         jButton1.setBackground(new java.awt.Color(146, 173, 203));
         jButton1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe Express - file.png"))); // NOI18N
         jButton1.setText("login");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

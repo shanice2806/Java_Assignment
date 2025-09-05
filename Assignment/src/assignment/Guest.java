@@ -4,11 +4,14 @@
  */
 package assignment;
 
+import javax.swing.JFrame;
+
 /**
  *
  * @author SHANICEWONG
  */
 public class Guest {
+
     
 }
 
