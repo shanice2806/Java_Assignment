@@ -76,5 +76,39 @@ public class Doctor {
     }
     public static final DateTimeFormatter DT_DMY_HM = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     
-    
+    public List<Appointment> listAppointments(LocalDate from, LocalDate to) {
+    return appts.stream()
+            .filter(a -> from == null || !a.dateTime.toLocalDate().isBefore(from))
+            .filter(a -> to   == null || !a.dateTime.toLocalDate().isAfter(to))
+            .sorted(Comparator.comparing(a -> a.dateTime))
+            .collect(Collectors.toList());
+}
+    public List<LocalDate> distinctAppointmentDates() {
+    return appts.stream()
+            .map(a -> a.dateTime.toLocalDate())
+            .distinct()
+            .sorted()
+            .collect(Collectors.toList());
+}
+    public void updateAppointmentStatus(String apptId, String newStatus) {
+    boolean changed = false;
+    for (Appointment a : appts) {
+        if (a.id.equals(apptId)) {
+            a.status = newStatus;
+            changed = true;
+            break;
+        }
+    }
+    if (changed) saveAppointmentsToFile();
+}
+    private void saveAppointmentsToFile() {
+    List<String> lines = appts.stream().map(a ->
+        String.join(",",
+            a.id, a.patientId,
+            a.dateTime.toString(),     // ISO 8601, e.g. 2025-09-06T10:00
+            a.status,
+            a.reason)
+    ).collect(Collectors.toList());
+    store.writeFile("appointments.txt", lines);
+}
 }
