@@ -381,11 +381,11 @@ public class Admin_Dispense extends javax.swing.JFrame {
 
     // 2) Gather indices of matching item rows
     int matchCount = 0;
-    for (int i = 0; i < inv.length; i++) {
-        if (inv[i] != null && inv[i].length >= 7 && itemId.equalsIgnoreCase(Admin.t(inv[i][0]))) {
-            matchCount++;
+        for (String[] inv1 : inv) {
+            if (inv1 != null && inv1.length >= 7 && itemId.equalsIgnoreCase(Admin.t(inv1[0]))) {
+                matchCount++;
+            }
         }
-    }
     if (matchCount == 0) {
         javax.swing.JOptionPane.showMessageDialog(this, "No inventory found for item " + itemId + ".");
         return;

@@ -112,7 +112,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         });
         jPanel1.add(btnEnter, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 120, 54, 40));
 
-        lblBN.setBackground(new java.awt.Color(255, 255, 255));
+        lblBN.setBackground(new java.awt.Color(204, 204, 204));
         lblBN.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblBN.setOpaque(true);
         lblBN.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -122,7 +122,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         jLabel5.setText("Order Date :");
         jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 230, -1, 30));
 
-        lblOD.setBackground(new java.awt.Color(255, 255, 255));
+        lblOD.setBackground(new java.awt.Color(204, 204, 204));
         lblOD.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblOD.setOpaque(true);
         lblOD.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -132,7 +132,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         jLabel6.setText("Quantity :");
         jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 290, -1, 30));
 
-        lblQ.setBackground(new java.awt.Color(255, 255, 255));
+        lblQ.setBackground(new java.awt.Color(204, 204, 204));
         lblQ.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblQ.setOpaque(true);
         lblQ.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -142,7 +142,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         jLabel7.setText("Unit :");
         jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 350, -1, 30));
 
-        lblU.setBackground(new java.awt.Color(255, 255, 255));
+        lblU.setBackground(new java.awt.Color(204, 204, 204));
         lblU.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblU.setOpaque(true);
         lblU.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -152,7 +152,7 @@ public class Admin_Edit_Inventory extends javax.swing.JFrame {
         jLabel8.setText("Expiry Date :");
         jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 410, -1, 30));
 
-        lblED.setBackground(new java.awt.Color(255, 255, 255));
+        lblED.setBackground(new java.awt.Color(204, 204, 204));
         lblED.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblED.setOpaque(true);
         lblED.setPreferredSize(new java.awt.Dimension(64, 19));
