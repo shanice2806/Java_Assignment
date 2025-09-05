@@ -3,16 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package assignment;
-import java.awt.Component;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JTable;
-import javax.swing.table.TableModel;
 import javax.swing.text.JTextComponent;
 /**
  *
@@ -41,6 +32,9 @@ public final class Admin {
         switch (choice) {
             case "Manage Inventory":
                 new Admin_Manage_Inventory_GUI().setVisible(true);
+                break;
+            case "Assistance":
+                new Admin_Assistance().setVisible(true);
                 break;
             case "Stock Report":
                 new Admin_Stock_Report_GUI().setVisible(true);

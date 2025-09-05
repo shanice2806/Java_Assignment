@@ -145,10 +145,10 @@ private void loadExpiryStatusTable() {
         jButton3 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblED = new javax.swing.JTable();
-        selection = new javax.swing.JComboBox<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblQuantity = new javax.swing.JTable();
         btnManageInventory = new javax.swing.JButton();
+        selection = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
@@ -202,15 +202,6 @@ private void loadExpiryStatusTable() {
         ));
         jScrollPane1.setViewportView(tblED);
 
-        selection.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
-        selection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User" }));
-        selection.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        selection.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                selectionActionPerformed(evt);
-            }
-        });
-
         tblQuantity.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -231,6 +222,15 @@ private void loadExpiryStatusTable() {
             }
         });
 
+        selection.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
+        selection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Assistance", "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User", " ", " " }));
+        selection.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        selection.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                selectionActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -241,7 +241,8 @@ private void loadExpiryStatusTable() {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(4, 4, 4)
+                        .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -305,13 +306,13 @@ private void loadExpiryStatusTable() {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
-    private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_selectionActionPerformed
-
     private void btnManageInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageInventoryActionPerformed
     Admin.openOnCommand(this, new Admin_Manage_Inventory_GUI());        // TODO add your handling code here:
     }//GEN-LAST:event_btnManageInventoryActionPerformed
+
+    private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_selectionActionPerformed
 
     /**
      * @param args the command line arguments

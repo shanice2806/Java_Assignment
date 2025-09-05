@@ -47,7 +47,6 @@ public class Admin_Assistance extends javax.swing.JFrame {
 
         JPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        selection = new javax.swing.JComboBox<>();
         btnEnter = new javax.swing.JButton();
         btnHome = new javax.swing.JButton();
         btnLogOut = new javax.swing.JButton();
@@ -57,6 +56,7 @@ public class Admin_Assistance extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         btnView = new javax.swing.JButton();
         tfPID = new javax.swing.JTextField();
+        selection = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
@@ -72,15 +72,6 @@ public class Admin_Assistance extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("ASSISTANCE");
-
-        selection.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
-        selection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User" }));
-        selection.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        selection.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                selectionActionPerformed(evt);
-            }
-        });
 
         btnEnter.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         btnEnter.setText("➜");
@@ -141,6 +132,15 @@ public class Admin_Assistance extends javax.swing.JFrame {
             }
         });
 
+        selection.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
+        selection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Assistance", "Manage Inventory", "Stock Report", "Hospital Information", "Healthcare Program", "Ward Bed Availability", "Manage User", " ", " " }));
+        selection.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        selection.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                selectionActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout JPanel1Layout = new javax.swing.GroupLayout(JPanel1);
         JPanel1.setLayout(JPanel1Layout);
         JPanel1Layout.setHorizontalGroup(
@@ -148,7 +148,8 @@ public class Admin_Assistance extends javax.swing.JFrame {
             .addGroup(JPanel1Layout.createSequentialGroup()
                 .addGroup(JPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPanel1Layout.createSequentialGroup()
-                        .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(4, 4, 4)
+                        .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(206, 206, 206)
@@ -184,10 +185,10 @@ public class Admin_Assistance extends javax.swing.JFrame {
                     .addGroup(JPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
                         .addGroup(JPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(btnEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(selection, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(JPanel1Layout.createSequentialGroup()
                         .addGap(46, 46, 46)
                         .addComponent(jLabel4)))
@@ -215,10 +216,6 @@ public class Admin_Assistance extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_selectionActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
@@ -295,6 +292,10 @@ public class Admin_Assistance extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_tfPIDActionPerformed
 
+    private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_selectionActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -331,6 +332,7 @@ public class Admin_Assistance extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JComboBox<String> selection;
+    private javax.swing.JComboBox<String> selection2;
     private javax.swing.JTable tblPre;
     private javax.swing.JTextField tfPID;
     // End of variables declaration//GEN-END:variables
