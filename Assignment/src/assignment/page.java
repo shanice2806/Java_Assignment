@@ -188,7 +188,7 @@ public class page extends javax.swing.JFrame {
         Uid = userid.getText();
         Upass = userpassword.getText();
         if(Uid.equals("")&& Upass.equals("")){
-            Admin_Add_Patient myMain = new Admin_Add_Patient();
+            register myMain = new register();
             myMain.setVisible(true);
             myMain.setLocationRelativeTo(null);
             this.hide();
@@ -235,7 +235,7 @@ public class page extends javax.swing.JFrame {
                                 } else if (role.equalsIgnoreCase("DOCTOR")) {
                                     myMain = new register(); // your Doctor JFrame
                                 } else if (role.equalsIgnoreCase("PATIENT")) {
-                                    myMain = new Guest_gui(); // your Patient JFrame
+                                    myMain = new register (); // your Patient JFrame
                                 } else {
                                     JOptionPane.showMessageDialog(this, "Unknown role: " + role);
                                     return;
@@ -262,12 +262,7 @@ public class page extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        guest_browse myMain = new guest_browse();
-    myMain.setLocationRelativeTo(null);
-    myMain.setVisible(true);
-
-   
-    this.dispose(); 
+    Guest.openOnCommand(this,new guest_browse ());
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
     

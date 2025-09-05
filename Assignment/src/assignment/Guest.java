@@ -12,6 +12,14 @@ import javax.swing.JFrame;
  */
 public class Guest {
 
+    public static void openOnCommand(JFrame currentFrame, JFrame targetFrame) {
+        targetFrame.setVisible(true);
+        targetFrame.setLocationRelativeTo(null);
+        if (currentFrame != null) {
+            currentFrame.dispose(); 
+        }
+    }
+
     
 }
 

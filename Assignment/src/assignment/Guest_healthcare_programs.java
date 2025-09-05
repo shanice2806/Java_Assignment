@@ -4,7 +4,13 @@
  */
 package assignment;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -21,7 +27,12 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         initComponents();                
         setTitle("Healthcare Programs");
         setLocationRelativeTo(null);
-        loadProgramsViaHelper();    
+        loadProgramsViaHelper();   
+        // Build caches for search & description
+        buildCaches();
+
+        // Wire up actions
+        wireEvents();
     }
 
     /**
@@ -54,22 +65,27 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
 
         lblTitle.setFont(new java.awt.Font("Times New Roman", 3, 48)); // NOI18N
         lblTitle.setText("HealthCare Programs");
-        jPanel1.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(39, 57, 514, -1));
+        jPanel1.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 60, 514, -1));
 
         lblSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblSearch.setText("Search :");
         jPanel1.add(lblSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(501, 128, -1, -1));
 
-        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         txtSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 125, 110, -1));
+        jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 130, 110, -1));
 
         btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnSearch.setText("Search");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSearchActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(706, 125, 140, -1));
 
         tblPrograms.setModel(new javax.swing.table.DefaultTableModel(
@@ -89,19 +105,24 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
 
         btnRefresh.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnRefresh.setText("Refresh");
+        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefreshActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnRefresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(693, 477, -1, -1));
 
-        txtDescription.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        txtDescription.setFont(new java.awt.Font("Times New Roman", 0, 16)); // NOI18N
         txtDescription.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtDescriptionActionPerformed(evt);
             }
         });
-        jPanel1.add(txtDescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 476, 481, 37));
+        jPanel1.add(txtDescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(161, 476, 520, 37));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel1.setText("Description :");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(71, 480, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 480, -1, -1));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -131,7 +152,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
-        // TODO add your handling code here:
+      doSearch();  // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchActionPerformed
 
     private void txtDescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescriptionActionPerformed
@@ -139,13 +160,17 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     }//GEN-LAST:event_txtDescriptionActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        guest_browse myMain = new guest_browse();
-        myMain.setLocationRelativeTo(null);
-        myMain.setVisible(true);
-
-        this.dispose();
+    Guest.openOnCommand(this,new guest_browse());
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRefreshActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
 private void loadProgramsViaHelper() {
         try {
             File_Handling.loadTable(
@@ -155,12 +180,96 @@ private void loadProgramsViaHelper() {
                     new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
                     new int[]{1, 3, 4, 5, 6, 7}
             );
+            tblPrograms.setRowHeight(22);
+            tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(160);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this,
                     "Failed to load programs: " + ex.getMessage(),
                     "Load error", JOptionPane.ERROR_MESSAGE);
         }
     }
+private void wireEvents() {
+        // search by button
+        btnSearch.addActionListener(e -> doSearch());
+        // refresh -> reload full table via helper & rebuild caches
+        btnRefresh.addActionListener(e -> {
+            loadProgramsViaHelper();
+            buildCaches();
+            txtDescription.setText("");
+        });
+        // click a row -> show description
+        tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
+            if (evt.getValueIsAdjusting()) return;
+            int row = tblPrograms.getSelectedRow();
+            if (row < 0) { txtDescription.setText(""); return; }
+            Object val = tblPrograms.getValueAt(row, 0); // 0 = Program Name
+            String name = val == null ? "" : val.toString();
+            txtDescription.setText(descByName.getOrDefault(name, ""));
+        });
+    }
+
+    // ---------- Build caches from the raw program file ----------
+    private void buildCaches() {
+        allRows.clear();
+        descByName.clear();
+
+        for (String[] r : readProgramFile("/assignment/Data/program")) {
+            allRows.add(r);
+            // Map Program Name -> Description
+            if (r.length >= 3) {
+                descByName.put(r[1], r[2] == null ? "" : r[2].trim());
+            }
+        }
+    }
+
+    // ---------- Execute a filtered search and replace the table model ----------
+    private void doSearch() {
+        String q = txtSearch.getText().trim().toLowerCase();
+
+        // fresh model with our visible columns
+        DefaultTableModel model = new DefaultTableModel(
+            new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"}, 0
+        ) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+            @Override public Class<?> getColumnClass(int columnIndex) {
+                return (columnIndex >= 4) ? Integer.class : String.class;
+            }
+        };
+
+        for (String[] r : allRows) {
+            // r = [ID, Name, Desc, Date, Time, Venue, Capacity, Registered]
+            String hay = String.join(" ", r).toLowerCase();
+            if (q.isEmpty() || hay.contains(q)) {
+                int capacity = safeInt(r, 6);
+                int registered = safeInt(r, 7);
+                model.addRow(new Object[]{ r[1], r[3], r[4], r[5], capacity, registered });
+            }
+        }
+        tblPrograms.setModel(model);
+        txtDescription.setText("");
+    }
+
+    // ---------- Read the raw program file from resources ----------
+    private java.util.List<String[]> readProgramFile(String resourcePath) {
+        java.util.List<String[]> out = new ArrayList<>();
+        try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
+            if (is == null) return out;
+            try (java.util.Scanner sc = new java.util.Scanner(is, StandardCharsets.UTF_8.name())) {
+                while (sc.hasNextLine()) {
+                    String line = sc.nextLine().trim();
+                    if (line.isEmpty() || line.startsWith("#")) continue;
+                    String[] p = line.split("\\|");
+                    if (p.length < 8) continue; // expect 8 fields
+                    for (int i = 0; i < p.length; i++) p[i] = p[i].trim();
+                    out.add(p);
+                }
+            }
+        } catch (Exception ignored) { }
+        return out;
+    }
+        private int safeInt(String[] arr, int idx) {
+        try { return Integer.parseInt(arr[idx].trim()); } catch (Exception e) { return 0; }
+        }
     /**
      * @param args the command line arguments
      */
@@ -184,4 +293,8 @@ private void loadProgramsViaHelper() {
     private javax.swing.JTextField txtDescription;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
+    private final java.util.List<String[]> allRows = new ArrayList<>();
+
+    // Map Program Name -> Description (for quick display on row click)
+    private final Map<String, String> descByName = new HashMap<>();
 }

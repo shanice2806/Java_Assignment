@@ -94,38 +94,66 @@ public class Guest_visitor_information extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-    guest_browse myMain = new guest_browse();
-    myMain.setLocationRelativeTo(null);
-    myMain.setVisible(true);
+    Guest.openOnCommand(this,new guest_browse());
 
-   
-    this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 private void loadServicesViaHelper() {
-        try {
-            // Example: doctor file format = ID|Name|Specialty|Days|Time|Room|Phone
-            File_Handling.loadTable(
-                "hospital_info",   // file: src/assignment/Data/doctor
-                6,          // expect at least 6 columns
-                tblVisitorInfo,
-                new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
-                new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
-            );
+    try {
+        // Labels for each field in your pipe-separated file (in order)
+        String[] labels = {
+            "Visiting Days",
+            "Visiting Hours",
+            "Visitor Limit",
+            "Office Days",
+            "Office Hours",
+            "Departments/Services",
+            "Announcements"
+        };
 
-            tblVisitorInfo.setRowHeight(22);
-            tblVisitorInfo.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
-            tblVisitorInfo.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        // Read the resource: src/assignment/Data/hospital_info  ➜  /assignment/Data/hospital_info in the JAR
+        // Make sure to Clean & Build so the resource is copied into the output.
+        java.io.InputStream in = getClass().getResourceAsStream("/assignment/Data/hospital_info");
+        if (in == null) {
+            throw new IllegalStateException("Could not find /assignment/Data/hospital_info. " +
+                    "Place the file under src/assignment/Data/ and Clean & Build.");
+        }
 
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(
+        String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
+        in.close();
+
+        // Expect a single line with pipe-separated values
+        String[] values = text.split("\\|", -1);
+
+        // Safety: if your file has fewer/more items, pad/trim to labels length
+        java.util.List<String[]> rows = new java.util.ArrayList<>();
+        for (int i = 0; i < labels.length; i++) {
+            String val = (i < values.length) ? values[i] : "";
+            rows.add(new String[]{labels[i], val});
+        }
+
+        // Build a 2-column, non-editable table model
+        javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
+                new Object[]{"Category", "Details"}, 0) {
+            @Override public boolean isCellEditable(int row, int col) { return false; }
+        };
+        for (String[] r : rows) model.addRow(r);
+
+        tblVisitorInfo.setModel(model);
+        tblVisitorInfo.setRowHeight(22);
+        tblVisitorInfo.getColumnModel().getColumn(0).setPreferredWidth(600);
+        tblVisitorInfo.getColumnModel().getColumn(1).setPreferredWidth(600);
+
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(
                 this,
-                "Failed to load services: " + ex.getMessage(),
+                "Failed to load visitor info: " + ex.getMessage(),
                 "Load error",
                 JOptionPane.ERROR_MESSAGE
-            );
-        }
+        );
     }
+}
+
 
     /**
      * @param args the command line arguments

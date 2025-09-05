@@ -4,7 +4,11 @@
  */
 package assignment;
 
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
+import javax.swing.RowFilter;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 
 
@@ -24,6 +28,7 @@ public Guest_hospital_services_overview() {
     setTitle("Hospital - Search Doctor");
     setLocationRelativeTo(null);
     loadServicesViaHelper();
+    wireEvents();  
 
 }
 
@@ -43,9 +48,6 @@ public Guest_hospital_services_overview() {
         btnSearchService = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblServices = new javax.swing.JTable();
-        jLabel2 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        listDoctors = new javax.swing.JList<>();
         jScrollPane3 = new javax.swing.JScrollPane();
         txtServiceDetail = new javax.swing.JTextArea();
         jButton3 = new javax.swing.JButton();
@@ -92,23 +94,14 @@ public Guest_hospital_services_overview() {
         ));
         jScrollPane1.setViewportView(tblServices);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(47, 139, 656, 263));
-
-        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jLabel2.setText("Specialities");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(721, 197, -1, -1));
-
-        listDoctors.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jScrollPane2.setViewportView(listDoctors);
-
-        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(721, 220, 121, 182));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 139, 830, 263));
 
         txtServiceDetail.setColumns(20);
         txtServiceDetail.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         txtServiceDetail.setRows(5);
         jScrollPane3.setViewportView(txtServiceDetail);
 
-        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, -1, -1));
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, 280, 130));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -138,20 +131,16 @@ public Guest_hospital_services_overview() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        guest_browse myMain = new guest_browse();
-        myMain.setLocationRelativeTo(null);
-        myMain.setVisible(true);
-
-        this.dispose();
+    Guest.openOnCommand(this,new guest_browse());
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void btnSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchServiceActionPerformed
-        // TODO add your handling code here:
+    doSearch();    // TODO add your handling code here:
     }//GEN-LAST:event_btnSearchServiceActionPerformed
 
     private void txtSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchServiceActionPerformed
-        // TODO add your handling code here:
+    doSearch();        // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchServiceActionPerformed
 private void loadServicesViaHelper() {
         try {
@@ -163,11 +152,11 @@ private void loadServicesViaHelper() {
                 new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
                 new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
             );
-
             tblServices.setRowHeight(22);
-            tblServices.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
-            tblServices.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-
+            
+            sorter = new TableRowSorter<>(tblServices.getModel());
+            tblServices.setRowSorter(sorter);
+            
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(
                 this,
@@ -176,7 +165,73 @@ private void loadServicesViaHelper() {
                 JOptionPane.ERROR_MESSAGE
             );
         }
+                // Clear detail areas
+        txtServiceDetail.setText("");
+    
     }
+private void wireEvents() {
+        // When a row is selected: fill specialty list + detail box
+        tblServices.getSelectionModel().addListSelectionListener(evt -> {
+            if (evt.getValueIsAdjusting()) return;
+
+            int viewRow = tblServices.getSelectedRow();
+            if (viewRow < 0) { // nothing selected
+                txtServiceDetail.setText("");
+                return;
+            }
+
+            // Read values from the table (view indices are fine with sorter)
+            String name   = val(viewRow, 0); // Doctor Name
+            String spec   = val(viewRow, 1); // Specialty
+            String days   = val(viewRow, 2);
+            String time   = val(viewRow, 3);
+            String status = val(viewRow, 4);
+            String room   = val(viewRow, 5);
+
+            // Fill specialties list (split by comma)
+            DefaultListModel<String> model = new DefaultListModel<>();
+            if (spec != null && !spec.isBlank()) {
+                for (String s : spec.split(",")) {
+                    String t = s.trim();
+                    if (!t.isEmpty()) model.addElement(t);
+                }
+            }
+
+            // Build details text
+            StringBuilder sb = new StringBuilder();
+            sb.append("Doctor: ").append(nullToEmpty(name)).append('\n');
+            sb.append("Specialty: ").append(nullToEmpty(spec)).append('\n');
+            sb.append("Days: ").append(nullToEmpty(days)).append('\n');
+            sb.append("Time: ").append(nullToEmpty(time)).append('\n');
+            sb.append("Status: ").append(nullToEmpty(status)).append('\n');
+            sb.append("Room: ").append(nullToEmpty(room)).append('\n');
+
+            txtServiceDetail.setText(sb.toString());
+            txtServiceDetail.setCaretPosition(0);
+        });
+    }
+    private void doSearch() {
+        if (sorter == null) {
+            sorter = new TableRowSorter<>(tblServices.getModel());
+            tblServices.setRowSorter(sorter);
+        }
+        String q = txtSearchService.getText().trim();
+        if (q.isEmpty()) {
+            sorter.setRowFilter(null); // show all
+        } else {
+            // (?i) = case-insensitive
+            sorter.setRowFilter(RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(q)));
+        }
+        // Clear previous selection/details after filtering
+        txtServiceDetail.setText("");
+    }
+
+    // Helpers to read table cell safely
+    private String val(int viewRow, int col) {
+        Object v = tblServices.getValueAt(viewRow, col);
+        return v == null ? "" : v.toString();
+    }
+    private String nullToEmpty(String s){ return (s == null) ? "" : s; }
     /**
      * @param args the command line arguments
      */
@@ -206,18 +261,15 @@ private void loadServicesViaHelper() {
     private javax.swing.JButton btnSearchService;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JList<String> listDoctors;
     private javax.swing.JTable tblServices;
     private javax.swing.JTextField txtSearchService;
     private javax.swing.JTextArea txtServiceDetail;
     // End of variables declaration//GEN-END:variables
-// data models
+    private TableRowSorter<javax.swing.table.TableModel>sorter;
 
 
 
