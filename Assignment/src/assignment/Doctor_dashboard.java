@@ -1,15 +1,18 @@
 package assignment;
 
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 
 
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.time.LocalDate;
 import java.util.logging.Logger;
+import assignment.Doctor;
 
 
 /**
@@ -18,7 +21,7 @@ import java.util.logging.Logger;
  */
 public class Doctor_dashboard extends javax.swing.JFrame {
     
-    private final doctor svc = new doctor("doctorID","D001");
+    private final Doctor svc = new Doctor("doctorID","D001");
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_dashboard.class.getName());
 
     /**
@@ -47,7 +50,7 @@ public class Doctor_dashboard extends javax.swing.JFrame {
         if (list.size() >= 2) lblStock2.setText(list.get(1).name + " : " + list.get(1).stock); // <-- your label
     }
 
-        }
+        
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -319,12 +322,12 @@ public class Doctor_dashboard extends javax.swing.JFrame {
 
     private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
         // TODO add your handling code here:
-        new Medical_Report().setVisible(true);
+        new Doctor_generate_med_report().setVisible(true);
     }//GEN-LAST:event_btnReportsActionPerformed
 
     private void btnAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAppointmentsActionPerformed
         // TODO add your handling code here:
-        new Doctor_appointments().setVisible(true);
+        new Doctor_appointment().setVisible(true);
     }//GEN-LAST:event_btnAppointmentsActionPerformed
 
     /**
