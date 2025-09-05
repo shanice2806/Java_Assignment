@@ -1,10 +1,12 @@
 package assignment;
 /*
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 
-import assignment.Doctor_dashboard;
+
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
@@ -17,18 +19,18 @@ import java.util.Locale;
  *
  * @author Amirul
  */
-public class Doctor_appoinment extends javax.swing.JFrame {
+public class Doctor_appointment extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_appoinment.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_appointment.class.getName());
     private final Doctor svc = new Doctor("data", "D001");
     
     private DefaultTableModel apptModel;
     private final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/mm/yyyy");
     private final DateTimeFormatter HM  = DateTimeFormatter.ofPattern("HH:mm");
     /**
-     * Creates new form Doctor_appoinment
+     * Creates new form Doctor_appointment
      */
-    public Doctor_appoinment() {
+    public Doctor_appointment() {
         initComponents();
         
         setLocationRelativeTo(null);
@@ -57,7 +59,7 @@ public class Doctor_appoinment extends javax.swing.JFrame {
             });
         }
     }
-    }
+    
     private void initDateCombos() {
         cmbFrom.removeAllItems();
         cmbTo.removeAllItems();
@@ -341,7 +343,6 @@ public class Doctor_appoinment extends javax.swing.JFrame {
 
     private void btnCompleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteActionPerformed
         // TODO add your handling code here:
-        private void btnCompleteActionPerformed(java.awt.event.ActionEvent evt) {
         int row = tblAppts.getSelectedRow();
         if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
         String apptId = apptModel.getValueAt(row, 0).toString();
@@ -377,7 +378,7 @@ public class Doctor_appoinment extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Doctor_appoinment().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Doctor_appointment().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
