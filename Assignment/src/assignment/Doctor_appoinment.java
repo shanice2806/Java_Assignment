@@ -4,6 +4,14 @@
  */
 package assignment;
 
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.event.ActionEvent;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+
 /**
  *
  * @author Amirul
@@ -11,12 +19,86 @@ package assignment;
 public class Doctor_appoinment extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_appoinment.class.getName());
-
+    private final Doctor svc = new Doctor("data", "D001");
+    
+    private DefaultTableModel apptModel;
+    private final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/mm/yyyy");
+    private final DateTimeFormatter HM  = DateTimeFormatter.ofPattern("HH:mm");
     /**
      * Creates new form Doctor_appoinment
      */
     public Doctor_appoinment() {
         initComponents();
+        public Doctor_appointment() {
+        initComponents();
+        setLocationRelativeTo(null);
+        initTable();
+        initDateCombos();
+        reloadAppointments(null, null);
+        initOptionsPopup(); // for btnOptions
+    }
+    private void initTable() {
+        apptModel = new DefaultTableModel(new Object[]{"Appt ID","Patient","Date","Time","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+        tblAppts.setModel(apptModel);
+    }
+    private void reloadAppointments(LocalDate from, LocalDate to) {
+        apptModel.setRowCount(0);
+        List<Doctor.Appointment> list = svc.listAppointments(from, to);
+        for (Doctor.Appointment a : list) {
+            String patientName = svc.patientName(a.patientId);
+            apptModel.addRow(new Object[]{
+                a.id,
+                patientName,
+                a.dateTime.toLocalDate().format(DMY),
+                a.dateTime.toLocalTime().format(HM),
+                a.status
+            });
+        }
+    }
+    }
+    private void initDateCombos() {
+        cmbFrom.removeAllItems();
+        cmbTo.removeAllItems();
+        cmbFrom.addItem("All");
+        cmbTo.addItem("All");
+        for (LocalDate d : svc.distinctAppointmentDates()) {
+            String s = d.format(DMY);
+            cmbFrom.addItem(s);
+            cmbTo.addItem(s);
+        }
+    }
+
+    private LocalDate parseComboDate(JComboBox<String> combo){
+        Object sel = combo.getSelectedItem();
+        if (sel == null) return null;
+        String s = sel.toString();
+        if (s.equalsIgnoreCase("All")) return null;
+        return LocalDate.parse(s, DMY);
+    }
+    private JPopupMenu optionsMenu;
+    private void initOptionsPopup(){
+        optionsMenu = new JPopupMenu();
+
+        JMenuItem mDash = new JMenuItem("Dashboard");
+        mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
+
+        JMenuItem mRecords = new JMenuItem("Medical Records");
+        mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));
+
+        JMenuItem mReport = new JMenuItem("Medical Report");
+        mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
+
+        JMenuItem mRx = new JMenuItem("Prescribe Medicine");
+        mRx.addActionListener(e -> new Doctor_med_prescribe().setVisible(true));
+
+        optionsMenu.add(mDash);
+        optionsMenu.add(mRecords);
+        optionsMenu.add(mReport);
+        optionsMenu.add(mRx);
+
+        btnOptions.addActionListener(ev -> optionsMenu.show(btnOptions, 0, btnOptions.getHeight()));
     }
 
     /**
@@ -31,19 +113,19 @@ public class Doctor_appoinment extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnHome = new javax.swing.JButton();
+        btnOptions = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cmbFrom = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
-        jButton3 = new javax.swing.JButton();
+        cmbTo = new javax.swing.JComboBox<>();
+        btnSearch = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        tblAppts = new javax.swing.JTable();
+        btnConfirm = new javax.swing.JButton();
+        btnComplete = new javax.swing.JButton();
+        btnPatient = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -63,21 +145,41 @@ public class Doctor_appoinment extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel1.setText("Appointments");
 
-        jButton1.setText("Home");
+        btnHome.setText("Home");
+        btnHome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHomeActionPerformed(evt);
+            }
+        });
 
-        jButton2.setText("Options");
+        btnOptions.setText("Options");
 
         jLabel2.setText("Date From");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbFrom.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbFrom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbFromActionPerformed(evt);
+            }
+        });
 
         jLabel3.setText("Date to");
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbTo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbTo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbToActionPerformed(evt);
+            }
+        });
 
-        jButton3.setText("Search");
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSearchActionPerformed(evt);
+            }
+        });
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblAppts.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"XXX", "xx/xx/xxxx", "xx:xx xx", "Confirmed"},
                 {"XXX", "xx/xx/xxxx", "xx:xx xx", "Pending "},
@@ -88,7 +190,7 @@ public class Doctor_appoinment extends javax.swing.JFrame {
                 "Patient", "Date", "Time", "Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblAppts);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -107,11 +209,26 @@ public class Doctor_appoinment extends javax.swing.JFrame {
                 .addGap(19, 19, 19))
         );
 
-        jButton4.setText("Confirm");
+        btnConfirm.setText("Confirm");
+        btnConfirm.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnConfirmActionPerformed(evt);
+            }
+        });
 
-        jButton5.setText("Complete");
+        btnComplete.setText("Complete");
+        btnComplete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCompleteActionPerformed(evt);
+            }
+        });
 
-        jButton6.setText("Patient");
+        btnPatient.setText("Patient");
+        btnPatient.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPatientActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -119,11 +236,11 @@ public class Doctor_appoinment extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(58, 58, 58)
-                .addComponent(jButton1)
+                .addComponent(btnHome)
                 .addGap(146, 146, 146)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton2)
+                .addComponent(btnOptions)
                 .addGap(60, 60, 60))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -134,20 +251,20 @@ public class Doctor_appoinment extends javax.swing.JFrame {
                         .addGap(141, 141, 141)
                         .addComponent(jLabel2)
                         .addGap(18, 18, 18)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cmbFrom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jLabel3)
                         .addGap(26, 26, 26)
-                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cmbTo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(33, 33, 33)
-                        .addComponent(jButton3))
+                        .addComponent(btnSearch))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(157, 157, 157)
-                        .addComponent(jButton4)
+                        .addComponent(btnConfirm)
                         .addGap(84, 84, 84)
-                        .addComponent(jButton5)
+                        .addComponent(btnComplete)
                         .addGap(63, 63, 63)
-                        .addComponent(jButton6)))
+                        .addComponent(btnPatient)))
                 .addContainerGap(121, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -156,22 +273,22 @@ public class Doctor_appoinment extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
+                    .addComponent(btnHome)
+                    .addComponent(btnOptions))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbFrom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3))
+                    .addComponent(cmbTo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton4)
-                    .addComponent(jButton5)
-                    .addComponent(jButton6))
+                    .addComponent(btnConfirm)
+                    .addComponent(btnComplete)
+                    .addComponent(btnPatient))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -188,6 +305,55 @@ public class Doctor_appoinment extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbFromActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFromActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbFromActionPerformed
+
+    private void cmbToActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbToActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbToActionPerformed
+
+    private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
+        // TODO add your handling code here:
+        new Doctor_dashboard().setVisible(true);
+        dispose();
+    }//GEN-LAST:event_btnHomeActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+        LocalDate from = parseComboDate(cmbFrom);
+        LocalDate to   = parseComboDate(cmbTo);
+        if (from != null && to != null && from.isAfter(to)) { // swap if reversed
+            LocalDate t = from; from = to; to = t;
+        }
+        reloadAppointments(from, to);
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
+        // TODO add your handling code here:
+        int row = tblAppts.getSelectedRow();
+        if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
+        String apptId = apptModel.getValueAt(row, 0).toString(); // hidden ID
+        svc.updateAppointmentStatus(apptId, "CONFIRMED");
+        btnSearchActionPerformed(null);
+    }//GEN-LAST:event_btnConfirmActionPerformed
+
+    private void btnCompleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteActionPerformed
+        // TODO add your handling code here:
+        private void btnCompleteActionPerformed(java.awt.event.ActionEvent evt) {
+        int row = tblAppts.getSelectedRow();
+        if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
+        String apptId = apptModel.getValueAt(row, 0).toString();
+        svc.updateAppointmentStatus(apptId, "COMPLETED");
+        btnSearchActionPerformed(null);
+    }//GEN-LAST:event_btnCompleteActionPerformed
+
+    private void btnPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPatientActionPerformed
+        // TODO add your handling code here:
+        int row = tblAppts.getSelectedRow();
+        if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
+    }//GEN-LAST:event_btnPatientActionPerformed
 
     /**
      * @param args the command line arguments
@@ -215,14 +381,14 @@ public class Doctor_appoinment extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
+    private javax.swing.JButton btnComplete;
+    private javax.swing.JButton btnConfirm;
+    private javax.swing.JButton btnHome;
+    private javax.swing.JButton btnOptions;
+    private javax.swing.JButton btnPatient;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JComboBox<String> cmbFrom;
+    private javax.swing.JComboBox<String> cmbTo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -230,6 +396,6 @@ public class Doctor_appoinment extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblAppts;
     // End of variables declaration//GEN-END:variables
 }
