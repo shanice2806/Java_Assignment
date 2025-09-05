@@ -34,7 +34,7 @@ public class Doctor {
     private final List<Appointment> appts = new ArrayList<>();
     private final List<Inventory> inventory = new ArrayList<>();
     
-    public Doctor(baseFolder) {
+    public Doctor(String baseFolder) {
         this.store = new File_Handling_Doctor(baseFolder);
         loadAll();
     }
