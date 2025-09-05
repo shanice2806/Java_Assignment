@@ -15,6 +15,10 @@ public class guest_browse extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(guest_browse.class.getName());
 
+    static void openOnCommand(register aThis, guest_browse guest_browse) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
     /**
      * Creates new form guest_browse
      */

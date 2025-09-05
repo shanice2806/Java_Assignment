@@ -3,11 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
+
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author ACER
@@ -20,15 +18,10 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
      * Creates new form Guest_healthcare_programs
      */
     public Guest_healthcare_programs() {
-        initComponents();                 // Build UI
+        initComponents();                
         setTitle("Healthcare Programs");
         setLocationRelativeTo(null);
-
-        buildModelAndAttach();            // our model (used for search results)
-        wireEvents();                     // Search/refresh/listeners
-
-        // Initial load using your File_Handling helper + build caches
-        loadProgramsViaHelper();          // fills table via File_Handling              
+        loadProgramsViaHelper();    
     }
 
     /**
@@ -192,138 +185,27 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
-    private void buildModelAndAttach() {
-        programModel = new DefaultTableModel(
-                new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"}, 0
-        ) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-            @Override public Class<?> getColumnClass(int columnIndex) {
-                if (columnIndex == 4 || columnIndex == 5) return Integer.class;
-                return String.class;
-            }
-        };
-        tblPrograms.setModel(programModel);
-    }
-
-    private void wireEvents() {
-        btnRefresh.addActionListener(e -> {
-            // Reload using helper and rebuild caches
-            loadProgramsViaHelper();
-            buildCaches();
-            txtDescription.setText("");
-        });
-        btnSearch.addActionListener(e -> doSearch());
-        txtSearch.addActionListener(e -> doSearch());
-
-        // Selection -> show description
-        tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
-            if (evt.getValueIsAdjusting()) return;
-            int row = tblPrograms.getSelectedRow();
-            if (row < 0) { txtDescription.setText(""); return; }
-            Object val = tblPrograms.getValueAt(row, 0); // column 0 = Program Name
-            String name = val == null ? "" : val.toString();
-            String desc = descByName.getOrDefault(name, "");
-            txtDescription.setText(desc);
-        });
-    }
-
-    // ---------- Load via your helper ----------
-    private void loadProgramsViaHelper() {
-        // This fills the JTable directly using your utility
-        // file: src/assignment/Data/program
-        // expected 8 columns, we display columns (1,3,4,5,6,7)
+private void loadProgramsViaHelper() {
         try {
             File_Handling.loadTable(
-                "program",
-                8,
-                tblPrograms,
-                new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
-                new int[]{1, 3, 4, 5, 6, 7}
+                    "program",
+                    8,
+                    tblPrograms,
+                    new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
+                    new int[]{1, 3, 4, 5, 6, 7}
             );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Failed to load programs via helper: " + ex.getMessage(),
+            JOptionPane.showMessageDialog(this,
+                    "Failed to load programs: " + ex.getMessage(),
                     "Load error", JOptionPane.ERROR_MESSAGE);
         }
-    }
-
-    // ---------- Build caches for search & description ----------
-    private void buildCaches() {
-        allRows.clear();
-        descByName.clear();
-
-        List<String[]> rows = readPipeFile("/assignment/Data/program", 8);
-        for (String[] p : rows) {
-            // p: [0]=ID, [1]=Name, [2]=Desc, [3]=Date, [4]=Time, [5]=Venue, [6]=Capacity, [7]=Registered
-            allRows.add(p);
-            descByName.put(p[1], p[2] == null ? "" : p[2]);
-        }
-        // currentRows is only used by the old approach; not needed now
-        currentRows.clear();
-        currentRows.addAll(allRows);
-    }
-
-    // ---------- Search (replaces table model with filtered rows) ----------
-    private void doSearch() {
-        String q = txtSearch.getText().trim().toLowerCase();
-
-        // Rebuild our own model with filtered rows
-        buildModelAndAttach();
-        for (String[] r : allRows) {
-            String hay = String.join(" ", r).toLowerCase();
-            if (q.isEmpty() || hay.contains(q)) {
-                int capacity   = safeParseInt(r[6], 0);
-                int registered = safeParseInt(r[7], 0);
-                programModel.addRow(new Object[]{ r[1], r[3], r[4], r[5], capacity, registered });
-            }
-        }
-        txtDescription.setText("");
-    }
-
-    // ---------------- Helpers ----------------
-
-    private List<String[]> readPipeFile(String resourcePath, int minFields) {
-        List<String[]> out = new ArrayList<>();
-        try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
-            if (is == null) return out;
-            try (Scanner sc = new Scanner(is, StandardCharsets.UTF_8.name())) {
-                while (sc.hasNextLine()) {
-                    String line = sc.nextLine().trim();
-                    if (line.isEmpty() || line.startsWith("#")) continue;
-                    String[] parts = line.split("\\|");
-                    if (parts.length < minFields) continue;
-                    for (int i = 0; i < parts.length; i++) parts[i] = parts[i].trim();
-                    out.add(parts);
-                }
-            }
-        } catch (Exception ignored) { }
-        return out;
-    }
-
-    private int safeParseInt(String s, int def) {
-        try { return Integer.parseInt(s.trim()); } catch (Exception e) { return def; }
     }
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
+
         java.awt.EventQueue.invokeLater(() -> new Guest_healthcare_programs().setVisible(true));
     }
 
@@ -340,13 +222,4 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     private javax.swing.JTextField txtDescription;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
-    private DefaultTableModel programModel;
-    // Full rows from file: [ID, Name, Desc, Date, Time, Venue, Capacity, Registered]
-    private final List<String[]> allRows = new ArrayList<>();
-    private final List<String[]> currentRows = new ArrayList<>();
-    // For quick description lookup by Program Name
-    private final Map<String, String> descByName = new HashMap<>();
-
-    
-
 }

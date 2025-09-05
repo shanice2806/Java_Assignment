@@ -4,6 +4,8 @@
  */
 package assignment;
 
+import javax.swing.JOptionPane;
+
 
 
 
@@ -20,7 +22,7 @@ public class Guest_visitor_information extends javax.swing.JFrame {
         initComponents();
         setTitle("Visitor Information");
         setLocationRelativeTo(null);
-        loadCategoryDetailsFromHospitalInfo(); // read /assignment/Data/hospital_info and fill table
+        loadServicesViaHelper();
     }
 
     /**
@@ -96,66 +98,30 @@ public class Guest_visitor_information extends javax.swing.JFrame {
     this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
-private void loadCategoryDetailsFromHospitalInfo() {
-    // Reads: src/assignment/Data/hospital_info
-    // Format (8 fields, single line):
-    
+private void loadServicesViaHelper() {
+        try {
+            // Example: doctor file format = ID|Name|Specialty|Days|Time|Room|Phone
+            File_Handling.loadTable(
+                "hospital_info",   // file: src/assignment/Data/doctor
+                6,          // expect at least 6 columns
+                tblVisitorInfo,
+                new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
+                new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
+            );
 
-    // Set a 2-column model: Category | Details
-    javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
-        new String[]{"Category", "Details"}, 0
-    ) {
-        @Override public boolean isCellEditable(int r, int c) { return false; }
-    };
+            tblVisitorInfo.setRowHeight(22);
+            tblVisitorInfo.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+            tblVisitorInfo.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 
-    java.util.List<String> lines = new java.util.ArrayList<>();
-
-    // 1) Read the file from resources
-    try (java.io.InputStream is = getClass().getResourceAsStream("/assignment/Data/hospital_info")) {
-        if (is == null) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "hospital_info not found at /assignment/Data/hospital_info",
-                "File not found", javax.swing.JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        try (java.util.Scanner sc = new java.util.Scanner(is, java.nio.charset.StandardCharsets.UTF_8.name())) {
-            while (sc.hasNextLine()) {
-                String ln = sc.nextLine().trim();
-                if (ln.isEmpty() || ln.startsWith("#")) continue;
-                lines.add(ln);
-            }
-        }
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-            "Error reading hospital_info: " + e.getMessage(),
-            "Read error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        return;
-    }
-
-    if (lines.isEmpty()) return;
-
-    // 2) Detect format
-    String first = lines.get(0);
-    String[] parts = first.split("\\|");
-    if (parts.length >= 8 && lines.size() == 1) {
-        // Format A: single 8-field line -> expand to pairs
-        String[] cats = new String[]{
-            "Visiting Days", "Visiting Hours", "Visitor Limit",
-            "Clinic/Office Days", "Clinic/Office Hours",
-            "Specialties", "Services", "Announcement"
-        };
-        for (int i = 0; i < 8; i++) {
-            model.addRow(new Object[]{ cats[i], parts[i].trim() });
-        }
-    } else {
-        // Format B: multiple lines of Category|Details
-        for (String ln : lines) {
-            String[] p = ln.split("\\|", 2); // only split into 2 pieces
-            if (p.length < 2) continue;
-            model.addRow(new Object[]{ p[0].trim(), p[1].trim() });
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Failed to load services: " + ex.getMessage(),
+                "Load error",
+                JOptionPane.ERROR_MESSAGE
+            );
         }
     }
-}
 
     /**
      * @param args the command line arguments
