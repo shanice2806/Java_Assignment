@@ -16,7 +16,7 @@ import java.util.logging.Logger;
  */
 public class Doctor_dashboard extends javax.swing.JFrame {
     
-    private final Doctor svc = new Doctor("Doctor","D001");
+    private final doctor svc = new doctor("doctorID","D001");
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_dashboard.class.getName());
 
     /**
@@ -307,12 +307,12 @@ public class Doctor_dashboard extends javax.swing.JFrame {
 
     private void btnFindPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFindPatientActionPerformed
         // TODO add your handling code here:
-        new Patient_Records().setVisible(true);
+        new Doctor_medical_records_check().setVisible(true);
     }//GEN-LAST:event_btnFindPatientActionPerformed
 
     private void btnPrescribeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescribeActionPerformed
         // TODO add your handling code here:
-        new Prescribe_Medications().setVisible(true);
+        new Doctor_med_prescribe().setVisible(true);
     }//GEN-LAST:event_btnPrescribeActionPerformed
 
     private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
@@ -322,7 +322,7 @@ public class Doctor_dashboard extends javax.swing.JFrame {
 
     private void btnAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAppointmentsActionPerformed
         // TODO add your handling code here:
-        new Appointments().setVisible(true);
+        new Doctor_appointments().setVisible(true);
     }//GEN-LAST:event_btnAppointmentsActionPerformed
 
     /**
