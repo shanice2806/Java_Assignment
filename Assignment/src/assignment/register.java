@@ -72,6 +72,7 @@ public class register extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setMinimumSize(new java.awt.Dimension(700, 400));
 
+        btnCancel.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnCancel.setText("Back");
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -79,6 +80,7 @@ public class register extends javax.swing.JFrame {
             }
         });
 
+        btnRegister.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnRegister.setText("REGISTER");
         btnRegister.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -86,75 +88,103 @@ public class register extends javax.swing.JFrame {
             }
         });
 
-        jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel8.setText("IC/Passport No. :");
 
-        jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel9.setText("Contact Number :");
 
-        jLabel10.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel10.setText("Address :");
 
+        tfPID.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         tfPID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfPIDActionPerformed(evt);
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel3.setText("Patient ID :");
 
-        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfECN.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel4.setText("User ID :");
 
-        jLabel14.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel14.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel14.setText("DOB :");
 
-        jLabel15.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel15.setText("Email :");
 
-        jLabel16.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfE.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel16.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel16.setText("Insurance Provider :");
 
-        jLabel17.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfIP.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel17.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel17.setText("Chronic Conditions :");
 
-        jLabel18.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfCC.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel18.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel18.setText("Allergies :");
 
-        jLabel20.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfA.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel20.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel20.setText("Blood Type :");
 
-        jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfBT.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel5.setText("Full Name :");
 
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 3, 48)); // NOI18N
         jLabel1.setText("REGISTER PATIENT");
 
-        jLabel19.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        tfUID.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        jLabel19.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel19.setText("Password :");
 
+        tfCN.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        tfP.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        tfAdd.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        tfFN3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         tfFN3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfFN3ActionPerformed(evt);
             }
         });
 
-        jLabel11.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel11.setText("Emergency Contact Number :");
 
-        jLabel12.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel12.setText("Nationality :");
 
+        tfIC.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        tfN.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         tfN.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfNActionPerformed(evt);
             }
         });
 
-        jLabel13.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel13.setText("Gender :");
 
+        tfG.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+
+        tfDOB.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         tfDOB.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfDOBActionPerformed(evt);
@@ -168,7 +198,12 @@ public class register extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(171, 171, 171)
+                        .addGap(363, 363, 363)
+                        .addComponent(btnCancel)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRegister))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(146, 146, 146)
                         .addComponent(jLabel12)
                         .addGap(6, 6, 6)
                         .addComponent(tfN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -177,7 +212,7 @@ public class register extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(tfIC, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(208, 208, 208)
+                        .addGap(183, 183, 183)
                         .addComponent(jLabel14)
                         .addGap(6, 6, 6)
                         .addComponent(tfDOB, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -186,7 +221,7 @@ public class register extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(tfG, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(141, 141, 141)
+                        .addGap(116, 116, 116)
                         .addComponent(jLabel9)
                         .addGap(1, 1, 1)
                         .addComponent(tfCN, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -195,26 +230,12 @@ public class register extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(tfE, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(193, 193, 193)
+                        .addGap(168, 168, 168)
                         .addComponent(jLabel10)
                         .addGap(1, 1, 1)
                         .addComponent(tfAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(122, 122, 122)
-                        .addComponent(jLabel17)
-                        .addGap(1, 1, 1)
-                        .addComponent(tfCC, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(187, 187, 187)
-                        .addComponent(jLabel18)
-                        .addGap(2, 2, 2)
-                        .addComponent(tfA, javax.swing.GroupLayout.PREFERRED_SIZE, 279, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(6, 6, 6)
-                        .addComponent(jLabel20)
-                        .addGap(6, 6, 6)
-                        .addComponent(tfBT, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(177, 177, 177)
+                        .addGap(152, 152, 152)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel3)
@@ -236,30 +257,43 @@ public class register extends javax.swing.JFrame {
                                 .addGap(6, 6, 6)
                                 .addComponent(tfUID, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(66, 66, 66)
-                        .addComponent(jLabel11)
-                        .addGap(1, 1, 1)
-                        .addComponent(tfECN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel11)
+                            .addComponent(jLabel17))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(38, 38, 38)
+                                .addComponent(tfCC, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(70, 70, 70)
+                                .addComponent(tfECN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(6, 6, 6)
+                                .addComponent(jLabel16)
+                                .addGap(6, 6, 6)
+                                .addComponent(tfIP, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel18)
+                        .addGap(2, 2, 2)
+                        .addComponent(tfA, javax.swing.GroupLayout.PREFERRED_SIZE, 279, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(6, 6, 6)
-                        .addComponent(jLabel16)
+                        .addComponent(jLabel20)
                         .addGap(6, 6, 6)
-                        .addComponent(tfIP, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(280, 280, 280)
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(363, 363, 363)
-                        .addComponent(btnCancel)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnRegister)))
-                .addContainerGap(207, Short.MAX_VALUE))
+                        .addComponent(tfBT, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(101, 101, 101)))
+                .addContainerGap(25, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(219, 219, 219))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(22, 22, 22)
+                .addGap(23, 23, 23)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(tfUID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -313,20 +347,22 @@ public class register extends javax.swing.JFrame {
                     .addComponent(tfAdd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(tfECN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(tfECN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel11))
                     .addComponent(tfIP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(2, 2, 2)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel11)
-                            .addComponent(jLabel16))))
-                .addGap(12, 12, 12)
+                        .addComponent(jLabel16)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(2, 2, 2)
-                        .addComponent(jLabel17))
-                    .addComponent(tfCC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(12, 12, 12)
+                        .addGap(12, 12, 12)
+                        .addComponent(tfCC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel17)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(tfA, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(tfBT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -335,7 +371,7 @@ public class register extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel18)
                             .addComponent(jLabel20))))
-                .addGap(93, 93, 93)
+                .addGap(33, 33, 33)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnCancel)
                     .addComponent(btnRegister))
@@ -357,7 +393,7 @@ public class register extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
-        guest_browse.openOnCommand(this, new guest_browse());        // TODO add your handling code here:
+        Guest.openOnCommand(this, new guest_browse());        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
@@ -475,9 +511,6 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JTextField tfDOB;
     private javax.swing.JTextField tfE;
     private javax.swing.JTextField tfECN;
-    private javax.swing.JTextField tfFN;
-    private javax.swing.JTextField tfFN1;
-    private javax.swing.JTextField tfFN2;
     private javax.swing.JTextField tfFN3;
     private javax.swing.JTextField tfG;
     private javax.swing.JTextField tfIC;

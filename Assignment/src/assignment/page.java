@@ -156,20 +156,10 @@ public class page extends javax.swing.JFrame {
         });
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/d7693e0f3455324867ea8563f9b767ef.jpg"))); // NOI18N
-        jLabel4.setText("jLabel4");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, -10, 900, 640));
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/blur-hospital (1) (1).jpg"))); // NOI18N
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
+        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -189,7 +179,7 @@ public class page extends javax.swing.JFrame {
         Uid = userid.getText();
         Upass = userpassword.getText();
         if(Uid.equals("")&& Upass.equals("")){
-            Admin_Add_Patient myMain = new Admin_Add_Patient();
+            register myMain = new register();
             myMain.setVisible(true);
             myMain.setLocationRelativeTo(null);
             this.hide();
@@ -236,7 +226,7 @@ public class page extends javax.swing.JFrame {
                                 } else if (role.equalsIgnoreCase("DOCTOR")) {
                                     myMain = new register(); // your Doctor JFrame
                                 } else if (role.equalsIgnoreCase("PATIENT")) {
-                                    myMain = new Guest_gui(); // your Patient JFrame
+                                    myMain = new register (); // your Patient JFrame
                                 } else {
                                     JOptionPane.showMessageDialog(this, "Unknown role: " + role);
                                     return;
@@ -263,12 +253,7 @@ public class page extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        guest_browse myMain = new guest_browse();
-    myMain.setLocationRelativeTo(null);
-    myMain.setVisible(true);
-
-   
-    this.dispose(); 
+    Guest.openOnCommand(this,new guest_browse ());
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
     
