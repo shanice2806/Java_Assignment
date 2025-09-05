@@ -37,21 +37,17 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         btnCancel2 = new javax.swing.JButton();
-        btnDispense = new javax.swing.JButton();
+        btnAssign = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
-        tfPID1 = new javax.swing.JTextField();
-        tfPID2 = new javax.swing.JTextField();
-        tfPID3 = new javax.swing.JTextField();
+        tfPID = new javax.swing.JTextField();
+        tfAID = new javax.swing.JTextField();
         lblBID = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
-        setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
         setResizable(false);
 
         lblPD2.setBackground(new java.awt.Color(194, 208, 223));
@@ -71,40 +67,31 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
             }
         });
 
-        btnDispense.setText("ASSIGN");
-        btnDispense.addActionListener(new java.awt.event.ActionListener() {
+        btnAssign.setText("ASSIGN");
+        btnAssign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDispenseActionPerformed(evt);
+                btnAssignActionPerformed(evt);
             }
         });
 
         jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel7.setText("Bed ID :");
 
-        jLabel12.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
-        jLabel12.setText("Admission Date :");
-
         jLabel11.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
-        jLabel11.setText("Assign ID :");
+        jLabel11.setText("Addmission ID :");
 
         jLabel19.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel19.setText("Patient ID :");
 
-        tfPID1.addActionListener(new java.awt.event.ActionListener() {
+        tfPID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfPID1ActionPerformed(evt);
+                tfPIDActionPerformed(evt);
             }
         });
 
-        tfPID2.addActionListener(new java.awt.event.ActionListener() {
+        tfAID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfPID2ActionPerformed(evt);
-            }
-        });
-
-        tfPID3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfPID3ActionPerformed(evt);
+                tfAIDActionPerformed(evt);
             }
         });
 
@@ -118,30 +105,26 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
             .addGroup(lblPD2Layout.createSequentialGroup()
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(lblPD2Layout.createSequentialGroup()
-                        .addGap(89, 89, 89)
+                        .addGap(94, 94, 94)
                         .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel11)
-                            .addComponent(jLabel7)
-                            .addComponent(jLabel12))
+                            .addComponent(jLabel7))
                         .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
-                                .addGap(77, 77, 77)
-                                .addComponent(btnCancel2)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnDispense))
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(lblBID, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
+                                .addGap(77, 77, 77)
+                                .addComponent(btnCancel2)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnAssign))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(tfPID1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(lblPD2Layout.createSequentialGroup()
-                                        .addComponent(tfPID3, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jLabel19)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(tfPID2, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel19)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(lblPD2Layout.createSequentialGroup()
                         .addGap(642, 642, 642)
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -157,25 +140,18 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel7)
                     .addComponent(lblBID, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel19)
+                    .addComponent(jLabel11)
+                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(226, 226, 226)
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(lblPD2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel11)
-                            .addComponent(tfPID3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(tfPID2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(lblPD2Layout.createSequentialGroup()
-                        .addGap(37, 37, 37)
-                        .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel12)
-                            .addComponent(tfPID1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(195, 195, 195)
-                        .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnCancel2)
-                            .addComponent(btnDispense))
-                        .addGap(22, 22, 22)
-                        .addComponent(jLabel6)))
+                    .addComponent(btnCancel2)
+                    .addComponent(btnAssign))
+                .addGap(22, 22, 22)
+                .addComponent(jLabel6)
                 .addContainerGap(226, Short.MAX_VALUE))
         );
 
@@ -197,21 +173,102 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         Admin.openOnCommand(this, new Admin_Ward_Bed_GUI());        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancel2ActionPerformed
 
-    private void btnDispenseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDispenseActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnDispenseActionPerformed
+    private void btnAssignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignActionPerformed
+ // Inputs
+    String bedId   = Admin.t(lblBID.getText());
+    String admId   = Admin.t(tfAID.getText());   // user-provided
+    String patient = Admin.t(tfPID.getText());
 
-    private void tfPID1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfPID1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tfPID1ActionPerformed
+    // Admission date = today's local date (used ONLY for file append)
+    String admDate = java.time.LocalDate.now().toString();
 
-    private void tfPID2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfPID2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tfPID2ActionPerformed
+    // Validate
+    if (bedId.isEmpty() || admId.isEmpty() || patient.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please fill Bed ID, Admission ID and Patient ID.");
+        return;
+    }
 
-    private void tfPID3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfPID3ActionPerformed
+    // Files
+    String[][] ba   = File_Handling.read("bed_assignment", 6); // assignmentID|bedID|patientID|admissionDate|dischargeDate|status
+    String[][] beds = File_Handling.read("bed", 5);            // bedID|wardID|bedNumber|bedType|status
+    if (ba == null)   ba   = new String[0][6];
+    if (beds == null) beds = new String[0][5];
+
+    // 1) Admission ID unique
+    for (String[] r : ba) {
+        if (r == null || r.length == 0) continue;
+        if (admId.equalsIgnoreCase(Admin.t(r[0]))) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Admission ID already exists. Use a different ID.");
+            return;
+        }
+    }
+
+    // 2) Bed exists & AVAILABLE
+    int bedRow = -1;
+    for (int i = 0; i < beds.length; i++) {
+        String[] r = beds[i];
+        if (r == null || r.length < 5) continue;
+        if (bedId.equalsIgnoreCase(Admin.t(r[0]))) {
+            bedRow = i;
+            if (!"AVAILABLE".equalsIgnoreCase(Admin.t(r[4]))) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selected bed is not AVAILABLE.");
+                return;
+            }
+            break;
+        }
+    }
+    if (bedRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Bed ID not found.");
+        return;
+    }
+
+    // 3) Patient not already OCCUPIED
+    for (String[] r : ba) {
+        if (r == null || r.length < 6) continue;
+        if (patient.equalsIgnoreCase(Admin.t(r[2])) &&
+            "OCCUPIED".equalsIgnoreCase(Admin.t(r[5]))) {
+            javax.swing.JOptionPane.showMessageDialog(this, "This patient is already warded (OCCUPIED).");
+            return;
+        }
+    }
+
+    // 4) Bed not already OCCUPIED
+    for (String[] r : ba) {
+        if (r == null || r.length < 6) continue;
+        if (bedId.equalsIgnoreCase(Admin.t(r[1])) &&
+            "OCCUPIED".equalsIgnoreCase(Admin.t(r[5]))) {
+            javax.swing.JOptionPane.showMessageDialog(this, "This bed is already OCCUPIED.");
+            return;
+        }
+    }
+
+    // 5) Append assignment with local date (dischargeDate blank, status OCCUPIED)
+    String[] newBA = new String[] { admId, bedId, patient, admDate, "", "OCCUPIED" };
+    File_Handling.append("bed_assignment", newBA);
+
+    // 6) Update bed status -> OCCUPIED
+    beds[bedRow][4] = "OCCUPIED";
+    File_Handling.overwrite("bed", beds);
+
+    // 7) Done
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Bed assigned.\nAdmission ID: " + admId + "\nBed: " + bedId + "\nPatient: " + patient
+        + "\nAdmission Date: " + admDate);
+
+    Admin.clearField(tfAID, tfPID);
+    // Admin.clearField(tfBID); // optional
+  
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnAssignActionPerformed
+
+    private void tfPIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfPIDActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfPID3ActionPerformed
+    }//GEN-LAST:event_tfPIDActionPerformed
+
+    private void tfAIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfAIDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tfAIDActionPerformed
 
     /**
      * @param args the command line arguments
@@ -239,26 +296,16 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCancel;
-    private javax.swing.JButton btnCancel1;
+    private javax.swing.JButton btnAssign;
     private javax.swing.JButton btnCancel2;
-    private javax.swing.JButton btnDispense;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel lblBID;
-    private javax.swing.JPanel lblPD;
-    private javax.swing.JPanel lblPD1;
     private javax.swing.JPanel lblPD2;
-    private javax.swing.JTextField tfPID1;
-    private javax.swing.JTextField tfPID2;
-    private javax.swing.JTextField tfPID3;
+    private javax.swing.JTextField tfAID;
+    private javax.swing.JTextField tfPID;
     // End of variables declaration//GEN-END:variables
 }
