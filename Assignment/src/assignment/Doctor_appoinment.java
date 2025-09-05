@@ -29,8 +29,7 @@ public class Doctor_appoinment extends javax.swing.JFrame {
      */
     public Doctor_appoinment() {
         initComponents();
-        public Doctor_appointment() {
-        initComponents();
+        
         setLocationRelativeTo(null);
         initTable();
         initDateCombos();
