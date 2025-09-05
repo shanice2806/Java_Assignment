@@ -162,15 +162,6 @@ public static String[] pad(String[] row, int expected) {
     return (row.length < expected) ? java.util.Arrays.copyOf(row, expected) : row;
 }
 
-/** Copy selected columns from a row into text fields (same order). */
-public static void fillFields(javax.swing.text.JTextComponent[] fields,
-                              String[] row, int[] cols) {
-    for (int i = 0; i < fields.length && i < cols.length; i++) {
-        String v = (cols[i] >= 0 && cols[i] < row.length) ? row[cols[i]] : "";
-        fields[i].setText(v == null ? "" : v);
-    }
-}
-
 }
 
 

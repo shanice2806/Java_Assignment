@@ -38,10 +38,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
     lblDS.setText(  a.length > 11 && a[11] != null ? a[11] : NA ); // dispenseStatus
     lblTS.setText(  a.length > 12 && a[12] != null ? a[12] : NA ); // therapyStatus
 }
-   
-    private static String s(String x) { return x == null ? "" : x.trim(); }
-    
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -349,7 +345,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
     // 1) Locate the prescription row
     int pIdx = -1;
     for (int i = 0; i < pre.length; i++) {
-        if (pre[i] != null && pre[i].length > 0 && pid.equalsIgnoreCase(s(pre[i][0]))) {
+        if (pre[i] != null && pre[i].length > 0 && pid.equalsIgnoreCase(Admin.t(pre[i][0]))) {
             pIdx = i;
             break;
         }
@@ -361,16 +357,16 @@ public class Admin_Dispense extends javax.swing.JFrame {
     }
 
     String[] preow = pre[pIdx];
-    if ("DISPENSED".equalsIgnoreCase(s(preow[11]))) {
+    if ("DISPENSED".equalsIgnoreCase(Admin.t(preow[11]))) {
     JOptionPane.showMessageDialog(this, "This prescription is already DISPENSED.");
         return; 
     }
     
     
     //
-        String itemId = s(preow[1]);
+        String itemId = Admin.t(preow[1]);
     int needed;
-    try { needed = Integer.parseInt(s(preow[9])); }
+    try { needed = Integer.parseInt(Admin.t(preow[9])); }
     catch (NumberFormatException e) {
         javax.swing.JOptionPane.showMessageDialog(this, "Invalid quantity in prescription.");
         return;
@@ -386,7 +382,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
     // 2) Gather indices of matching item rows
     int matchCount = 0;
     for (int i = 0; i < inv.length; i++) {
-        if (inv[i] != null && inv[i].length >= 7 && itemId.equalsIgnoreCase(s(inv[i][0]))) {
+        if (inv[i] != null && inv[i].length >= 7 && itemId.equalsIgnoreCase(Admin.t(inv[i][0]))) {
             matchCount++;
         }
     }
@@ -397,7 +393,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
     
     int[] idx = new int[matchCount];
     for (int i = 0, k = 0; i < inv.length; i++) {
-        if (inv[i] != null && inv[i].length >= 7 && itemId.equalsIgnoreCase(s(inv[i][0]))) {
+        if (inv[i] != null && inv[i].length >= 7 && itemId.equalsIgnoreCase(Admin.t(inv[i][0]))) {
             idx[k++] = i;
         }
     }
@@ -406,8 +402,8 @@ public class Admin_Dispense extends javax.swing.JFrame {
     for (int i = 0; i < idx.length - 1; i++) {
         int min = i;
         for (int j = i + 1; j < idx.length; j++) {
-            String d1 = s(inv[idx[min]][2]); // orderDate
-            String d2 = s(inv[idx[j]][2]);
+            String d1 = Admin.t(inv[idx[min]][2]); // orderDate
+            String d2 = Admin.t(inv[idx[j]][2]);
             if (d1.compareTo(d2) > 0) min = j;
         }
         if (min != i) {
@@ -421,7 +417,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
         int rIdx = idx[t];
         String[] row = inv[rIdx];
         int have;
-        try { have = Integer.parseInt(s(row[3])); } catch (NumberFormatException e) { have = 0; }
+        try { have = Integer.parseInt(Admin.t(row[3])); } catch (NumberFormatException e) { have = 0; }
         if (have <= 0) continue;
 
         int take = Math.min(have, remaining);
