@@ -72,7 +72,8 @@ private void setInvLabels(String[] r) {
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 35)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(77, 77, 77));
         jLabel1.setText("EDIT INVENTORY");
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 40, -1, -1));
 
@@ -123,7 +124,8 @@ private void setInvLabels(String[] r) {
         });
         jPanel1.add(btnEnter, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 120, 54, 40));
 
-        lblIID.setBackground(new java.awt.Color(204, 204, 204));
+        lblIID.setBackground(new java.awt.Color(153, 153, 153));
+        lblIID.setForeground(new java.awt.Color(255, 255, 255));
         lblIID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblIID.setOpaque(true);
         lblIID.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -133,7 +135,8 @@ private void setInvLabels(String[] r) {
         jLabel5.setText("Order Date :");
         jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 230, -1, 30));
 
-        lblOD.setBackground(new java.awt.Color(204, 204, 204));
+        lblOD.setBackground(new java.awt.Color(153, 153, 153));
+        lblOD.setForeground(new java.awt.Color(255, 255, 255));
         lblOD.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblOD.setOpaque(true);
         lblOD.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -143,7 +146,8 @@ private void setInvLabels(String[] r) {
         jLabel6.setText("Quantity :");
         jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 290, -1, 30));
 
-        lblQ.setBackground(new java.awt.Color(204, 204, 204));
+        lblQ.setBackground(new java.awt.Color(153, 153, 153));
+        lblQ.setForeground(new java.awt.Color(255, 255, 255));
         lblQ.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblQ.setOpaque(true);
         lblQ.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -153,7 +157,8 @@ private void setInvLabels(String[] r) {
         jLabel7.setText("Unit :");
         jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 350, -1, 30));
 
-        lblU.setBackground(new java.awt.Color(204, 204, 204));
+        lblU.setBackground(new java.awt.Color(153, 153, 153));
+        lblU.setForeground(new java.awt.Color(255, 255, 255));
         lblU.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblU.setOpaque(true);
         lblU.setPreferredSize(new java.awt.Dimension(64, 19));
@@ -163,7 +168,8 @@ private void setInvLabels(String[] r) {
         jLabel8.setText("Expiry Date :");
         jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 410, -1, 30));
 
-        lblED.setBackground(new java.awt.Color(204, 204, 204));
+        lblED.setBackground(new java.awt.Color(153, 153, 153));
+        lblED.setForeground(new java.awt.Color(255, 255, 255));
         lblED.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         lblED.setOpaque(true);
         lblED.setPreferredSize(new java.awt.Dimension(64, 19));
