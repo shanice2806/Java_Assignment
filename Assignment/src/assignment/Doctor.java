@@ -22,9 +22,45 @@ public class Doctor {
         }    
     }
     public static class Patient {
-        public String id, name;
+         public String id;
+        public String name;
+        public String gender;
+        public String dob;
+        public String contact_no;
+        public String conditions;
+        
+    
+        
         public Patient(String id, String name) { this.id = id; this.name = name; }
     }
+    public static class MedicalRecord {
+    public String patientId;
+    public String diagnosis;
+    public String treatmentPlan;
+    public String doctorNote;
+    public String followUpRequired;
+    public String labTestRequired;
+    public String referralNeeded;
+    public String recordStatus;
+
+    public MedicalRecord(String patientId) {this.patientId = patientId;}
+    }
+
+    public static class Prescription {
+    public String patientId;
+    public String medicine;
+    public String dosage;
+    public String frequency;
+    public String quantity;
+    public String instructions;
+    public String dispenseStatus;
+
+    public Prescription(String patientId) {
+        this.patientId = patientId;
+    }
+}
+
+    
     public static class Inventory {
         public String sku, name; public int stock;
         public Inventory(String sku, String name, int stock){ this.sku=sku; this.name=name; this.stock=stock; }
@@ -115,4 +151,33 @@ public class Doctor {
     ).collect(Collectors.toList());
     store.writeFile("appointments.txt", lines);
 }
+    public Patient findPatient(String key) {
+    // Example: match by id or name
+    for (Patient p : patients.values()) {
+        if (p.id.equalsIgnoreCase(key) || p.name.equalsIgnoreCase(key)) {
+            return p;
+        }
+    }
+    return null; // not found
+}
+
+    public MedicalRecord findMedicalRecord(String patientId) {
+    for (MedicalRecord r : records) {   // make sure you have a List<MedicalRecord> records
+        if (r.patientId.equals(patientId)) {
+            return r;
+        }
+    }
+    return null;
+}
+
+    public Prescription findPrescription(String patientId) {
+    for (Prescription rx : prescriptions) {  // make sure you have a List<Prescription> prescriptions
+        if (rx.patientId.equals(patientId)) {
+            return rx;
+        }
+    }
+    return null;
+}
+    private final List<MedicalRecord> records   = new ArrayList<>();      // <— add
+    private final List<Prescription> prescriptions = new ArrayList<>();
 }
