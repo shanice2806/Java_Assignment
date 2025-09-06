@@ -36,8 +36,9 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         P_Reschedule_Appointment_Button = new javax.swing.JButton();
         P_View_Doctor_Availability_Button = new javax.swing.JButton();
 
+        setBackground(java.awt.SystemColor.menu);
         setMaximumSize(new java.awt.Dimension(700, 400));
-        setPreferredSize(new java.awt.Dimension(700, 400));
+        setPreferredSize(new java.awt.Dimension(885, 400));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -76,7 +77,6 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
         P_Book_Appointment_Button.setBackground(new java.awt.Color(146, 173, 203));
         P_Book_Appointment_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        P_Book_Appointment_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Book_Appointment_Button.setText("Book Appointment");
         P_Book_Appointment_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         P_Book_Appointment_Button.addActionListener(new java.awt.event.ActionListener() {
@@ -87,13 +87,11 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
         P_Cancel_Appointment_Button.setBackground(new java.awt.Color(146, 173, 203));
         P_Cancel_Appointment_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        P_Cancel_Appointment_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Cancel_Appointment_Button.setText("Cancel Appointment");
         P_Cancel_Appointment_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         P_Reschedule_Appointment_Button.setBackground(new java.awt.Color(146, 173, 203));
         P_Reschedule_Appointment_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        P_Reschedule_Appointment_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_Reschedule_Appointment_Button.setText("Reschedule");
         P_Reschedule_Appointment_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         P_Reschedule_Appointment_Button.addActionListener(new java.awt.event.ActionListener() {
@@ -104,7 +102,6 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
         P_View_Doctor_Availability_Button.setBackground(new java.awt.Color(146, 173, 203));
         P_View_Doctor_Availability_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        P_View_Doctor_Availability_Button.setForeground(new java.awt.Color(255, 255, 255));
         P_View_Doctor_Availability_Button.setText("View Doctor Availability");
         P_View_Doctor_Availability_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         P_View_Doctor_Availability_Button.addActionListener(new java.awt.event.ActionListener() {
@@ -124,19 +121,19 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                 .addComponent(P_Cancel_Appointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(50, 50, 50)
                 .addComponent(P_View_Doctor_Availability_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(50, 50, 50)
                 .addComponent(P_Reschedule_Appointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addContainerGap(13, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(P_Book_Appointment_Button)
-                    .addComponent(P_Cancel_Appointment_Button)
-                    .addComponent(P_Reschedule_Appointment_Button)
-                    .addComponent(P_View_Doctor_Availability_Button)))
+                    .addComponent(P_Book_Appointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_Cancel_Appointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_Reschedule_Appointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_View_Doctor_Availability_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -144,14 +141,14 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(60, 60, 60)
+                .addContainerGap(71, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(311, 311, 311))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 741, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(73, 73, 73))))
         );
@@ -162,9 +159,9 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(81, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

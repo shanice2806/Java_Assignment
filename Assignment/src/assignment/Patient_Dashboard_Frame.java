@@ -4,6 +4,8 @@
  */
 package assignment;
 
+import java.awt.BorderLayout;
+
 /**
  *
  * @author Feliciaa
@@ -37,12 +39,12 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         P_Log_Out_Button = new javax.swing.JButton();
         P_Dashboard_Image = new javax.swing.JLabel();
+        P_Main_Content_Panel = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         P_Profile_Button = new javax.swing.JButton();
         P_Appointments_Button = new javax.swing.JButton();
         P_Medical_Records_Button = new javax.swing.JButton();
         P_Payments_Button = new javax.swing.JButton();
-        P_Main_Content_Panel = new javax.swing.JPanel();
 
         javax.swing.GroupLayout jDialog1Layout = new javax.swing.GroupLayout(jDialog1.getContentPane());
         jDialog1.getContentPane().setLayout(jDialog1Layout);
@@ -111,6 +113,17 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        javax.swing.GroupLayout P_Main_Content_PanelLayout = new javax.swing.GroupLayout(P_Main_Content_Panel);
+        P_Main_Content_Panel.setLayout(P_Main_Content_PanelLayout);
+        P_Main_Content_PanelLayout.setHorizontalGroup(
+            P_Main_Content_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 874, Short.MAX_VALUE)
+        );
+        P_Main_Content_PanelLayout.setVerticalGroup(
+            P_Main_Content_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 331, Short.MAX_VALUE)
+        );
+
         jPanel3.setBackground(new java.awt.Color(194, 208, 223));
 
         P_Profile_Button.setBackground(new java.awt.Color(146, 173, 203));
@@ -156,6 +169,11 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         P_Payments_Button.setText("Payments");
         P_Payments_Button.setMaximumSize(new java.awt.Dimension(80, 35));
         P_Payments_Button.setPreferredSize(new java.awt.Dimension(80, 35));
+        P_Payments_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Payments_ButtonActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -181,17 +199,6 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
                     .addComponent(P_Appointments_Button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(P_Medical_Records_Button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(P_Payments_Button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        );
-
-        javax.swing.GroupLayout P_Main_Content_PanelLayout = new javax.swing.GroupLayout(P_Main_Content_Panel);
-        P_Main_Content_Panel.setLayout(P_Main_Content_PanelLayout);
-        P_Main_Content_PanelLayout.setHorizontalGroup(
-            P_Main_Content_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 874, Short.MAX_VALUE)
-        );
-        P_Main_Content_PanelLayout.setVerticalGroup(
-            P_Main_Content_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 331, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -252,17 +259,50 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_P_Log_Out_ButtonActionPerformed
 
     private void P_Profile_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Profile_ButtonActionPerformed
-        // TODO add your handling code here:
+   Patient_Profile_Panel profilePanel = new Patient_Profile_Panel(); // Make sure this class exists
+
+    P_Main_Content_Panel.removeAll(); // Clear old content
+    P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
+    P_Main_Content_Panel.add(profilePanel, BorderLayout.CENTER); // Add new panel
+    P_Main_Content_Panel.revalidate(); // Refresh layout
+    P_Main_Content_Panel.repaint();    // Redraw
     }//GEN-LAST:event_P_Profile_ButtonActionPerformed
 
     private void P_Appointments_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Appointments_ButtonActionPerformed
-        // TODO add your handling code here:
+        Patient_Appointment_Panel appointmentPanel = new Patient_Appointment_Panel(); // Make sure this class exists
+
+        P_Main_Content_Panel.removeAll(); // Clear old content
+        P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
+        P_Main_Content_Panel.add(appointmentPanel, BorderLayout.CENTER); // Add new panel
+        P_Main_Content_Panel.revalidate(); // Refresh layout
+        P_Main_Content_Panel.repaint();    // Redraw
+
     }//GEN-LAST:event_P_Appointments_ButtonActionPerformed
 
     private void P_Medical_Records_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Medical_Records_ButtonActionPerformed
-        // TODO add your handling code here:
+        Patient_Medical_Records_Panel medicalPanel = new Patient_Medical_Records_Panel();
+
+        P_Main_Content_Panel.removeAll(); // Clear old content
+        P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
+        P_Main_Content_Panel.add(medicalPanel, BorderLayout.CENTER); // Add new panel
+        P_Main_Content_Panel.revalidate(); // Refresh layout
+        P_Main_Content_Panel.repaint();    // Redraw
+
     }//GEN-LAST:event_P_Medical_Records_ButtonActionPerformed
 
+    private void P_Payments_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Payments_ButtonActionPerformed
+        Patient_Payments_Panel paymentsPanel = new Patient_Payments_Panel();
+
+        P_Main_Content_Panel.removeAll(); // Clear old content
+        P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
+        P_Main_Content_Panel.add(paymentsPanel, BorderLayout.CENTER); // Add new panel
+        P_Main_Content_Panel.revalidate(); // Refresh layout
+        P_Main_Content_Panel.repaint();    // Redraw
+    }//GEN-LAST:event_P_Payments_ButtonActionPerformed
+    
+    /**
+     * @param args the command line arguments
+     */
     /**
      * @param args the command line arguments
      */
@@ -287,6 +327,7 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Patient_Dashboard_Frame().setVisible(true));
     }
+   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton P_Appointments_Button;
