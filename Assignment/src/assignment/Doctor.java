@@ -14,6 +14,9 @@ import java.util.stream.Collectors;
  * @author SHANICEWONG
  */
 public class Doctor {
+    public String getDoctorId() {
+        return doctorId;
+    }
     public static class Appointment {
         public String id, patientId, status, reason;
         public LocalDateTime dateTime;
@@ -64,6 +67,7 @@ public class Doctor {
     public String quantity;
     public String instructions;
     public String dispenseStatus;
+    public String therapyStatus;
 
     public Prescription(String patientId) {
         this.patientId = patientId;
