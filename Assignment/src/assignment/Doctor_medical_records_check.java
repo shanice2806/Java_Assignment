@@ -4,6 +4,15 @@
  */
 package assignment;
 
+import assignment.Doctor_dashboard;
+import assignment.Doctor_generate_med_report;
+import assignment.Doctor_med_prescribe;
+import assignment.Doctor.MedicalRecord;
+import assignment.Doctor.Prescription;
+import assignment.Doctor.Patient;
+import javax.swing.*;
+import java.util.*;
+import java.awt.event.*;
 /**
  *
  * @author Amirul
@@ -11,13 +20,104 @@ package assignment;
 public class Doctor_medical_records_check extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_medical_records_check.class.getName());
+    private final Doctor svc = new Doctor("data", "D001");
+    private Doctor.Patient currentPatient;
+    private Doctor.Prescription currentRx;
+    private Doctor.MedicalRecord currentRecord;
+    private void fillPatientInfo(Doctor.Patient p) {
+    // safely handle nulls
+    if (p == null) {
+        lblName.setText("-");
+        lblGender.setText("-");
+        lblDOB.setText("-");
+        lblContact.setText("-");
+        lblConditions.setText("-");
+        return;
+    }
+    lblName.setText(nz(p.name));
+    lblGender.setText(nz(p.gender));
+    lblDOB.setText(nz(p.dob));
+    lblContact.setText(nz(p.contact_no));
+    lblConditions.setText(nz(p.conditions));
+}
+
+    private void fillMedicalRecord(Doctor.MedicalRecord r) {
+    if (r == null) {
+        lblDiagnosis.setText("-");
+        lblTreatment.setText("-");
+        lblNote.setText("-");
+        lblFollowup.setText("-");
+        lblLabtest.setText("-");
+        lblReferral.setText("-");
+        lblStatus.setText("-");
+        return;
+    }
+    lblDiagnosis.setText(nz(r.diagnosis));
+    lblTreatment.setText(nz(r.treatmentPlan));
+    lblNote.setText(nz(r.doctorNote));
+    lblFollowup.setText(nz(r.followUpRequired));
+    lblLabtest.setText(nz(r.labTestRequired));
+    lblReferral.setText(nz(r.referralNeeded));
+    lblStatus.setText(nz(r.recordStatus));
+}
+
+    private void fillPrescription(Doctor.Prescription rx) {
+    if (rx == null) {
+        lblMedicine.setText("-");
+        lblDosage.setText("-");
+        lblFrequency.setText("-");
+        lblQuantity.setText("-");
+        lblInstructions.setText("-");
+        lblStatusPrescriptions.setText("-");
+        return;
+    }
+    lblMedicine.setText(nz(rx.medicine));
+    lblDosage.setText(nz(rx.dosage));
+    lblFrequency.setText(nz(rx.frequency));
+    lblQuantity.setText(nz(rx.quantity));
+    lblInstructions.setText(nz(rx.instructions));
+    lblStatusPrescriptions.setText(nz(rx.dispenseStatus));
+}
+
+    private String nz(String s){ return (s==null||s.isEmpty()) ? "-" : s; }
+
+
+    
 
     /**
      * Creates new form Doctor_medical_records_check
      */
     public Doctor_medical_records_check() {
         initComponents();
+        setLocationRelativeTo(null);
+        initOptionsPopup();
     }
+    private JPopupMenu optionsMenu;
+    private void initOptionsPopup(){
+        optionsMenu = new JPopupMenu();
+
+        JMenuItem mDash = new JMenuItem("Dashboard");
+        mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
+
+        JMenuItem mRecords = new JMenuItem("Medical Records");
+        mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));
+
+        JMenuItem mReport = new JMenuItem("Medical Report");
+        mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
+
+        JMenuItem mRx = new JMenuItem("Prescribe Medicine");
+        mRx.addActionListener(e -> new Doctor_med_prescribe().setVisible(true));
+
+        optionsMenu.add(mDash);
+        optionsMenu.add(mRecords);
+        optionsMenu.add(mReport);
+        optionsMenu.add(mRx);
+
+        btnMore.addActionListener(ev -> optionsMenu.show(btnMore, 0, btnMore.getHeight()));
+    }
+    
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -30,36 +130,36 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
         jLabel10 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
-        jButton3 = new javax.swing.JButton();
+        btnHome = new javax.swing.JButton();
+        btnMore = new javax.swing.JButton();
+        txtSearchPatient = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jButton4 = new javax.swing.JButton();
+        lblName = new javax.swing.JLabel();
+        lblGender = new javax.swing.JLabel();
+        lblDOB = new javax.swing.JLabel();
+        lblContact = new javax.swing.JLabel();
+        lblConditions = new javax.swing.JLabel();
+        btnEditPatientInfo = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
-        jButton5 = new javax.swing.JButton();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
-        jLabel17 = new javax.swing.JLabel();
+        btnEditRecords = new javax.swing.JButton();
+        lblDiagnosis = new javax.swing.JLabel();
+        lblTreatment = new javax.swing.JLabel();
+        lblNote = new javax.swing.JLabel();
+        lblFollowup = new javax.swing.JLabel();
+        lblLabtest = new javax.swing.JLabel();
+        lblReferral = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        jLabel19 = new javax.swing.JLabel();
-        jLabel20 = new javax.swing.JLabel();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
-        jLabel23 = new javax.swing.JLabel();
+        lblMedicine = new javax.swing.JLabel();
+        lblDosage = new javax.swing.JLabel();
+        lblFrequency = new javax.swing.JLabel();
+        lblQuantity = new javax.swing.JLabel();
+        lblInstructions = new javax.swing.JLabel();
+        lblStatusPrescriptions = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         jLabel10.setText("jLabel10");
@@ -69,32 +169,42 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
-        jButton1.setText("Home");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnHome.setText("Home");
+        btnHome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnHomeActionPerformed(evt);
             }
         });
 
-        jButton2.setText("More");
+        btnMore.setText("More");
 
-        jTextField1.setText("Search Patient");
+        txtSearchPatient.setText("Search Patient");
 
-        jButton3.setText("Search");
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSearchActionPerformed(evt);
+            }
+        });
 
         jLabel2.setText("Patient Info");
 
-        jLabel5.setText("Name");
+        lblName.setText("Name");
 
-        jLabel6.setText("Gender");
+        lblGender.setText("Gender");
 
-        jLabel7.setText("DOB");
+        lblDOB.setText("DOB");
 
-        jLabel8.setText("Contact");
+        lblContact.setText("Contact");
 
-        jLabel9.setText("Conditions");
+        lblConditions.setText("Conditions");
 
-        jButton4.setText("Edit");
+        btnEditPatientInfo.setText("Edit");
+        btnEditPatientInfo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditPatientInfoActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -110,15 +220,15 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGap(15, 15, 15)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel6)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel7)
-                                    .addComponent(jLabel8)
-                                    .addComponent(jLabel9))))
+                                    .addComponent(lblGender)
+                                    .addComponent(lblName)
+                                    .addComponent(lblDOB)
+                                    .addComponent(lblContact)
+                                    .addComponent(lblConditions))))
                         .addGap(0, 62, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jButton4)))
+                        .addComponent(btnEditPatientInfo)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -127,37 +237,42 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel5)
+                .addComponent(lblName)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel6)
+                .addComponent(lblGender)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel7)
+                .addComponent(lblDOB)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel8)
+                .addComponent(lblContact)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel9)
+                .addComponent(lblConditions)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton4)
+                .addComponent(btnEditPatientInfo)
                 .addContainerGap())
         );
 
         jLabel3.setText("Medical Records");
 
-        jButton5.setText("Edit");
+        btnEditRecords.setText("Edit");
+        btnEditRecords.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditRecordsActionPerformed(evt);
+            }
+        });
 
-        jLabel11.setText("Diagnosis");
+        lblDiagnosis.setText("Diagnosis");
 
-        jLabel12.setText("Treatment Plan");
+        lblTreatment.setText("Treatment Plan");
 
-        jLabel13.setText("Note");
+        lblNote.setText("Note");
 
-        jLabel14.setText("Follow-up");
+        lblFollowup.setText("Follow-up");
 
-        jLabel15.setText("Lab Test");
+        lblLabtest.setText("Lab Test");
 
-        jLabel16.setText("Referral");
+        lblReferral.setText("Referral");
 
-        jLabel17.setText("Status");
+        lblStatus.setText("Status");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -167,7 +282,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton5))
+                        .addComponent(btnEditRecords))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
@@ -176,13 +291,13 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(30, 30, 30)
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel11)
-                                    .addComponent(jLabel12)
-                                    .addComponent(jLabel13)
-                                    .addComponent(jLabel14)
-                                    .addComponent(jLabel15)
-                                    .addComponent(jLabel16)
-                                    .addComponent(jLabel17))))
+                                    .addComponent(lblDiagnosis)
+                                    .addComponent(lblTreatment)
+                                    .addComponent(lblNote)
+                                    .addComponent(lblFollowup)
+                                    .addComponent(lblLabtest)
+                                    .addComponent(lblReferral)
+                                    .addComponent(lblStatus))))
                         .addGap(0, 45, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -192,37 +307,37 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel11)
+                .addComponent(lblDiagnosis)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel12)
+                .addComponent(lblTreatment)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel13)
+                .addComponent(lblNote)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel14)
+                .addComponent(lblFollowup)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel15)
+                .addComponent(lblLabtest)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel16)
+                .addComponent(lblReferral)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel17)
+                .addComponent(lblStatus)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                .addComponent(jButton5)
+                .addComponent(btnEditRecords)
                 .addContainerGap())
         );
 
         jLabel4.setText("Patient Prescriptions");
 
-        jLabel18.setText("Medicine");
+        lblMedicine.setText("Medicine");
 
-        jLabel19.setText("Dosage");
+        lblDosage.setText("Dosage");
 
-        jLabel20.setText("Frequency");
+        lblFrequency.setText("Frequency");
 
-        jLabel21.setText("Quantity");
+        lblQuantity.setText("Quantity");
 
-        jLabel22.setText("Instructions");
+        lblInstructions.setText("Instructions");
 
-        jLabel23.setText("Status");
+        lblStatusPrescriptions.setText("Status");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -236,12 +351,12 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(26, 26, 26)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel18)
-                            .addComponent(jLabel20)
-                            .addComponent(jLabel21)
-                            .addComponent(jLabel22)
-                            .addComponent(jLabel23))))
+                            .addComponent(lblDosage)
+                            .addComponent(lblMedicine)
+                            .addComponent(lblFrequency)
+                            .addComponent(lblQuantity)
+                            .addComponent(lblInstructions)
+                            .addComponent(lblStatusPrescriptions))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -250,17 +365,17 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel18)
+                .addComponent(lblMedicine)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel19)
+                .addComponent(lblDosage)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel20)
+                .addComponent(lblFrequency)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel21)
+                .addComponent(lblQuantity)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel22)
+                .addComponent(lblInstructions)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel23)
+                .addComponent(lblStatusPrescriptions)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -275,12 +390,12 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                 .addGap(37, 37, 37)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtSearchPatient, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton3))
+                        .addComponent(btnSearch))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton1)
+                            .addComponent(btnHome)
                             .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -289,7 +404,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(128, 128, 128)
-                                .addComponent(jButton2))
+                                .addComponent(btnMore))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
@@ -300,13 +415,13 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
+                    .addComponent(btnHome)
+                    .addComponent(btnMore)
                     .addComponent(jLabel1))
                 .addGap(28, 28, 28)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3))
+                    .addComponent(txtSearchPatient, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -329,9 +444,44 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+        new Doctor_dashboard().setVisible(true);
+        dispose();
+    }//GEN-LAST:event_btnHomeActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+        String key = txtSearchPatient.getText().trim();
+    if (key.isEmpty()) { JOptionPane.showMessageDialog(this,"Enter patient id or name"); return; }
+
+    currentPatient = svc.findPatient(key);
+    if (currentPatient == null) { JOptionPane.showMessageDialog(this,"Patient not found"); return; }
+
+    currentRecord = svc.findMedicalRecord(currentPatient.id);
+    currentRx     = svc.findPrescription(currentPatient.id);
+
+    fillPatientInfo(currentPatient);
+    fillMedicalRecord(currentRecord);
+    fillPrescription(currentRx);
+        
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnEditPatientInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditPatientInfoActionPerformed
+        // TODO add your handling code here:
+        EditPatientInfoDialog dlg = new EditPatientInfoDialog(this, true, currentPatient);
+        dlg.setVisible(true);
+        
+        if (dlg.isSaved()) {
+            currentPatient = dlg.getUpdatedPatient();
+            fillPatientInfo(currentPatient);
+        }
+    }//GEN-LAST:event_btnEditPatientInfoActionPerformed
+
+    private void btnEditRecordsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditRecordsActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, " Edit Patient Records");
+    }//GEN-LAST:event_btnEditRecordsActionPerformed
 
     /**
      * @param args the command line arguments
@@ -359,38 +509,38 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
+    private javax.swing.JButton btnEditPatientInfo;
+    private javax.swing.JButton btnEditRecords;
+    private javax.swing.JButton btnHome;
+    private javax.swing.JButton btnMore;
+    private javax.swing.JButton btnSearch;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel lblConditions;
+    private javax.swing.JLabel lblContact;
+    private javax.swing.JLabel lblDOB;
+    private javax.swing.JLabel lblDiagnosis;
+    private javax.swing.JLabel lblDosage;
+    private javax.swing.JLabel lblFollowup;
+    private javax.swing.JLabel lblFrequency;
+    private javax.swing.JLabel lblGender;
+    private javax.swing.JLabel lblInstructions;
+    private javax.swing.JLabel lblLabtest;
+    private javax.swing.JLabel lblMedicine;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblNote;
+    private javax.swing.JLabel lblQuantity;
+    private javax.swing.JLabel lblReferral;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblStatusPrescriptions;
+    private javax.swing.JLabel lblTreatment;
+    private javax.swing.JTextField txtSearchPatient;
     // End of variables declaration//GEN-END:variables
 }
