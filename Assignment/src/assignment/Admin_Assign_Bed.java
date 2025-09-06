@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -188,37 +189,37 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancel2ActionPerformed
 
     private void btnAssignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignActionPerformed
- // Inputs
+ // Read inputs
     String bedId   = Admin.t(lblBID.getText());
     String admId   = Admin.t(tfAID.getText());   // user-provided
     String patient = Admin.t(tfPID.getText());
 
-    // Admission date = today's local date (used ONLY for file append)
+    // Admission date = local date 
     String admDate = java.time.LocalDate.now().toString();
 
-    // Validate
+    // No empty field
     if (bedId.isEmpty() || admId.isEmpty() || patient.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this,
+        JOptionPane.showMessageDialog(this,
             "Please fill Bed ID, Admission ID and Patient ID.");
         return;
     }
 
-    // Files
-    String[][] ba   = File_Handling.read("bed_assignment", 6); // assignmentID|bedID|patientID|admissionDate|dischargeDate|status
-    String[][] beds = File_Handling.read("bed", 5);            // bedID|wardID|bedNumber|bedType|status
+    // Read Files
+    String[][] ba   = File_Handling.read("bed_assignment", 6); 
+    String[][] beds = File_Handling.read("bed", 5);            
     if (ba == null)   ba   = new String[0][6];
     if (beds == null) beds = new String[0][5];
 
-    // 1) Admission ID unique
+    //  Check Admission ID
     for (String[] r : ba) {
         if (r == null || r.length == 0) continue;
         if (admId.equalsIgnoreCase(Admin.t(r[0]))) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Admission ID already exists. Use a different ID.");
+           JOptionPane.showMessageDialog(this, "Admission ID already exists. Use a different ID.");
             return;
         }
     }
 
-    // 2) Bed exists & AVAILABLE
+    //  Bed exists and available
     int bedRow = -1;
     for (int i = 0; i < beds.length; i++) {
         String[] r = beds[i];
@@ -226,52 +227,52 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         if (bedId.equalsIgnoreCase(Admin.t(r[0]))) {
             bedRow = i;
             if (!"AVAILABLE".equalsIgnoreCase(Admin.t(r[4]))) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Selected bed is not AVAILABLE.");
+                JOptionPane.showMessageDialog(this, "Selected bed is not AVAILABLE.");
                 return;
             }
             break;
         }
     }
     if (bedRow == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Bed ID not found.");
+        JOptionPane.showMessageDialog(this, "Bed ID not found.");
         return;
     }
 
-    // 3) Patient not already OCCUPIED
+    //  Patient already warded
     for (String[] r : ba) {
         if (r == null || r.length < 6) continue;
         if (patient.equalsIgnoreCase(Admin.t(r[2])) &&
             "OCCUPIED".equalsIgnoreCase(Admin.t(r[5]))) {
-            javax.swing.JOptionPane.showMessageDialog(this, "This patient is already warded (OCCUPIED).");
+            JOptionPane.showMessageDialog(this, "This patient is already warded (OCCUPIED).");
             return;
         }
     }
 
-    // 4) Bed not already OCCUPIED
+    // Bed occupied
     for (String[] r : ba) {
         if (r == null || r.length < 6) continue;
         if (bedId.equalsIgnoreCase(Admin.t(r[1])) &&
             "OCCUPIED".equalsIgnoreCase(Admin.t(r[5]))) {
-            javax.swing.JOptionPane.showMessageDialog(this, "This bed is already OCCUPIED.");
+            JOptionPane.showMessageDialog(this, "This bed is already OCCUPIED.");
             return;
         }
     }
 
-    // 5) Append assignment with local date (dischargeDate blank, status OCCUPIED)
+    //  Append 
     String[] newBA = new String[] { admId, bedId, patient, admDate, "", "OCCUPIED" };
     File_Handling.append("bed_assignment", newBA);
 
-    // 6) Update bed status -> OCCUPIED
+    // Update bed status to OCCUPIED
     beds[bedRow][4] = "OCCUPIED";
     File_Handling.overwrite("bed", beds);
 
-    // 7) Done
+    // Inform User
     javax.swing.JOptionPane.showMessageDialog(this,
         "Bed assigned.\nAdmission ID: " + admId + "\nBed: " + bedId + "\nPatient: " + patient
         + "\nAdmission Date: " + admDate);
 
     Admin.clearField(tfAID, tfPID);
-    // Admin.clearField(tfBID); // optional
+    Admin.clearField(lblBID); 
   
 // TODO add your handling code here:
     }//GEN-LAST:event_btnAssignActionPerformed

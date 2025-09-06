@@ -4,6 +4,8 @@
  */
 package assignment;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author SHANICEWONG
@@ -238,58 +240,56 @@ public class Admin_Edit_Nurse extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-            // Safety: make sure the Enter flow already ran and found a patient row
+ 
     if (nurseTable == null || nurseIndex < 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please search a Nurse ID first (press the ➜ button).");
+         JOptionPane.showMessageDialog(this, "Please search a Nurse ID first (press the ➜ button).");
         return;
     }
 
-    // Ensure rows are the expected width before we write back
-    nurseTable[nurseIndex] = Admin.pad(nurseTable[nurseIndex], 7); // patient has 15 cols
+ 
+    nurseTable[nurseIndex] = Admin.pad(nurseTable[nurseIndex], 7); 
     String[] nu = nurseTable[nurseIndex];
 
     String[] ur = null;
     if (userTable != null && userIndex >= 0) {
-        userTable[userIndex] = Admin.pad(userTable[userIndex], 4);          // user has 4 cols
+        userTable[userIndex] = Admin.pad(userTable[userIndex], 4); 
         ur = userTable[userIndex];
     }
-
-    /* ---------------- gather new values (blank input = keep old) ---------------- */
-    // From user.txt (userID | full name | password | role)
+ 
     String newFullName = (ur != null) 
             ? Admin.editOrKeep(ur[1], tfFN) 
-            : Admin.t(tfFN.getText());     // if user row missing, still allow a rename to sync into patient
+            : Admin.t(tfFN.getText()); 
         String newPassword = (ur != null) 
             ? Admin.editOrKeep(ur[2], tfP) 
             : Admin.t(tfP.getText());
 
-    // From patient.txt
-    nu[2]  = newFullName;                            // keep patient fullName in sync with user
-    nu[3]  = Admin.editOrKeep(nu[3],  tfCN);    // contact_no
-    nu[4]  = Admin.editOrKeep(nu[4],  tfE);      // email
+ 
+    nu[2]  = newFullName; 
+    nu[3]  = Admin.editOrKeep(nu[3],  tfCN); 
+    nu[4]  = Admin.editOrKeep(nu[4],  tfE); 
 
 
 
-    // Write back to user if we actually have a user row
+ 
     if (ur != null) {
-        ur[1] = newFullName;   // full name
-        ur[2] = newPassword;   // password
+        ur[1] = newFullName; 
+        ur[2] = newPassword; 
     } else {
-        // If the linked user row is missing, warn but still save patient part
-        javax.swing.JOptionPane.showMessageDialog(this,
+ 
+        JOptionPane.showMessageDialog(this,
             "Warning: Linked user record (User ID: " + (linkUserId == null ? "" : linkUserId) + ") was not found.\n" +
             "Nurse details saved; name and password not updated.");
     }
 
-    /* ---------------- persist both files ---------------- */
+ 
     File_Handling.overwrite("nurse", nurseTable);
     if (ur != null) {
         File_Handling.overwrite("user", userTable);
     }
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Nurse details updated successfully.");
+     JOptionPane.showMessageDialog(this, "Nurse details updated successfully.");
 
-    // Reset and clear for next edit
+ 
     linkUserId = null;
     userIndex = -1;
     nurseIndex = -1;
@@ -308,48 +308,43 @@ public class Admin_Edit_Nurse extends javax.swing.JFrame {
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
      String nid = Admin.t(tfNID.getText());   
     if (nid.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please enter a Nurse ID.");
+         JOptionPane.showMessageDialog(this, "Please enter a Nurse ID.");
         return;
     }
-
-    // 2) Find patient row by PatientID (col 0) in patient.txt
+ 
     nurseTable = File_Handling.read("nurse", 7);
-    nurseIndex  = Admin.findIndex(nurseTable, /*NurseID col*/0, nid);
+    nurseIndex  = Admin.findIndex(nurseTable,  0, nid);
     if (nurseIndex == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Nurse ID \"" + nid + "\" not found.");
+        JOptionPane.showMessageDialog(this, "Nurse ID \"" + nid + "\" not found.");
         Admin.clearField(tfP, tfFN, tfCN, tfE);
         return;
     }
     String[] nu = Admin.pad(nurseTable[nurseIndex], 7);
-
-    // 3) Linked USER ID is column 1 in patient.txt
+ 
     linkUserId = Admin.t(nu[1]);
 
-    // 4) Load full name + password from user.txt using that USER ID
-    userTable = File_Handling.read("user", 4);              // userID|full name|password|role
-    userIndex = Admin.findIndex(userTable, /*userID col*/0, linkUserId);
+ 
+    userTable = File_Handling.read("user", 4); 
+    userIndex = Admin.findIndex(userTable, 0, linkUserId);
 
     if (userIndex == -1) {
-        // user row missing: clear name/pw but still show the patient fields
+ 
         tfFN.setText("");
         tfP.setText("");
-        javax.swing.JOptionPane.showMessageDialog(this,
+        JOptionPane.showMessageDialog(this,
             "Linked user record (User ID: " + linkUserId + ") not found. You can still view patient details.");
     } else {
         String[] ur = Admin.pad(userTable[userIndex], 4);
-        tfFN.setText(Admin.t(ur[1]));     // full name from user.txt
-        tfP.setText(Admin.t(ur[2]));       // password from user.txt
+        tfFN.setText(Admin.t(ur[1])); 
+        tfP.setText(Admin.t(ur[2])); 
         lblUID.setText(Admin.t(ur [0]));
     }
-
-    // 5) Fill the patient-only fields from patient.txt
-    // patient: [0]patientID [1]userID [2]fullName [3]nationality [4]IC [5]DOB [6]gender
-    //          [7]contact [8]email [9]address [10]emergency [11]chronic [12]allergy [13]insurance [14]blood
+ 
     tfCN.setText(   Admin.t(nu[3])  );
     tfE.setText(     Admin.t(nu[4])  );
 
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Nurse found. You can edit now.");
+    JOptionPane.showMessageDialog(this, "Nurse found. You can edit now.");
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void tfCNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfCNActionPerformed

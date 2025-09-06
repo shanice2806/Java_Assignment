@@ -331,7 +331,7 @@ public class Admin_Hospital_Information extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void selectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectionActionPerformed

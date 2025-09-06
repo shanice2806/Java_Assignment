@@ -28,31 +28,33 @@ public final class Admin {
     }
 
     //OPEN SCREEN
-    public static void openScreen(String choice) {
-        switch (choice) {
-            case "Manage Inventory":
-                new Admin_Manage_Inventory_GUI().setVisible(true);
-                break;
-            case "Assistance":
-                new Admin_Assistance().setVisible(true);
-                break;
-            case "Stock Report":
-                new Admin_Stock_Report_GUI().setVisible(true);
-                break;
-            case "Hospital Information":
-                new Admin_Hospital_Information().setVisible(true);
-                break;
-            case "Healthcare Program":
-                new Admin_Healthcare_Program_GUI().setVisible(true);
-                break;
-            case "Ward Bed Availability":
-                new Admin_Ward_Bed_GUI().setVisible(true);
-                break;
-            case "Manage User":
-                new Admin_Manage_User().setVisible(true);
-                break;
-        }
+    public static void openScreen(javax.swing.JFrame current, String choice) {
+    javax.swing.JFrame next = null;
+
+    switch (choice) {
+        case "Manage Inventory":
+            next = new Admin_Manage_Inventory_GUI(); break;
+        case "Assistance":
+            next = new Admin_Assistance(); break;
+        case "Stock Report":
+            next = new Admin_Stock_Report_GUI(); break;
+        case "Hospital Information":
+            next = new Admin_Hospital_Information(); break;
+        case "Healthcare Program":
+            next = new Admin_Healthcare_Program_GUI(); break;
+        case "Ward Bed Availability":
+            next = new Admin_Ward_Bed_GUI(); break;
+        case "Manage User":
+            next = new Admin_Manage_User(); break;
+        default:
+            javax.swing.JOptionPane.showMessageDialog(null, "Unknown option: " + choice);
+            return;
     }
+
+    next.setLocationRelativeTo(null); // center
+    next.setVisible(true);
+    if (current != null) current.dispose(); // close the current window
+}
 
     
     //OPEN SCREEN (Button)

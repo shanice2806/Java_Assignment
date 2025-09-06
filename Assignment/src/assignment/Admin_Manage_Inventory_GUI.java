@@ -4,6 +4,8 @@
  */
 package assignment;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author SHANICEWONG
@@ -25,19 +27,17 @@ private static java.time.LocalDate d(String s) {
 
 private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
     if (exp == null) return "Unknown";
-    if (!exp.isAfter(today)) return "Expired"; // today >= exp
+    if (!exp.isAfter(today)) return "Expired";
     long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
     return (days <= 30) ? "Expiring Soon" : "Safe to Use";
 }
 
 private void loadExpiryStatusTable() {
-    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
     String[][] inv = File_Handling.read("inventory", 7);
 
-    // supplies:  itemID | name | category | form | strength | unit | contraindications | reorderLevel
+
     String[][] sup = File_Handling.read("supplies", 8);
 
-    // map itemID -> name (for display)
     java.util.Map<String, String> nameByItem = new java.util.HashMap<>();
     for (String[] r : sup) {
         if (r == null || r.length < 2) continue;
@@ -67,7 +67,6 @@ private void loadExpiryStatusTable() {
         model.addRow(new Object[]{ itemId, name, batchNo, expStr, status });
     }
 
-    // TODO: change jTable2 to your bottom table variable name if different
     tblED.setModel(model);
 }
     /**
@@ -266,7 +265,7 @@ private void loadExpiryStatusTable() {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
@@ -287,34 +286,31 @@ private void loadExpiryStatusTable() {
     }//GEN-LAST:event_btnEditActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-    int viewRow = tblED.getSelectedRow();              // <-- use your table name here
+    int viewRow = tblED.getSelectedRow(); 
     if (viewRow == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please select a batch to delete.");
+        JOptionPane.showMessageDialog(this, "Please select a batch to delete.");
         return;
     }
     int modelRow = tblED.convertRowIndexToModel(viewRow);
-
-    // Columns in loadExpiryStatusTable(): 0 Item ID | 1 Name | 2 Batch No | 3 Expiry | 4 Status
+ 
     String itemId = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 0)));
     String batchNo = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 2)));
     String status  = Admin.t(String.valueOf(tblED.getModel().getValueAt(modelRow, 4)));
-
-    // 2) Only allow delete if Expired
+ 
     if (!"EXPIRED".equalsIgnoreCase(status)) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Only EXPired batches can be deleted.");
+        JOptionPane.showMessageDialog(this, "Only EXPired batches can be deleted.");
         return;
     }
 
-    int ok = javax.swing.JOptionPane.showConfirmDialog(
+    int ok = JOptionPane.showConfirmDialog(
             this,
             "Delete expired batch?\nItem: " + itemId + "\nBatch: " + batchNo,
             "Confirm Delete",
-            javax.swing.JOptionPane.YES_NO_OPTION
+            JOptionPane.YES_NO_OPTION
     );
-    if (ok != javax.swing.JOptionPane.YES_OPTION) return;
+    if (ok != JOptionPane.YES_OPTION) return;
 
-    // 3) Read file, keep everything except matching (itemID & batchNo)
-    String[][] inv = File_Handling.read("inventory", 7);   // itemID|batchNo|orderDate|quantity|unit|expiryDate|location
+    String[][] inv = File_Handling.read("inventory", 7); 
     java.util.List<String[]> keep = new java.util.ArrayList<>();
     boolean removed = false;
 
@@ -324,7 +320,7 @@ private void loadExpiryStatusTable() {
         String bn = (r[1] == null) ? "" : r[1].trim();
 
         if (id.equalsIgnoreCase(itemId) && bn.equalsIgnoreCase(batchNo)) {
-            removed = true;                     // skip -> delete
+            removed = true; 
             continue;
         }
         if (r.length < 7) r = java.util.Arrays.copyOf(r, 7);
@@ -332,14 +328,13 @@ private void loadExpiryStatusTable() {
     }
 
     if (!removed) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Batch not found or already deleted.");
+        JOptionPane.showMessageDialog(this, "Batch not found or already deleted.");
         return;
     }
 
-    // 4) Write back & refresh UI
     File_Handling.overwrite("inventory", keep.toArray(new String[keep.size()][7]));
-    javax.swing.JOptionPane.showMessageDialog(this, "Batch " + batchNo + " of " + itemId + " deleted.");
-    loadExpiryStatusTable();     // re-populate table
+    JOptionPane.showMessageDialog(this, "Batch " + batchNo + " of " + itemId + " deleted.");
+    loadExpiryStatusTable();
     tblED.clearSelection();        // TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed
 

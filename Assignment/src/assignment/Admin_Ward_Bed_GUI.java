@@ -25,11 +25,8 @@ public class Admin_Ward_Bed_GUI extends javax.swing.JFrame {
     
 //LOAD AVAILABLE BED
 private void loadAvaiBed() {
-    // bed.txt structure:
-    // bedID | wardID | bedNumber | bedType | status   (5 columns)
     String[][] bed = File_Handling.read("bed", 5);
 
-    // Build the table model with all columns visible
     javax.swing.table.DefaultTableModel model =
         new javax.swing.table.DefaultTableModel(
             new Object[]{"Bed ID", "Ward ID", "Bed No", "Bed Type", "Status"}, 0) {
@@ -39,22 +36,18 @@ private void loadAvaiBed() {
     for (String[] r : bed) {
         if (r == null || r.length == 0) continue;
 
-        // Normalize / trim
         String bedId   = (r.length > 0 && r[0] != null) ? r[0].trim() : "";
         String wardId  = (r.length > 1 && r[1] != null) ? r[1].trim() : "";
         String bedNo   = (r.length > 2 && r[2] != null) ? r[2].trim() : "";
         String bedType = (r.length > 3 && r[3] != null) ? r[3].trim() : "";
         String status  = (r.length > 4 && r[4] != null) ? r[4].trim() : "";
 
-        // Only show AVAILABLE beds
         if (!"AVAILABLE".equalsIgnoreCase(status)) continue;
 
         model.addRow(new Object[]{ bedId, wardId, bedNo, bedType, status });
     }
 
-    // Set into your top table (rename tblAB if your variable differs)
     tblAB.setModel(model);
-    // Optional niceties:
     tblAB.setAutoCreateRowSorter(true);
     tblAB.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 }
@@ -62,16 +55,10 @@ private void loadAvaiBed() {
 
 //LOAD WARD PATIENT
 private void loadWardPatient() {
-    // bed_assignment: assignmentID | bedID | patientID | admissionDate | dischargeDate | status
     String[][] ba   = File_Handling.read("bed_assignment", 6);
-
-    // bed:  bedID | wardID | bedNumber | bedType | status
     String[][] beds = File_Handling.read("bed", 5);
-
-    // ward: wardID | wardName | wardType | floor | status
     String[][] wards= File_Handling.read("ward", 5);
 
-    // bedID -> wardID
     java.util.Map<String,String> bedToWard = new java.util.HashMap<>();
     for (String[] r : beds) {
         if (r == null || r.length < 2) continue;
@@ -80,7 +67,6 @@ private void loadWardPatient() {
         if (!bedId.isEmpty()) bedToWard.put(bedId, wardId);
     }
 
-    // wardID -> floor (Ward Level)
     java.util.Map<String,String> wardToLevel = new java.util.HashMap<>();
     for (String[] r : wards) {
         if (r == null || r.length < 4) continue;
@@ -119,12 +105,11 @@ private void loadWardPatient() {
     tblWP.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 }
 
-// returns the VIEW row index (after any sorting); -1 if not found
     private int findPatient(String pId) {
     String pid = Admin.t(pId);
     if (pid.isEmpty()) return -1;
 
-    final int PID_COL = 4; // Patient ID is now column 4 in the MODEL
+    final int PID_COL = 4; 
     javax.swing.table.TableModel model = tblWP.getModel();
 
     for (int viewRow = 0; viewRow < tblWP.getRowCount(); viewRow++) {
@@ -135,11 +120,6 @@ private void loadWardPatient() {
     }
     return -1;
 }
-
-
-
-
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -371,7 +351,7 @@ private void loadWardPatient() {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
@@ -384,68 +364,55 @@ private void loadWardPatient() {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void btnAssignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignActionPerformed
-    // 1) Must select a row
     int viewRow = tblAB.getSelectedRow();
     if (viewRow == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please select an AVAILABLE bed first.");
+        JOptionPane.showMessageDialog(this, "Please select an AVAILABLE bed first.");
         return;
     }
 
-    // 2) Convert view index -> model index (in case of sorting)
     int modelRow = tblAB.convertRowIndexToModel(viewRow);
 
-    // 3) Read Bed ID from column 0 (change if your Bed ID column differs)
     String bedId = String.valueOf(tblAB.getModel().getValueAt(modelRow, 0)).trim();
     if (bedId.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Selected row has no Bed ID.");
+        JOptionPane.showMessageDialog(this, "Selected row has no Bed ID.");
         return;
     }
 
-    // 4) (Optional) Double-check status column is AVAILABLE
-    int lastCol = tblAB.getModel().getColumnCount() - 1; // assuming last column is Status
+    int lastCol = tblAB.getModel().getColumnCount() - 1; 
     String status = String.valueOf(tblAB.getModel().getValueAt(modelRow, lastCol)).trim();
     if (!"AVAILABLE".equalsIgnoreCase(status)) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Selected bed is not AVAILABLE.");
+        JOptionPane.showMessageDialog(this, "Selected bed is not AVAILABLE.");
         return;
     }
-
-    // 5) Open Assign screen with Bed ID pre-filled
-    // If you have Admin.openOnCommand helper, use it; otherwise call setVisible(true)
     Admin.openOnCommand(this, new Admin_Assign_Bed(bedId));        // TODO add your handling code here:
     }//GEN-LAST:event_btnAssignActionPerformed
 
     private void btnCheckoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckoutActionPerformed
-// 1) A row in Ward Patient table must be selected
     int viewRow = tblWP.getSelectedRow();
     if (viewRow == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please select a patient to checkout.");
+       JOptionPane.showMessageDialog(this, "Please select a patient to checkout.");
         return;
     }
 
-    // 2) Convert to model row and read keys (assignmentID, bedID)
     int modelRow = tblWP.convertRowIndexToModel(viewRow);
-    String assignmentId = String.valueOf(tblWP.getModel().getValueAt(modelRow, 0)).trim(); // Assignment ID
-    String bedId        = String.valueOf(tblWP.getModel().getValueAt(modelRow, 1)).trim(); // Bed ID
+    String assignmentId = String.valueOf(tblWP.getModel().getValueAt(modelRow, 0)).trim(); 
+    String bedId        = String.valueOf(tblWP.getModel().getValueAt(modelRow, 1)).trim(); 
     if (assignmentId.isEmpty() || bedId.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Selected row is missing IDs.");
+        JOptionPane.showMessageDialog(this, "Selected row is missing IDs.");
         return;
     }
 
-    // (Optional) Confirm
-    int ok = javax.swing.JOptionPane.showConfirmDialog(
+    int ok =JOptionPane.showConfirmDialog(
             this,
             "Checkout assignment " + assignmentId + " (bed " + bedId + ")?",
             "Confirm Checkout",
-            javax.swing.JOptionPane.YES_NO_OPTION
+            JOptionPane.YES_NO_OPTION
     );
-    if (ok != javax.swing.JOptionPane.YES_OPTION) return;
+    if (ok != JOptionPane.YES_OPTION) return;
 
     String today = java.time.LocalDate.now().toString();
 
-    /* -------------------------------------------------------------
-       3) Update bed_assignment: set dischargeDate = today, status = DISCHARGED
-       ------------------------------------------------------------- */
-    final int BA_COLS = 6; // assignmentID|bedID|patientID|admissionDate|dischargeDate|status
+    final int BA_COLS = 6; 
     String[][] ba = File_Handling.read("bed_assignment", BA_COLS);
 
     boolean foundAssign = false;
@@ -458,12 +425,12 @@ private void loadWardPatient() {
         if (assignmentId.equalsIgnoreCase(id)) {
             String curStatus = (r[5] == null) ? "" : r[5].trim();
             if ("DISCHARGED".equalsIgnoreCase(curStatus)) {
-                javax.swing.JOptionPane.showMessageDialog(this, "This patient is already DISCHARGED.");
+                 JOptionPane.showMessageDialog(this, "This patient is already DISCHARGED.");
                 return;
             }
-            // write back updates
-            r[4] = today;            // dischargeDate
-            r[5] = "DISCHARGED";     // status
+
+            r[4] = today;  
+            r[5] = "DISCHARGED"; 
             ba[i] = r;
             foundAssign = true;
             break;
@@ -471,14 +438,11 @@ private void loadWardPatient() {
     }
 
     if (!foundAssign) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Admission" + assignmentId + " not found.");
+        JOptionPane.showMessageDialog(this, "Admission" + assignmentId + " not found.");
         return;
     }
-
-    /* -------------------------------------------------------------
-       4) Update bed: set status = AVAILABLE for the same bedID
-       ------------------------------------------------------------- */
-    final int BED_COLS = 5; // bedID|wardID|bedNumber|bedType|status
+ 
+    final int BED_COLS = 5; 
     String[][] beds = File_Handling.read("bed", BED_COLS);
 
     boolean foundBed = false;
@@ -489,7 +453,7 @@ private void loadWardPatient() {
 
         String id = (r[0] == null) ? "" : r[0].trim();
         if (bedId.equalsIgnoreCase(id)) {
-            r[4] = "AVAILABLE";   // flip bed back to available
+            r[4] = "AVAILABLE";   
             beds[i] = r;
             foundBed = true;
             break;
@@ -497,40 +461,35 @@ private void loadWardPatient() {
     }
 
     if (!foundBed) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Bed " + bedId + " not found.");
+        JOptionPane.showMessageDialog(this, "Bed " + bedId + " not found.");
         return;
     }
 
-    // 5) Persist both files
     File_Handling.overwrite("bed_assignment", ba);
     File_Handling.overwrite("bed", beds);
 
-    // 6) UI feedback + refresh tables
-    javax.swing.JOptionPane.showMessageDialog(this, "Checkout complete for assignment " + assignmentId + ".");
-    loadAvaiBed();  // now that a bed became AVAILABLE, refresh top table
-    loadWardPatient();   // the discharged assignment should drop from OCCUPIED list
+    JOptionPane.showMessageDialog(this, "Checkout complete for assignment " + assignmentId + ".");
+    loadAvaiBed();
+    loadWardPatient();
     tblWP.clearSelection();       // TODO add your handling code here:
     }//GEN-LAST:event_btnCheckoutActionPerformed
 
     private void btnSEARCHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSEARCHActionPerformed
 String pid = Admin.t(tfPID.getText());
     if (pid.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Enter a Patient ID to search.");
+       JOptionPane.showMessageDialog(this, "Enter a Patient ID to search.");
         return;
     }
-
-    // try to find directly in the displayed (OCCUPIED-only) table
+ 
     int viewRow = findPatient(pid);
     if (viewRow != -1) {
-        // select & scroll into view
         tblWP.requestFocusInWindow();
         tblWP.getSelectionModel().setSelectionInterval(viewRow, viewRow);
         tblWP.scrollRectToVisible(tblWP.getCellRect(viewRow, 0, true));
         return;
     }
 
-    // Not in table → likely not warded now. Optional: check the file to clarify status.
-    final int BA_COLS = 6; // assignmentID|bedID|patientID|admissionDate|dischargeDate|status
+    final int BA_COLS = 6; 
     String[][] ba = File_Handling.read("bed_assignment", BA_COLS);
     boolean seen = false;
     String lastDischarge = "";
@@ -541,7 +500,6 @@ String pid = Admin.t(tfPID.getText());
         if (pid.equalsIgnoreCase(p)) {
             seen = true;
             lastDischarge = (r[4] == null) ? "" : r[4].trim();
-            // you could break here; keeping last occurrence is fine for simple files
         }
     }
 
@@ -551,10 +509,9 @@ String pid = Admin.t(tfPID.getText());
         // was found historically but not currently OCCUPIED
         String msg = "Patient " + pid + " is not currently warded.";
         if (!lastDischarge.isEmpty()) msg += "\nDischarge date: " + lastDischarge;
-        javax.swing.JOptionPane.showMessageDialog(this, msg);
+        JOptionPane.showMessageDialog(this, msg);
     }
 
-    // clear any old selection if any
     tblWP.clearSelection(); 
       // TODO add your handling code here:
     }//GEN-LAST:event_btnSEARCHActionPerformed

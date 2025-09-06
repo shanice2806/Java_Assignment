@@ -23,7 +23,6 @@ public class Admin_Manage_User extends javax.swing.JFrame {
     }
 
     private void loadUserTable() {
-    // user file columns: 0=userID | 1=full name | 2=password | 3=role
     String[] headers    = { "User ID", "Name", "Password", "Role" };
     int[] colsToShow    = { 0, 1, 2, 3 }; 
     File_Handling.loadTable("user", 4, tblUser, headers, colsToShow);
@@ -268,7 +267,7 @@ public class Admin_Manage_User extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
@@ -283,7 +282,7 @@ public class Admin_Manage_User extends javax.swing.JFrame {
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
     String role = (String) cbRoleSelection.getSelectedItem();
     if (role == null || role.trim().isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please choose a role first.");
+         JOptionPane.showMessageDialog(this, "Please choose a role first.");
         return;
     }
 
@@ -308,14 +307,14 @@ public class Admin_Manage_User extends javax.swing.JFrame {
             break;
 
         default:
-            javax.swing.JOptionPane.showMessageDialog(this, "Unknown role: " + role);
+             JOptionPane.showMessageDialog(this, "Unknown role: " + role);
     }    // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
      String role = (String) cbRoleSelection.getSelectedItem();
     if (role == null || role.trim().isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please choose a role first.");
+        JOptionPane.showMessageDialog(this, "Please choose a role first.");
         return;
     }
 
@@ -345,10 +344,9 @@ public class Admin_Manage_User extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
- // 1) Get selection
     int viewRow = tblUser.getSelectedRow();
     if (viewRow == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please select a user to delete.");
+        JOptionPane.showMessageDialog(this, "Please select a user to delete.");
         return;
     }
     int modelRow = tblUser.convertRowIndexToModel(viewRow);
@@ -359,43 +357,38 @@ public class Admin_Manage_User extends javax.swing.JFrame {
     role   = (role == null) ? "" : role.trim();
 
     if (userId.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Invalid User ID.");
+        JOptionPane.showMessageDialog(this, "Invalid User ID.");
         return;
     }
-
-    // 2) Confirm
+ 
     int ok = javax.swing.JOptionPane.showConfirmDialog(
             this,
             "Delete user " + userId + "?\nTheir record in the role file will also be removed.",
             "Confirm Delete",
-            javax.swing.JOptionPane.YES_NO_OPTION
+            JOptionPane.YES_NO_OPTION
     );
-    if (ok != javax.swing.JOptionPane.YES_OPTION) return;
-
-    // 3) Delete from user.txt (userID|full name|password|role) — key is column 0, 4 columns total
+    if (ok != JOptionPane.YES_OPTION) return;
+ 
     java.util.Set<String> ids = new java.util.LinkedHashSet<>();
     ids.add(userId);
     boolean removedUser = Admin.deleteRoleRow("user", 4, 0, userId);
     if (!removedUser) {
-        javax.swing.JOptionPane.showMessageDialog(this, "User not found or already deleted in user.txt.");
+         JOptionPane.showMessageDialog(this, "User not found or already deleted in user.txt.");
         return;
     }
-
-    // 4) Cascade delete from the role file using your reusable function:
-    //    Admin.deleteRowRole(fileName, roleCols, userIdIndex, userId)
-    //    Adjust roleCols if your file layouts differ.
+ 
     String r = role.toLowerCase();
     if ("admin".equals(r)) {
-        Admin.deleteRoleRow("admin", 6, 1, userId);   // AdminID|UserID|FullName|Phone|Email|DateJoined
+        Admin.deleteRoleRow("admin", 6, 1, userId); 
     } else if ("doctor".equals(r)) {
-        Admin.deleteRoleRow("doctor", 8, 1, userId);  // Doctor file has 8 cols (per your note), UserID at index 1
+        Admin.deleteRoleRow("doctor", 8, 1, userId); 
     } else if ("nurse".equals(r)) {
-        Admin.deleteRoleRow("nurse", 6, 1, userId);   // adjust cols if different
+        Admin.deleteRoleRow("nurse", 6, 1, userId); 
     } else if ("patient".equals(r)) {
-        Admin.deleteRoleRow("patient", 6, 1, userId); // adjust cols if different
-    } // else: unknown role → no cascade
+        Admin.deleteRoleRow("patient", 6, 1, userId); 
+    }  
 
-    javax.swing.JOptionPane.showMessageDialog(this, "User " + userId + " and its registrations were deleted.");
+    JOptionPane.showMessageDialog(this, "User " + userId + " and its registrations were deleted.");
     loadUserTable();                
     tblUser.clearSelection(); 
 // TODO add your handling code here:

@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-
 import javax.swing.JOptionPane;
 
 /**
@@ -26,11 +25,11 @@ private int invIndex = -1;
 private void setInvLabels(String[] r) {
     final String NA = "N/A";
     if (tfBN != null) tfBN.setText(r != null && r.length > 1 ? Admin.t(r[1]) : NA);
-    lblIID.setText(r != null && r.length > 0 ? Admin.t(r[0]) : NA);  // itemID
-    lblOD.setText(r != null && r.length > 2 ? Admin.t(r[2]) : NA);  // orderDate
-    lblQ.setText (r != null && r.length > 3 ? Admin.t(r[3]) : NA);  // quantity
-    lblU.setText (r != null && r.length > 4 ? Admin.t(r[4]) : NA);  // unit
-    lblED.setText(r != null && r.length > 5 ? Admin.t(r[5]) : NA);  // expiryDate
+    lblIID.setText(r != null && r.length > 0 ? Admin.t(r[0]) : NA); 
+    lblOD.setText(r != null && r.length > 2 ? Admin.t(r[2]) : NA); 
+    lblQ.setText (r != null && r.length > 3 ? Admin.t(r[3]) : NA); 
+    lblU.setText (r != null && r.length > 4 ? Admin.t(r[4]) : NA); 
+    lblED.setText(r != null && r.length > 5 ? Admin.t(r[5]) : NA); 
 }
 
 
@@ -201,32 +200,32 @@ private void setInvLabels(String[] r) {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-// Must have loaded a row with the Enter button first
+
     if (invTable == null || invIndex < 0 || invIndex >= invTable.length) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please search a Batch Number first.");
+        JOptionPane.showMessageDialog(this, "Please search a Batch Number first.");
         return;
     }
 
-    // Get new location (trim, protect pipe)
+ 
     String newLoc = Admin.t(tfL.getText()).replace("|", "/");
     if (newLoc.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Location cannot be empty.");
+        JOptionPane.showMessageDialog(this, "Location cannot be empty.");
         tfL.requestFocus();
         return;
     }
 
-    // inventory row: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+ 
     String[] row = invTable[invIndex];
     if (row == null) row = new String[7];
     if (row.length < 7) row = java.util.Arrays.copyOf(row, 7);
 
-    row[6] = newLoc;               // update location only
-    invTable[invIndex] = row;      // write back into table
+    row[6] = newLoc;               
+    invTable[invIndex] = row;       
 
-    // Persist to the original txt file
+ 
     File_Handling.overwrite("inventory", invTable);
 
-    javax.swing.JOptionPane.showMessageDialog(
+     JOptionPane.showMessageDialog(
         this, "Location updated for batch " + Admin.t(row[1]) + "."
     );
 
@@ -250,8 +249,7 @@ private void setInvLabels(String[] r) {
         JOptionPane.showMessageDialog(this, "Please enter a Batch Number.");
         return;
     }
-
-    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+ 
     invTable = File_Handling.read("inventory", 7);
 
     invIndex = -1;
@@ -273,7 +271,7 @@ private void setInvLabels(String[] r) {
     // Found → show details
     String[] r = invTable[invIndex];
     setInvLabels(r);
-    tfL.setText(Admin.t(r[6]));   // location is editable
+    tfL.setText(Admin.t(r[6]));    
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 

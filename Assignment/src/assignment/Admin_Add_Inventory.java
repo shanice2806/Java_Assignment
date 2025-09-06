@@ -179,7 +179,7 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-           // 1) Read & sanitize inputs
+           //Read 
     String iid  = Admin.t(tfIID.getText()).replace("|","/");
     String batchNo  = Admin.t(tfBN.getText()).replace("|","/");
     String ordDate  = Admin.t(tfOD.getText()).replace("|","/");
@@ -188,14 +188,14 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
     String expDate  = Admin.t(tfED.getText()).replace("|","/");
     String location = Admin.t(tfL.getText()).replace("|","/");
 
-    // 2) All fields required
+    // No empty field
     if (iid.isEmpty() || batchNo.isEmpty() || ordDate.isEmpty()
             || qtyStr.isEmpty() || unit.isEmpty() || expDate.isEmpty() || location.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Please fill in all fields.");
         return;
     }
 
-    // 3) Quantity must be a positive integer
+    // Quantity must be a positive integer
     int qty;
     try {
         qty = Integer.parseInt(qtyStr);
@@ -208,8 +208,7 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
         return;
     }
 
-    // 4) Duplicate batch number check (batchNo must be unique across the file)
-    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+    // Check Batch Number
     String[][] inv = File_Handling.read("inventory", 7);
     for (String[] r : inv) {
         if (r == null || r.length < 2) continue;
@@ -229,7 +228,7 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
 
     JOptionPane.showMessageDialog(this, "Inventory batch added successfully.");
 
-    // 6) Clear fields for next entry
+    // 6) Clear fields for next 
     Admin.clearField(tfIID, tfBN, tfOD, tfQ, tfU, tfED, tfL);
 
         // TODO add your handling code here:

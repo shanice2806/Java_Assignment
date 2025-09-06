@@ -291,7 +291,7 @@ String id = (tfID.getText() == null) ? "" : tfID.getText().trim();
     return;
     }
     
-    // Found → load existing values so the user can edit
+    // load into tf
     String[] r = programTable[editIndex];
     tfT.setText(r[1]);
     tfDES.setText(r[2]);
@@ -316,18 +316,17 @@ String id = (tfID.getText() == null) ? "" : tfID.getText().trim();
     
     String[] row = programTable[editIndex];
     
-    row[1] = Admin.editOrKeep(row[1], tfT);  // title
-    row[2] = Admin.editOrKeep(row[2], tfDES);  // description
-    row[3] = Admin.editOrKeep(row[3], tfD);  // date
-    row[4] = Admin.editOrKeep(row[4], tfTime);  // time
+    row[1] = Admin.editOrKeep(row[1], tfT); 
+    row[2] = Admin.editOrKeep(row[2], tfDES); 
+    row[3] = Admin.editOrKeep(row[3], tfD);   
+    row[4] = Admin.editOrKeep(row[4], tfTime); 
     row[5] = Admin.editOrKeep(row[5], tfV);
     
-     // Capacity: must be a non-negative integer if user typed something
+ 
     String cap = Admin.editOrKeep(row[6], tfC);
-    if (cap == null) return;             // invalid number → message already shown
-    row[6] = cap;    // capacity  
-    
-     // Recompute available seats = capacity - total registered pax (never negative)
+    if (cap == null) return; 
+    row[6] = cap;  
+ 
     String programID = String.valueOf(row[0]).trim();
     int registered = sumRegisteredPax(programID);
     int capacity   = 0;
@@ -335,10 +334,10 @@ String id = (tfID.getText() == null) ? "" : tfID.getText().trim();
     int available  = Math.max(0, capacity - registered);
     row[7] = String.valueOf(available);
 
-    // Write back to the ORIGINAL file (your File_Handling overwrites src/assignment/Data/program)
+ 
     File_Handling.overwrite("program", programTable);
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Program updated.");
+    JOptionPane.showMessageDialog(this, "Program updated.");
     Admin.clearField(tfT, tfDES, tfD, tfTime, tfV, tfC);
 
 // TODO add your handling code here:
