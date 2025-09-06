@@ -288,6 +288,9 @@ public class Admin_Manage_User extends javax.swing.JFrame {
     }
 
     switch (role.trim()) {
+        case "Choose A Role":
+                JOptionPane.showMessageDialog(this, "Select A Role");
+                break;
         case "Admin":
             Admin.openOnCommand(this, new Admin_Edit_Admin());
             break;
