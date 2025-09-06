@@ -58,7 +58,7 @@ public class register extends javax.swing.JFrame {
         tfCN = new javax.swing.JTextField();
         tfP = new javax.swing.JTextField();
         tfAdd = new javax.swing.JTextField();
-        tfFN3 = new javax.swing.JTextField();
+        tfFN = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         tfIC = new javax.swing.JTextField();
@@ -157,10 +157,10 @@ public class register extends javax.swing.JFrame {
 
         tfAdd.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
 
-        tfFN3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
-        tfFN3.addActionListener(new java.awt.event.ActionListener() {
+        tfFN.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        tfFN.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tfFN3ActionPerformed(evt);
+                tfFNActionPerformed(evt);
             }
         });
 
@@ -245,7 +245,7 @@ public class register extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(tfFN3)
+                                .addComponent(tfFN)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel19)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -310,7 +310,7 @@ public class register extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(jLabel5)
-                                .addComponent(tfFN3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(tfFN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jLabel19))))
                 .addGap(10, 10, 10)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -445,9 +445,9 @@ public class register extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_tfPIDActionPerformed
 
-    private void tfFN3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfFN3ActionPerformed
+    private void tfFNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfFNActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfFN3ActionPerformed
+    }//GEN-LAST:event_tfFNActionPerformed
 
     private void tfNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfNActionPerformed
         // TODO add your handling code here:
@@ -511,7 +511,7 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JTextField tfDOB;
     private javax.swing.JTextField tfE;
     private javax.swing.JTextField tfECN;
-    private javax.swing.JTextField tfFN3;
+    private javax.swing.JTextField tfFN;
     private javax.swing.JTextField tfG;
     private javax.swing.JTextField tfIC;
     private javax.swing.JTextField tfIP;
