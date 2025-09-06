@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-
 import javax.swing.JOptionPane;
 
 /**
@@ -387,6 +386,7 @@ public class Admin_Add_Patient extends javax.swing.JFrame {
     }//GEN-LAST:event_tfPIDActionPerformed
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+    //Read and standardized input
     String pid   = File_Handling.standard(tfPID.getText());
     String uid   = File_Handling.standard(tfUID.getText());
     String name = File_Handling.standard(tfFN.getText());
@@ -410,7 +410,7 @@ public class Admin_Add_Patient extends javax.swing.JFrame {
         return;
     }
     
-    //Check ID's exist
+    //Check ID exist
     if (Admin.IDexist("user", 4, 0, uid, true)) {
     JOptionPane.showMessageDialog(this, "User ID already exists.");
     return;

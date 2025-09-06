@@ -24,23 +24,22 @@ public class Admin_Dispense extends javax.swing.JFrame {
     final String NA = "N/A";
     String[] a = (r == null) ? new String[13] : r;
 
-    lblPID.setText( a.length > 2  && a[2]  != null ? a[2]  : NA ); // patientID
-    lblDID.setText( a.length > 3  && a[3]  != null ? a[3]  : NA ); // doctorID
-    lblIID.setText( a.length > 1  && a[1]  != null ? a[1]  : NA ); // itemID
-    lblDO.setText(  a.length > 8  && a[8]  != null ? a[8]  : NA ); // dosage
-    lblQ.setText(   a.length > 9  && a[9]  != null ? a[9]  : NA ); // quantity
-    lblpd.setText(  a.length > 4  && a[4]  != null ? a[4]  : NA ); // preDate
-    lblSD.setText(  a.length > 5  && a[5]  != null ? a[5]  : NA ); // startDate
-    lblED.setText(  a.length > 6  && a[6]  != null ? a[6]  : NA ); // endDate
-    lblF.setText(   a.length > 7  && a[7]  != null ? a[7]  : NA ); // frequency
-    lblI.setText(   a.length > 10 && a[10] != null ? a[10] : NA ); // instructions
-    lblDS.setText(  a.length > 11 && a[11] != null ? a[11] : NA ); // dispenseStatus
-    lblTS.setText(  a.length > 12 && a[12] != null ? a[12] : NA ); // therapyStatus
+    lblPID.setText( a.length > 2  && a[2]  != null ? a[2]  : NA );  
+    lblDID.setText( a.length > 3  && a[3]  != null ? a[3]  : NA );  
+    lblIID.setText( a.length > 1  && a[1]  != null ? a[1]  : NA );  
+    lblDO.setText(  a.length > 8  && a[8]  != null ? a[8]  : NA );  
+    lblQ.setText(   a.length > 9  && a[9]  != null ? a[9]  : NA );  
+    lblpd.setText(  a.length > 4  && a[4]  != null ? a[4]  : NA );  
+    lblSD.setText(  a.length > 5  && a[5]  != null ? a[5]  : NA );  
+    lblED.setText(  a.length > 6  && a[6]  != null ? a[6]  : NA );  
+    lblF.setText(   a.length > 7  && a[7]  != null ? a[7]  : NA );  
+    lblI.setText(   a.length > 10 && a[10] != null ? a[10] : NA );  
+    lblDS.setText(  a.length > 11 && a[11] != null ? a[11] : NA );  
+    lblTS.setText(  a.length > 12 && a[12] != null ? a[12] : NA );  
 }
     public Admin_Dispense(String pid) {
-    this(); // calls the no-arg constructor (initComponents)
+    this(); 
     tfPID.setText(Admin.t(pid));
-    // Optional: make ID non-editable if you prefer
     }
     
    
@@ -350,13 +349,13 @@ public class Admin_Dispense extends javax.swing.JFrame {
                             .addComponent(jLabel8)
                             .addComponent(lblDO, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel14)
                             .addComponent(lblQ, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblpd, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(lblPDLayout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, lblPDLayout.createSequentialGroup()
                                 .addComponent(label)
-                                .addGap(10, 10, 10)))
+                                .addGap(10, 10, 10))
+                            .addComponent(lblpd, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(20, 20, 20)
                         .addGroup(lblPDLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblSD, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -432,18 +431,18 @@ public class Admin_Dispense extends javax.swing.JFrame {
     int needed;
     try { needed = Integer.parseInt(Admin.t(preow[9])); }
     catch (NumberFormatException e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Invalid quantity in prescription.");
+        JOptionPane.showMessageDialog(this, "Invalid quantity in prescription.");
         return;
     }
     if (needed <= 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Nothing to dispense (quantity ≤ 0).");
+       JOptionPane.showMessageDialog(this, "Nothing to dispense (quantity ≤ 0).");
         return;
     }
 
-    // inventory: itemID|batchNo|orderDate|quantity|unit|expiryDate|location
+    // read inventory
     String[][] inv = File_Handling.read("inventory", 7);
 
-    // 2) Gather indices of matching item rows
+    // gather indices of matching item rows
     int matchCount = 0;
         for (String[] inv1 : inv) {
             if (inv1 != null && inv1.length >= 7 && itemId.equalsIgnoreCase(Admin.t(inv1[0]))) {
@@ -451,7 +450,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
             }
         }
     if (matchCount == 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "No inventory found for item " + itemId + ".");
+        JOptionPane.showMessageDialog(this, "No inventory found for item " + itemId + ".");
         return;
     }
     
@@ -462,7 +461,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
         }
     }
 
-    // 3) Selection sort by orderDate (oldest first). Dates are YYYY-MM-DD so String compare works.
+    // sort by orderDate (oldest first)
     for (int i = 0; i < idx.length - 1; i++) {
         int min = i;
         for (int j = i + 1; j < idx.length; j++) {
@@ -475,7 +474,7 @@ public class Admin_Dispense extends javax.swing.JFrame {
         }
     }
 
-    // 4) Deduct from oldest batches first
+    // minus from oldest batch first
     int remaining = needed;
     for (int t = 0; t < idx.length && remaining > 0; t++) {
         int rIdx = idx[t];
@@ -490,20 +489,20 @@ public class Admin_Dispense extends javax.swing.JFrame {
         row[3] = String.valueOf(have); // write back new quantity to the table row
     }
 
-    // Not enough stock → abort (do NOT write anything)
+    // not enough stock message
     if (remaining > 0) {
-        javax.swing.JOptionPane.showMessageDialog(
+         JOptionPane.showMessageDialog(
             this, "Not enough stock for " + itemId + ". Need " + needed + ", short by " + remaining + "."
         );
         return;
     }
 
-    // 5) Mark prescription as DISPENSED and persist both files
+    // 5) mark prescription as dispensed
     preow[11] = "DISPENSED";
     File_Handling.overwrite("inventory", inv);
     File_Handling.overwrite("prescription", pre);
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Dispensed " + needed + " of " + itemId + " (oldest batches first).");
+     JOptionPane.showMessageDialog(this, "Dispensed " + needed + " of " + itemId + " (oldest batches first).");
 
 
             // TODO add your handling code here:

@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -54,7 +55,6 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
         setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
@@ -260,30 +260,25 @@ public class Admin_Amend_Hospital_Information extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-        // 1) Read current row from the ORIGINAL txt file
+        // 1) Read txt file
     String[][] data = File_Handling.read("hospital_info", 8);
-    if (data.length == 0) {
-        // if file is empty, create one empty row of 8 columns
-        data = new String[][] { new String[8] };
-    }
     String[] row = data[0];
 
-    // 2) Replace only when user actually typed something (ignore leading spaces)
-    //    Also protect the file format: replace any '|' the user typed.
-    row[0] = Admin.editOrKeep(row[0], tfVD);   // Visiting Days
-    row[1] = Admin.editOrKeep(row[1], tfVH);   // Visiting Hours
-    row[2] = Admin.editOrKeep(row[2], tfVP);   // Visitor Policy
-    row[3] = Admin.editOrKeep(row[3], tfCD);   // Consultation Days
-    row[4] = Admin.editOrKeep(row[4], tfCH);   // Consultation Hours
-    row[5] = Admin.editOrKeep(row[5], tfSP);   // Specialities
-    row[6] = Admin.editOrKeep(row[6], tfSER);  // Services
-    row[7] = Admin.editOrKeep(row[7], tfANN);  // Announcement
+    // 2) Replace 
+    row[0] = Admin.editOrKeep(row[0], tfVD);    
+    row[1] = Admin.editOrKeep(row[1], tfVH);    
+    row[2] = Admin.editOrKeep(row[2], tfVP);    
+    row[3] = Admin.editOrKeep(row[3], tfCD);    
+    row[4] = Admin.editOrKeep(row[4], tfCH);   
+    row[5] = Admin.editOrKeep(row[5], tfSP);   
+    row[6] = Admin.editOrKeep(row[6], tfSER);  
+    row[7] = Admin.editOrKeep(row[7], tfANN);  
 
     // 3) Overwrite the file with the updated single row
     File_Handling.overwrite("hospital_info", new String[][] { row });
 
-    // 4) Inform user + clear all fields so they can type new changes right away
-    javax.swing.JOptionPane.showMessageDialog(this, "Hospital info updated successfully!");
+    // 4) Inform user and clear all fields for next
+    JOptionPane.showMessageDialog(this, "Hospital info updated successfully!");
     Admin.clearField(tfVD, tfVH, tfVP, tfCD, tfCH, tfSP, tfSER, tfANN);
 
        // TODO add your handling code here:

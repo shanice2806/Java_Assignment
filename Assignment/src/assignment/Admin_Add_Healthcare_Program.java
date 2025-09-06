@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -232,7 +233,7 @@ public class Admin_Add_Healthcare_Program extends javax.swing.JFrame {
     }//GEN-LAST:event_tfTActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-     // 1) Read + clean inputs (left-trim & protect '|')
+     // Read and standardized input
     String id     = File_Handling.standard(tfID.getText());
     String title  = File_Handling.standard(tfT.getText());
     String desc   = File_Handling.standard(tfDES.getText());
@@ -241,14 +242,14 @@ public class Admin_Add_Healthcare_Program extends javax.swing.JFrame {
     String venue  = File_Handling.standard(tfV.getText());
     String capStr = File_Handling.standard(tfC.getText());
 
-    // 2) All fields required
+    // No empty filed
     if (id.isEmpty() || title.isEmpty() || desc.isEmpty() ||
         date.isEmpty() || time.isEmpty() || venue.isEmpty() || capStr.isEmpty()) {
         javax.swing.JOptionPane.showMessageDialog(this, "All fields must be filled in.");
         return;
     }
 
-    // 3) Capacity must be an integer (non-negative)
+    // 3) Capacity must be an positive integer
     int capacity;
     try {
         capacity = Integer.parseInt(capStr);
@@ -266,14 +267,14 @@ public class Admin_Add_Healthcare_Program extends javax.swing.JFrame {
         }
     }
 
-    // 5) Build new row (available seats = capacity) and append to file
+    // 5) append
     String[] newRow = {
         id, title, desc, date, time, venue,
         String.valueOf(capacity), String.valueOf(capacity)
     };
     File_Handling.append("program", newRow);   // writes to src/assignment/Data/program
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Program added successfully!");
+    JOptionPane.showMessageDialog(this, "Program added successfully!");
 
     Admin.clearField(tfID);
     Admin.clearField(tfT);

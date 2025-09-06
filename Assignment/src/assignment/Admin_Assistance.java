@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
-
 import javax.swing.JOptionPane;
 
 /**
@@ -23,14 +22,12 @@ public class Admin_Assistance extends javax.swing.JFrame {
     }
 
      private void loadPrescriptionTable() {
-        // Make sure this matches your JTable variable name in the form
-        // (from your screenshot it’s tblPre)
         File_Handling.loadTable(
-            "prescription",              // file name in src/assignment/Data
-            13,                          // expected columns in file
-            tblPre,                      // your JTable variable
+            "prescription",              
+            13,                          
+            tblPre,                      
             new String[]{"Prescription ID","Patient ID","Item ID","Quantity","Status"},
-            new int[]{0, 2, 1, 9, 11}    // file cols -> table cols (preID, patientID, itemID, qty, status)
+            new int[]{0, 2, 1, 9, 11}    // txt file data index to input
         );
     }
      
@@ -218,7 +215,7 @@ public class Admin_Assistance extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
@@ -257,21 +254,21 @@ public class Admin_Assistance extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSearcActionPerformed
 
     private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewActionPerformed
-// 1) Make sure a row is selected (UI index)
+// 1) make sure row is selected
     int viewRow = tblPre.getSelectedRow();
     if (viewRow == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please select a prescription to view.");
+        JOptionPane.showMessageDialog(this, "Please select a prescription to view.");
         return;
     }
 
-    // 2) Convert to model row (important if table is sorted/filtered)
+    // 2) Convert to model row
     int modelRow = tblPre.convertRowIndexToModel(viewRow);
 
     // 3) Read the Prescription ID cell from the model
     Object cell = tblPre.getModel().getValueAt(modelRow, COL_PRE_ID);
     String pid = Admin.t(cell == null ? "" : cell.toString());
     if (pid.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Selected row has no Prescription ID.");
+        JOptionPane.showMessageDialog(this, "Selected row has no Prescription ID.");
         return;
     }
 

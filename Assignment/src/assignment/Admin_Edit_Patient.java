@@ -329,43 +329,40 @@ public class Admin_Edit_Patient extends javax.swing.JFrame {
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String pid = Admin.t(tfPID.getText());   
     if (pid.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please enter a Patient ID.");
+        JOptionPane.showMessageDialog(this, "Please enter a Patient ID.");
         return;
     }
-
-    // 2) Find patient row by PatientID (col 0) in patient.txt
+ 
     patientTable = File_Handling.read("patient", 15);
-    patientIndex  = Admin.findIndex(patientTable, /*PatientID col*/0, pid);
+    patientIndex  = Admin.findIndex(patientTable,  0, pid);
     if (patientIndex == -1) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Patient ID \"" + pid + "\" not found.");
+        JOptionPane.showMessageDialog(this, "Patient ID \"" + pid + "\" not found.");
         Admin.clearField(tfP, tfFN, tfCN, tfE, tfAdd, tfECN, tfCC, tfA, tfIP);
         return;
     }
     String[] pr = Admin.pad(patientTable[patientIndex], 15);
 
-    // 3) Linked USER ID is column 1 in patient.txt
+  
     linkUserId = Admin.t(pr[1]);
 
-    // 4) Load full name + password from user.txt using that USER ID
-    userTable = File_Handling.read("user", 4);              // userID|full name|password|role
+   
+    userTable = File_Handling.read("user", 4); 
     userIndex = Admin.findIndex(userTable, /*userID col*/0, linkUserId);
 
     if (userIndex == -1) {
-        // user row missing: clear name/pw but still show the patient fields
+ 
         tfFN.setText("");
         tfP.setText("");
-        javax.swing.JOptionPane.showMessageDialog(this,
+         JOptionPane.showMessageDialog(this,
             "Linked user record (User ID: " + linkUserId + ") not found. You can still view patient details.");
     } else {
         String[] ur = Admin.pad(userTable[userIndex], 4);
-        tfFN.setText(Admin.t(ur[1]));     // full name from user.txt
-        tfP.setText(Admin.t(ur[2]));       // password from user.txt
+        tfFN.setText(Admin.t(ur[1])); 
+        tfP.setText(Admin.t(ur[2])); 
         lblUID.setText(Admin.t(ur [0]));
     }
 
-    // 5) Fill the patient-only fields from patient.txt
-    // patient: [0]patientID [1]userID [2]fullName [3]nationality [4]IC [5]DOB [6]gender
-    //          [7]contact [8]email [9]address [10]emergency [11]chronic [12]allergy [13]insurance [14]blood
+ 
     tfCN.setText(   Admin.t(pr[7])  );
     tfE.setText(     Admin.t(pr[8])  );
     tfAdd.setText(   Admin.t(pr[9])  );
@@ -374,7 +371,7 @@ public class Admin_Edit_Patient extends javax.swing.JFrame {
     tfA.setText(   Admin.t(pr[12]) );
     tfIP.setText( Admin.t(pr[13]) );
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Patient found. You can edit now.");
+    JOptionPane.showMessageDialog(this, "Patient found. You can edit now.");
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void tfPIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfPIDActionPerformed
@@ -382,49 +379,47 @@ public class Admin_Edit_Patient extends javax.swing.JFrame {
     }//GEN-LAST:event_tfPIDActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-         // Safety: make sure the Enter flow already ran and found a patient row
+ 
     if (patientTable == null || patientIndex < 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please search a Patient ID first (press the ➜ button).");
+        JOptionPane.showMessageDialog(this, "Please search a Patient ID first (press the ➜ button).");
         return;
     }
 
-    // Ensure rows are the expected width before we write back
-    patientTable[patientIndex] = Admin.pad(patientTable[patientIndex], 15); // patient has 15 cols
+
+    patientTable[patientIndex] = Admin.pad(patientTable[patientIndex], 15); 
     String[] pr = patientTable[patientIndex];
 
     String[] ur = null;
     if (userTable != null && userIndex >= 0) {
-        userTable[userIndex] = Admin.pad(userTable[userIndex], 4);          // user has 4 cols
+        userTable[userIndex] = Admin.pad(userTable[userIndex], 4); 
         ur = userTable[userIndex];
     }
-
-    /* ---------------- gather new values (blank input = keep old) ---------------- */
-    // From user.txt (userID | full name | password | role)
+ 
     String newFullName = (ur != null) 
             ? Admin.editOrKeep(ur[1], tfFN) 
-            : Admin.t(tfFN.getText());     // if user row missing, still allow a rename to sync into patient
+            : Admin.t(tfFN.getText()); 
         String newPassword = (ur != null) 
             ? Admin.editOrKeep(ur[2], tfP) 
             : Admin.t(tfP.getText());
 
-    // From patient.txt
-    pr[2]  = newFullName;                            // keep patient fullName in sync with user
-    pr[7]  = Admin.editOrKeep(pr[7],  tfCN);    // contact_no
-    pr[8]  = Admin.editOrKeep(pr[8],  tfE);      // email
-    pr[9]  = Admin.editOrKeep(pr[9],  tfAdd);    // address
-    pr[10] = Admin.editOrKeep(pr[10], tfECN);  // emergency_contact_no
-    pr[11] = Admin.editOrKeep(pr[11], tfCC);    // chronicConditions
-    pr[12] = Admin.editOrKeep(pr[12], tfA);    // allergies
-    pr[13] = Admin.editOrKeep(pr[13], tfIP);  // insurance_provider
-    // (We’re not touching nationality, IC, DOB, gender, blood type.)
+ 
+    pr[2]  = newFullName; 
+    pr[7]  = Admin.editOrKeep(pr[7],  tfCN); 
+    pr[8]  = Admin.editOrKeep(pr[8],  tfE); 
+    pr[9]  = Admin.editOrKeep(pr[9],  tfAdd); 
+    pr[10] = Admin.editOrKeep(pr[10], tfECN); 
+    pr[11] = Admin.editOrKeep(pr[11], tfCC); 
+    pr[12] = Admin.editOrKeep(pr[12], tfA); 
+    pr[13] = Admin.editOrKeep(pr[13], tfIP); 
+ 
 
-    // Write back to user if we actually have a user row
+ 
     if (ur != null) {
-        ur[1] = newFullName;   // full name
-        ur[2] = newPassword;   // password
+        ur[1] = newFullName; 
+        ur[2] = newPassword; 
     } else {
-        // If the linked user row is missing, warn but still save patient part
-        javax.swing.JOptionPane.showMessageDialog(this,
+ 
+         JOptionPane.showMessageDialog(this,
             "Warning: Linked user record (User ID: " + (linkUserId == null ? "" : linkUserId) + ") was not found.\n" +
             "Patient details saved; name and password not updated.");
     }

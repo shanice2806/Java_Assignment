@@ -56,7 +56,6 @@ public class Admin_Add_Nurse extends javax.swing.JFrame {
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
         setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());

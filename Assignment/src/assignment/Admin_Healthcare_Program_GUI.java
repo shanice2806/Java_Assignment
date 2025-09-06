@@ -22,12 +22,8 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
     }
     
     private void loadProgramTable() {
-    // Columns you want to show in the JTable
     String[] headers = { "Program ID", "Program Title", "Date", "Time", "Venue" };
-    // Indexes in the program file (programID|title|desc|date|time|venue|capacity|available)
     int[] colsToShow = { 0, 1, 3, 4, 5 };
-
-    // IMPORTANT: pass just "program" so it maps to src/assignment/Data/program
     File_Handling.loadTable("program", 8, tblProgram, headers, colsToShow);
 }
     
@@ -59,7 +55,6 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
         setMaximumSize(new java.awt.Dimension(900, 600));
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(900, 600));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setMaximumSize(new java.awt.Dimension(700, 400));
@@ -222,7 +217,7 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
@@ -267,7 +262,7 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
         if (row == null || row.length == 0) continue;
         String id = (row[0] == null) ? "" : row[0].trim();
         if (programId.equalsIgnoreCase(id)) {
-            removedProgram = true;          // skip this row (deletes it)
+            removedProgram = true; 
             continue;
         }
         
@@ -281,22 +276,20 @@ public class Admin_Healthcare_Program_GUI extends javax.swing.JFrame {
     }
     File_Handling.overwrite("program", keptProg.toArray(new String[keptProg.size()][8]));
 
-    // 4) Delete matching registrations (programID|patientID|registrationDate|pax)
     String[][] regs = File_Handling.read("program_registration", 4);
     java.util.List<String[]> keptRegs = new java.util.ArrayList<>();
 
     for (String[] r : regs) {
         if (r == null || r.length == 0) continue;
         String rid = (r[0] == null) ? "" : r[0].trim();
-        if (programId.equalsIgnoreCase(rid)) continue;  // drop all regs for this program
+        if (programId.equalsIgnoreCase(rid)) continue; 
         if (r.length < 4) r = java.util.Arrays.copyOf(r, 4);
         keptRegs.add(r);
     }
     File_Handling.overwrite("program_registration", keptRegs.toArray(new String[keptRegs.size()][4]));
 
-    // 5) UI
     javax.swing.JOptionPane.showMessageDialog(this, "Program " + programId + " and its registrations were deleted.");
-    loadProgramTable();                 // re-read file and repopulate JTable
+    loadProgramTable();
     tblProgram.clearSelection();    
 // TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed

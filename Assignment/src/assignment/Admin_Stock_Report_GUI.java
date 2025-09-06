@@ -21,21 +21,18 @@ public class Admin_Stock_Report_GUI extends javax.swing.JFrame {
         loadExpiryStatusTable();
     }
     
-    // --- helpers (keep these once in the class) ---
 
 private static int toInt(String s) {
     try { return Integer.parseInt(Admin.t(s)); } catch (Exception e) { return 0; }
 }
 
-// --- fill the FIRST table: Item ID | Name | Quantity | Status ---
+ 
 private void loadStockSummaryTable() {
-    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+ 
     String[][] inv = File_Handling.read("inventory", 7);
-
-    // supplies:  itemID | name | category | form | strength | unit | contraindications | reorderLevel
+ 
     String[][] sup = File_Handling.read("supplies", 8);
-
-    // 1) sum quantity by item from inventory
+ 
     java.util.Map<String, Integer> qtyByItem = new java.util.LinkedHashMap<>();
     for (String[] r : inv) {
         if (r == null || r.length < 4) continue;
@@ -44,8 +41,7 @@ private void loadStockSummaryTable() {
         if (id.isEmpty() || q <= 0) continue;
         qtyByItem.put(id, qtyByItem.getOrDefault(id, 0) + q);
     }
-
-    // 2) from supplies: name + reorder level; union of item IDs (even if zero stock)
+ 
     java.util.Map<String, String>  nameByItem = new java.util.HashMap<>();
     java.util.Map<String, Integer> rlByItem   = new java.util.HashMap<>();
     java.util.LinkedHashSet<String> allIds    = new java.util.LinkedHashSet<>(qtyByItem.keySet());
@@ -54,12 +50,11 @@ private void loadStockSummaryTable() {
         if (r == null || r.length < 8) continue;
         String id = Admin.t(r[0]);
         if (id.isEmpty()) continue;
-        nameByItem.put(id, Admin.t(r[1]));   // name
-        rlByItem.put(id, toInt(r[7])); // reorder level
+        nameByItem.put(id, Admin.t(r[1])); 
+        rlByItem.put(id, toInt(r[7])); 
         allIds.add(id);
     }
-
-    // 3) build model
+ 
     javax.swing.table.DefaultTableModel model =
         new javax.swing.table.DefaultTableModel(new Object[]{"Item ID","Name","Quantity","Status"}, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
@@ -72,8 +67,7 @@ private void loadStockSummaryTable() {
         String st  = (qty <= rl) ? "Low On Stock" : "Sufficient";
         model.addRow(new Object[]{ id, nm, qty, st });
     }
-
-    // use your actual top-table variable name
+ 
     tblQuantity.setModel(model);
 }
 
@@ -83,16 +77,15 @@ private static java.time.LocalDate d(String s) {
 
 private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
     if (exp == null) return "Unknown";
-    if (!exp.isAfter(today)) return "Expired"; // today >= exp
+    if (!exp.isAfter(today)) return "Expired"; 
     long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
     return (days <= 30) ? "Expiring Soon" : "Safe to Use";
 }
 
 private void loadExpiryStatusTable() {
-    // inventory: itemID | batchNo | orderDate | quantity | unit | expiryDate | location
+
     String[][] inv = File_Handling.read("inventory", 7);
 
-    // supplies:  itemID | name | category | form | strength | unit | contraindications | reorderLevel
     String[][] sup = File_Handling.read("supplies", 8);
 
     // map itemID -> name (for display)
@@ -125,7 +118,6 @@ private void loadExpiryStatusTable() {
         model.addRow(new Object[]{ itemId, name, batchNo, expStr, status });
     }
 
-    // TODO: change jTable2 to your bottom table variable name if different
     tblED.setModel(model);
 }
 
@@ -317,7 +309,7 @@ private void loadExpiryStatusTable() {
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
         String choice = (String) selection.getSelectedItem();
-        Admin.openScreen(choice);
+        Admin.openScreen(this,choice);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
