@@ -24,21 +24,26 @@ public class Doctor {
     public static class Patient {
          public String id;
         public String name;
-        public String gender;
         public String dob;
+        public String gender;
         public String contact_no;
         public String conditions;
+        public String allergy;
         
     
         
         public Patient(String id, String name) { this.id = id; this.name = name; }
     }
     public static class MedicalRecord {
+    public String recordId;
     public String patientId;
+    public String date;
     public String diagnosis;
-    public String treatmentPlan;
     public String doctorNote;
+    public String doctorId;
+    public String treatmentPlan;
     public String followUpRequired;
+    public String prescriptionId;
     public String labTestRequired;
     public String referralNeeded;
     public String recordStatus;
@@ -49,6 +54,11 @@ public class Doctor {
     public static class Prescription {
     public String patientId;
     public String medicine;
+    public String preId;
+    public String doctorId;
+    public String preDate;
+    public String startDate;
+    public String endDate;
     public String dosage;
     public String frequency;
     public String quantity;
@@ -67,7 +77,7 @@ public class Doctor {
     }
     private final File_Handling_Doctor store;
     private String doctorId;
-    private final Map<String, Patient> patients = new LinkedHashMap<>();
+    private final Map<String, Patient> patients = new java.util.LinkedHashMap<>();
     private final List<Appointment> appts = new ArrayList<>();
     private final List<Inventory> inventory = new ArrayList<>();
     
@@ -180,4 +190,72 @@ public class Doctor {
 }
     private final List<MedicalRecord> records   = new ArrayList<>();      // <— add
     private final List<Prescription> prescriptions = new ArrayList<>();
+
+    public java.util.List<Patient> searchPatients(String key) {
+        if (key == null) return java.util.Collections.emptyList();
+        String k = key.trim().toLowerCase(Locale.ROOT);
+        if (k.isEmpty()) return java.util.Collections.emptyList();
+
+        return patients.values().stream()
+                .filter(p ->
+                        p.id.equalsIgnoreCase(k) ||
+                        (p.name != null && p.name.toLowerCase(Locale.ROOT).contains(k)) ||
+                        // Optional: if you also store fullName
+                        (hasText(p.name) && p.name.toLowerCase(Locale.ROOT).contains(k))
+                )
+                .collect(Collectors.toList());
+    }
+
+    private static boolean hasText(String s) { return s != null && !s.isEmpty(); }
+    // in Doctor.java (fields you already have)
+    
+
+
+// Call this after you load from disk
+private void persistPrescriptions() {
+    // convert to lines and write via File_Handling_Doctor
+    List<String> lines = prescriptions.stream().map(this::rxToLine).collect(java.util.stream.Collectors.toList());
+    store.writeFile("prescription.txt", lines); // adjust your file name
+}
+
+private String rxToLine(Prescription rx) {
+    // align with your schema: preID|itemID|patientID|doctorID|preDate|startDate|endDate|frequency|dosage|quantity|instructions|dispenseStatus|therapyStatus
+    // Generate preID if missing
+    if (rx.medicine == null || rx.preId.isEmpty()) rx.preId = "RX" + System.currentTimeMillis();
+    // If you only store item name, put it into itemID or add mapping
+    String itemId = (rx.medicine != null && !rx.medicine.isEmpty()) ? rx.medicine : rx.preId;
+    return String.join("|",
+            nz(rx.preId), nz(rx.medicine), nz(rx.patientId), nz(rx.doctorId),
+            nz(rx.preDate), nz(rx.startDate), nz(rx.endDate),
+            nz(rx.frequency), nz(rx.dosage), nz(rx.quantity),
+            nz(rx.instructions), nz(rx.dispenseStatus));
+}
+
+private static String nz(String s){ return (s==null)?"":s; }
+
+// Replace or insert a prescription for a patient+medicine
+public void saveOrUpdatePrescription(Prescription rx) {
+    // simple upsert rule: match by (patientId, itemName) or (patientId, itemID)
+    for (int i = 0; i < prescriptions.size(); i++) {
+        Prescription p = prescriptions.get(i);
+        boolean samePatient = nz(p.patientId).equals(nz(rx.patientId));
+        boolean sameItem =
+                !nz(p.medicine).isEmpty()  && nz(p.medicine).equals(nz(rx.medicine)) ||
+                !nz(p.medicine).isEmpty()&& nz(p.medicine).equalsIgnoreCase(nz(rx.medicine));
+        if (samePatient && sameItem) {
+            prescriptions.set(i, rx);
+            persistPrescriptions();
+            return;
+        }
+    }
+    prescriptions.add(rx);
+    persistPrescriptions();
+}
+
+public void addPrescription(Prescription rx) {
+    prescriptions.add(rx);
+    persistPrescriptions();
+}
+
+    
 }
