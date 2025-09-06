@@ -14,7 +14,7 @@ public class EditPatientInfoDialog extends JDialog {
     private Doctor.Patient patient;
     private boolean saved = false;
 
-    private JTextField txtName, txtGender, txtDOB, txtContact, txtConditions;
+    private JTextField txtName, txtGender, txtDOB, txtContact, txtConditions,txtAllergy;
 
     public EditPatientInfoDialog(JFrame parent, boolean modal, Doctor.Patient patient) {
         super(parent, modal);
@@ -36,12 +36,14 @@ public class EditPatientInfoDialog extends JDialog {
         txtDOB = new JTextField();
         txtContact = new JTextField();
         txtConditions = new JTextField();
+        txtAllergy = new JTextField();
 
         add(new JLabel("Name:")); add(txtName);
         add(new JLabel("Gender:")); add(txtGender);
         add(new JLabel("DOB:")); add(txtDOB);
         add(new JLabel("Contact:")); add(txtContact);
         add(new JLabel("Conditions:")); add(txtConditions);
+        add(new JLabel("Allergy:")); add(txtAllergy);
 
         JButton btnSave = new JButton("Save");
         btnSave.addActionListener(e -> savePatient());
@@ -54,6 +56,7 @@ public class EditPatientInfoDialog extends JDialog {
         txtDOB.setText(patient.dob);
         txtContact.setText(patient.contact_no);
         txtConditions.setText(patient.conditions);
+        txtAllergy.setText(patient.allergy);
     }
 
     private void savePatient() {
@@ -62,6 +65,7 @@ public class EditPatientInfoDialog extends JDialog {
         patient.dob = txtDOB.getText();
         patient.contact_no = txtContact.getText();
         patient.conditions = txtConditions.getText();
+        patient.allergy = txtAllergy.getText();
         saved = true;
         dispose();
     }
