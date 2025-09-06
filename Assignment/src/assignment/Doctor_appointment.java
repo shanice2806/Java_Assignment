@@ -330,6 +330,11 @@ public class Doctor_appointment extends javax.swing.JFrame {
             LocalDate t = from; from = to; to = t;
         }
         reloadAppointments(from, to);
+        if (apptModel.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this,"No available patient.",
+            "Search Result",
+            JOptionPane.INFORMATION_MESSAGE);
+        }
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
