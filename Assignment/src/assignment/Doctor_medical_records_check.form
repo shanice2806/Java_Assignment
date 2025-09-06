@@ -160,6 +160,7 @@
                                           <Component id="lblDOB" alignment="0" min="-2" max="-2" attributes="0"/>
                                           <Component id="lblContact" alignment="0" min="-2" max="-2" attributes="0"/>
                                           <Component id="lblConditions" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lblAllergy" alignment="0" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
@@ -189,6 +190,8 @@
                       <Component id="lblContact" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblConditions" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblAllergy" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                       <Component id="btnEditPatientInfo" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
@@ -234,6 +237,11 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditPatientInfoActionPerformed"/>
               </Events>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblAllergy">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Allergy"/>
+              </Properties>
             </Component>
           </SubComponents>
         </Container>

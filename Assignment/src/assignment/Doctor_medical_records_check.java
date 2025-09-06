@@ -32,6 +32,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         lblDOB.setText("-");
         lblContact.setText("-");
         lblConditions.setText("-");
+        lblAllergy.setText("-");
         return;
     }
     lblName.setText(nz(p.name));
@@ -39,6 +40,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     lblDOB.setText(nz(p.dob));
     lblContact.setText(nz(p.contact_no));
     lblConditions.setText(nz(p.conditions));
+    lblAllergy.setText(nz(p.allergy));
 }
 
     private void fillMedicalRecord(Doctor.MedicalRecord r) {
@@ -142,6 +144,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         lblContact = new javax.swing.JLabel();
         lblConditions = new javax.swing.JLabel();
         btnEditPatientInfo = new javax.swing.JButton();
+        lblAllergy = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         btnEditRecords = new javax.swing.JButton();
@@ -206,6 +209,8 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
             }
         });
 
+        lblAllergy.setText("Allergy");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -224,7 +229,8 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                                     .addComponent(lblName)
                                     .addComponent(lblDOB)
                                     .addComponent(lblContact)
-                                    .addComponent(lblConditions))))
+                                    .addComponent(lblConditions)
+                                    .addComponent(lblAllergy))))
                         .addGap(0, 62, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
@@ -246,6 +252,8 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
                 .addComponent(lblContact)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblConditions)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblAllergy)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnEditPatientInfo)
                 .addContainerGap())
@@ -523,6 +531,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JLabel lblAllergy;
     private javax.swing.JLabel lblConditions;
     private javax.swing.JLabel lblContact;
     private javax.swing.JLabel lblDOB;
