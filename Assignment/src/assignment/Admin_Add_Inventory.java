@@ -56,105 +56,109 @@ public class Admin_Add_Inventory extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 35)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(77, 77, 77));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("ADD INVENTORY");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 40, 280, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 900, -1));
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 2, 20)); // NOI18N
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(315, 47, 54, -1));
 
+        btnCancel.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
         btnCancel.setText("CANCEL");
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelActionPerformed(evt);
             }
         });
-        jPanel1.add(btnCancel, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 520, -1, -1));
+        jPanel1.add(btnCancel, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 510, -1, -1));
 
-        btnEdit.setText("EDIT");
+        btnEdit.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
+        btnEdit.setText("ADD");
         btnEdit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEditActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEdit, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 520, -1, -1));
+        jPanel1.add(btnEdit, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 510, -1, -1));
 
         jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel9.setText("Location :");
-        jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 480, -1, -1));
+        jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 470, -1, -1));
 
         tfL.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfLActionPerformed(evt);
             }
         });
-        jPanel1.add(tfL, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 470, 450, 30));
+        jPanel1.add(tfL, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 460, 450, 30));
 
         jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel3.setText("Item ID :");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 130, 70, -1));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 70, -1));
 
         jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel4.setText("Batch Number :");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 180, -1, 30));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 160, -1, 30));
 
         jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel5.setText("Order Date :");
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 230, -1, 30));
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 220, -1, 30));
 
         jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel6.setText("Quantity :");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 290, -1, 30));
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 280, -1, 30));
 
         jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel7.setText("Unit :");
-        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 350, -1, 30));
+        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 340, -1, 30));
 
         jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel8.setText("Expiry Date :");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 410, -1, 30));
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 400, -1, 30));
 
         tfED.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfEDActionPerformed(evt);
             }
         });
-        jPanel1.add(tfED, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 410, 450, 30));
+        jPanel1.add(tfED, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 400, 450, 30));
 
         tfBN.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfBNActionPerformed(evt);
             }
         });
-        jPanel1.add(tfBN, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, 450, 30));
+        jPanel1.add(tfBN, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 160, 450, 30));
 
         tfIID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfIIDActionPerformed(evt);
             }
         });
-        jPanel1.add(tfIID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 130, 450, 30));
+        jPanel1.add(tfIID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 100, 450, 30));
 
         tfOD.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfODActionPerformed(evt);
             }
         });
-        jPanel1.add(tfOD, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 230, 450, 30));
+        jPanel1.add(tfOD, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 220, 450, 30));
 
         tfQ.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfQActionPerformed(evt);
             }
         });
-        jPanel1.add(tfQ, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 290, 450, 30));
+        jPanel1.add(tfQ, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 280, 450, 30));
 
         tfU.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfUActionPerformed(evt);
             }
         });
-        jPanel1.add(tfU, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 350, 450, 30));
+        jPanel1.add(tfU, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 340, 450, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

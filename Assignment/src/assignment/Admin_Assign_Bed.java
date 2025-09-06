@@ -43,7 +43,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         jLabel19 = new javax.swing.JLabel();
         tfPID = new javax.swing.JTextField();
         tfAID = new javax.swing.JTextField();
-        lblBID = new javax.swing.JLabel();
+        lblBID = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 900, 600));
@@ -54,12 +54,14 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         lblPD2.setMaximumSize(new java.awt.Dimension(700, 400));
         lblPD2.setPreferredSize(new java.awt.Dimension(700, 400));
 
-        jLabel5.setFont(new java.awt.Font("Times New Roman", 1, 30)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 1, 35)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(77, 77, 77));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("ASSIGN BED");
 
         jLabel6.setFont(new java.awt.Font("Times New Roman", 2, 20)); // NOI18N
 
+        btnCancel2.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
         btnCancel2.setText("CANCEL");
         btnCancel2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -67,6 +69,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
             }
         });
 
+        btnAssign.setFont(new java.awt.Font("Times New Roman", 0, 13)); // NOI18N
         btnAssign.setText("ASSIGN");
         btnAssign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -83,6 +86,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         jLabel19.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel19.setText("Patient ID :");
 
+        tfPID.setSize(new java.awt.Dimension(65, 29));
         tfPID.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 tfPIDActionPerformed(evt);
@@ -95,65 +99,75 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
             }
         });
 
-        lblBID.setBackground(new java.awt.Color(255, 255, 255));
-        lblBID.setOpaque(true);
+        lblBID.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                lblBIDActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout lblPD2Layout = new javax.swing.GroupLayout(lblPD2);
         lblPD2.setLayout(lblPD2Layout);
         lblPD2Layout.setHorizontalGroup(
             lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(lblPD2Layout.createSequentialGroup()
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(lblPD2Layout.createSequentialGroup()
-                        .addGap(94, 94, 94)
+                        .addGap(642, 642, 642)
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(lblPD2Layout.createSequentialGroup()
+                        .addGap(145, 145, 145)
                         .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel11)
-                            .addComponent(jLabel7))
-                        .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lblBID, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
-                                .addGap(77, 77, 77)
-                                .addComponent(btnCancel2)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnAssign))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
+                            .addGroup(lblPD2Layout.createSequentialGroup()
+                                .addGap(35, 35, 35)
                                 .addComponent(jLabel19)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(lblPD2Layout.createSequentialGroup()
-                        .addGap(642, 642, 642)
-                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
+                                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel11)
+                                    .addComponent(jLabel7))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(lblBID)
+                                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                 .addContainerGap(204, Short.MAX_VALUE))
-            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, lblPD2Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(btnCancel2)
+                .addGap(18, 18, 18)
+                .addComponent(btnAssign)
+                .addGap(359, 359, 359))
         );
         lblPD2Layout.setVerticalGroup(
             lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(lblPD2Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel7)
-                    .addComponent(lblBID, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(39, 39, 39)
+                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblBID, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7))
+                .addGap(18, 18, 18)
+                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel11)
+                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel19)
-                    .addComponent(jLabel11)
-                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(226, 226, 226)
+                    .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(63, 63, 63)
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnCancel2)
                     .addComponent(btnAssign))
-                .addGap(22, 22, 22)
+                .addGap(85, 85, 85)
                 .addComponent(jLabel6)
-                .addContainerGap(226, Short.MAX_VALUE))
+                .addGap(217, 217, 217))
         );
+
+        lblPD2Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {lblBID, tfAID, tfPID});
+
+        lblPD2Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {btnAssign, btnCancel2});
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -163,7 +177,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblPD2, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
+            .addComponent(lblPD2, javax.swing.GroupLayout.DEFAULT_SIZE, 613, Short.MAX_VALUE)
         );
 
         pack();
@@ -270,6 +284,10 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_tfAIDActionPerformed
 
+    private void lblBIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lblBIDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_lblBIDActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -303,7 +321,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel lblBID;
+    private javax.swing.JTextField lblBID;
     private javax.swing.JPanel lblPD2;
     private javax.swing.JTextField tfAID;
     private javax.swing.JTextField tfPID;
