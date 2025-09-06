@@ -47,10 +47,10 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
         tfUID = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         tfAID = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 25, 700, 400));
-        setMaximumSize(new java.awt.Dimension(700, 400));
         setMinimumSize(new java.awt.Dimension(700, 400));
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
@@ -101,6 +101,8 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
             }
         });
 
+        jLabel4.setText("jLabel4");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -110,7 +112,9 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
                 .addComponent(btnCancel)
                 .addGap(18, 18, 18)
                 .addComponent(btnRegister)
-                .addGap(231, 231, 231))
+                .addGap(75, 75, 75)
+                .addComponent(jLabel4)
+                .addGap(114, 114, 114))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(55, 55, 55)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -180,7 +184,8 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancel)
-                    .addComponent(btnRegister))
+                    .addComponent(btnRegister)
+                    .addComponent(jLabel4))
                 .addGap(32, 32, 32))
         );
 
@@ -275,6 +280,7 @@ public class Admin_Add_Admin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
