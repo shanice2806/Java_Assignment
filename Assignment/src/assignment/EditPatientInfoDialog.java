@@ -1,0 +1,71 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package assignment;
+
+import javax.swing.*;
+
+/**
+ *
+ * @author Amirul
+ */
+public class EditPatientInfoDialog extends JDialog {
+    private Doctor.Patient patient;
+    private boolean saved = false;
+
+    private JTextField txtName, txtGender, txtDOB, txtContact, txtConditions;
+
+    public EditPatientInfoDialog(JFrame parent, boolean modal, Doctor.Patient patient) {
+        super(parent, modal);
+        this.patient = patient;
+        initUI();
+        loadPatientData();
+    }
+    public boolean isSaved() {return saved;}
+    public Doctor.Patient getUpdatedPatient() {return patient;}
+
+    private void initUI() {
+        setTitle("Edit Patient Info");
+        setSize(300, 300);
+        setLocationRelativeTo(getParent());
+        setLayout(new java.awt.GridLayout(7, 2));
+
+        txtName = new JTextField();
+        txtGender = new JTextField();
+        txtDOB = new JTextField();
+        txtContact = new JTextField();
+        txtConditions = new JTextField();
+
+        add(new JLabel("Name:")); add(txtName);
+        add(new JLabel("Gender:")); add(txtGender);
+        add(new JLabel("DOB:")); add(txtDOB);
+        add(new JLabel("Contact:")); add(txtContact);
+        add(new JLabel("Conditions:")); add(txtConditions);
+
+        JButton btnSave = new JButton("Save");
+        btnSave.addActionListener(e -> savePatient());
+        add(btnSave);
+    }
+
+    private void loadPatientData() {
+        txtName.setText(patient.name);
+        txtGender.setText(patient.gender);
+        txtDOB.setText(patient.dob);
+        txtContact.setText(patient.contact_no);
+        txtConditions.setText(patient.conditions);
+    }
+
+    private void savePatient() {
+        patient.name = txtName.getText();
+        patient.gender = txtGender.getText();
+        patient.dob = txtDOB.getText();
+        patient.contact_no = txtContact.getText();
+        patient.conditions = txtConditions.getText();
+        saved = true;
+        dispose();
+    }
+
+
+    
+}
