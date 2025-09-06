@@ -101,6 +101,7 @@ private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
         if (idx >= 0) return list.get(idx);
     }
     return null;
+}
     private boolean validateBeforeSave() {
     if (currentPatient == null) {
         JOptionPane.showMessageDialog(this, "Find a patient first.");
@@ -111,7 +112,7 @@ private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
         return false;
     }
 
-    // Optional: check allergies
+   
     String allergies = (lblPatientAllergy.getText() == null) ? "" : lblPatientAllergy.getText();
     String med = String.valueOf(cmbMedName.getSelectedItem());
     if (!allergies.isEmpty() && allergies.toLowerCase().contains(med.toLowerCase())) {
@@ -126,7 +127,34 @@ private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
 
     return true;
 
+}
+
+    // --- Helper: collect all prescription details from form ---
+private Doctor.Prescription gatherRxFromForm() {
+    if (currentPatient == null) return null;
+
+    Doctor.Prescription rx = new Doctor.Prescription(currentPatient.id);
+
+    rx.patientId    = currentPatient.id;
+    rx.doctorId     = svc.getDoctorId();   // adjust if your Doctor class stores differently
+    rx.medicine     = String.valueOf(cmbMedName.getSelectedItem());
+    rx.dosage       = String.valueOf(cmbDosage.getSelectedItem());
+    rx.frequency    = String.valueOf(cmbFrequency.getSelectedItem());
+    rx.instructions = String.valueOf(cmbInstructions.getSelectedItem());
+    rx.startDate    = String.valueOf(cmbStartDate.getSelectedItem());
+
+    // optional extra combo for end date
+    if (cmbStartDate != null) {
+        rx.endDate = String.valueOf(cmbStartDate.getSelectedItem());
     }
+
+    rx.preDate        = java.time.LocalDate.now().toString();
+    rx.quantity       = "1";          // default if not filled
+    rx.dispenseStatus = "PENDING";
+    rx.therapyStatus  = "ACTIVE";
+
+    return rx;
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
