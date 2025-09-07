@@ -82,9 +82,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 }
 
     private String nz(String s){ return (s==null||s.isEmpty()) ? "-" : s; }
-    public String getBaseFolder() {
-    return baseFolder;
-}
+
 
 
 
