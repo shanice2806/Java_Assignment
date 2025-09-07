@@ -10,31 +10,31 @@ package assignment;
  */
 public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
  
-    public void showFullRecord(String recordID) {
-        String[][] records = File_Handling.read("medical_records", 12);
-        for (String[] row : records) {
-            if (row != null && row.length == 12 && row[0].equals(recordID)) {
-                new MedicalRecord_Details_Frame(row).setVisible(true);
-                break;
-            }
-        }
-    }
+//    public void showFullRecord(String recordID) {
+//        String[][] records = File_Handling.read("medical_records", 12);
+//        for (String[] row : records) {
+//            if (row != null && row.length == 12 && row[0].equals(recordID)) {
+//                new MedicalRecord_Details_Frame(row).setVisible(true);
+//                break;
+//            }
+//        }
+//    }
 
     /**
      * Creates new form Patient_Medical_Records_Panel
      */
-    public Patient_Medical_Records_Panel() {
-        initComponents();
-        P_MedicalRecords_Table.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                int row = P_MedicalRecords_Table.getSelectedRow();
-                if (row >= 0) {
-                    String recordID = P_MedicalRecords_Table.getValueAt(row, 0).toString();
-                    showFullRecord(recordID);
-                }
-            }
-        });
-    }
+ //   public Patient_Medical_Records_Panel() {
+  //      initComponents();
+ //       P_MedicalRecords_Table.addMouseListener(new java.awt.event.MouseAdapter() {
+  //          public void mouseClicked(java.awt.event.MouseEvent evt) {
+  //              int row = P_MedicalRecords_Table.getSelectedRow();
+  //              if (row >= 0) {
+  //                  String recordID = P_MedicalRecords_Table.getValueAt(row, 0).toString();
+  //                  showFullRecord(recordID);
+  //              }
+  //          }
+  //      });
+  //  }
 
     /**
      * This method is called from within the constructor to initialize the form.
