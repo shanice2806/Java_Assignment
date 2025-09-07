@@ -20,7 +20,7 @@ public class Doctor {
     private static final String FN_INVENTORY      = "inventory";
 
 
-    /* ---------- DTOs ---------- */
+    
     public static class Appointment {
         public final String id, patientId, doctorId, status, reason;
         public final LocalDateTime dateTime;
