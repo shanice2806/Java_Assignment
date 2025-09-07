@@ -10,7 +10,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class Doctor {
-
+    public static final String DEFAULT_BASE = "src/assignment/Data";
     private static final String DELIM = "\\|";
     private static final String FN_PATIENT        = "patient";
     private static final String FN_APPOINTMENT    = "appointments";
@@ -73,7 +73,9 @@ public class Doctor {
 
     /* ---------- fields ---------- */
     private final File_Handling_Doctor store;
+    
     private final String doctorId;
+    private final String baseFolder;
 
     private final Map<String,Patient> patients = new LinkedHashMap<>();
     private final List<Appointment> appts = new ArrayList<>();
@@ -84,9 +86,13 @@ public class Doctor {
 
 
     /* ---------- ctor ---------- */
+    public Doctor (String baseFolder) {
+        this(baseFolder,"");
+    }
     public Doctor(String baseFolder, String doctorId) {
-        this.store = new File_Handling_Doctor(baseFolder);
+        this.baseFolder = baseFolder;
         this.doctorId = doctorId;
+        this.store = new File_Handling_Doctor(baseFolder);
         loadAll();
     }
 
