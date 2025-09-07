@@ -20,21 +20,19 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         loadAppointments(); // auto-load using stored ID
     }
     
-     public void loadAppointments() {
+     void loadAppointments() {
         DefaultTableModel model = (DefaultTableModel) P_MyAppointment_Table.getModel();
         model.setRowCount(0); // clear existing rows
 
-        String[][] appointment = File_Handling.read("appointment.txt", 9); // adjust column count if needed
-
-        for (int row = 0; row < appointment.length; row++) {
-            if (appointment[row][0].equals(patientID)) {
-                String doctor = appointment[row][1];
-                String date = appointment[row][2];
-                String time = appointment[row][3];
-                String reason = appointment[row][4];
-                String status = appointment[row][5];
-
-                model.addRow(new Object[]{appointment[row][0], doctor, date, time, reason, status});
+        String[][] appointment = File_Handling.read("appointments", 9); // adjust column count if needed
+        for (String[] appointment1 : appointment) {
+            if (appointment1[0].equals(patientID)) {
+                String doctor = appointment1[1];
+                String date = appointment1[2];
+                String time = appointment1[3];
+                String reason = appointment1[4];
+                String status = appointment1[5];
+                model.addRow(new Object[]{appointment1[0], doctor, date, time, reason, status});
             }
         }
     }

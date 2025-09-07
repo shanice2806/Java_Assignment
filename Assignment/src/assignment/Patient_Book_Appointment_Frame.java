@@ -383,7 +383,7 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
             return;
         }
 
-        String patientID = "P001"; // ✅ Replace with real value later
+        String patientID = this.patientID;
 
         Patient_Booking_Popup_Frame popup = new Patient_Booking_Popup_Frame(
             patientID, slotID, doctor, specialty, date, time, room

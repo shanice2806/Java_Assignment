@@ -66,7 +66,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         P_Reason_TextArea = new javax.swing.JTextArea();
-        jButton1 = new javax.swing.JButton();
+        P_Cancel_Button = new javax.swing.JButton();
         P_Confirm_Button = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -209,7 +209,12 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                 .addContainerGap(9, Short.MAX_VALUE))
         );
 
-        jButton1.setText("CANCEL");
+        P_Cancel_Button.setText("CANCEL");
+        P_Cancel_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Cancel_ButtonActionPerformed(evt);
+            }
+        });
 
         P_Confirm_Button.setText("CONFIRM");
         P_Confirm_Button.addActionListener(new java.awt.event.ActionListener() {
@@ -234,7 +239,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                             .addGap(95, 95, 95)))
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(P_Cancel_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                             .addComponent(P_Confirm_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
@@ -250,7 +255,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_Cancel_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(P_Confirm_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(133, Short.MAX_VALUE))
         );
@@ -289,6 +294,11 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_P_Confirm_ButtonActionPerformed
 
+    private void P_Cancel_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Cancel_ButtonActionPerformed
+        this.dispose(); // closes the current frame
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_Cancel_ButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -308,6 +318,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton P_Cancel_Button;
     private javax.swing.JButton P_Confirm_Button;
     private javax.swing.JLabel P_Date_Label;
     private javax.swing.JLabel P_Doctor_Label;
@@ -315,7 +326,6 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
     private javax.swing.JLabel P_Room_Label;
     private javax.swing.JLabel P_Specialization_Label;
     private javax.swing.JLabel P_Time_Label;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

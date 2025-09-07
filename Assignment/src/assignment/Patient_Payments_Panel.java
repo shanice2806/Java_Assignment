@@ -4,17 +4,77 @@
  */
 package assignment;
 
+import java.awt.Color;
+import java.awt.Component;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Feliciaa
  */
 public class Patient_Payments_Panel extends javax.swing.JPanel {
-
+    
+    private String patientID;
     /**
      * Creates new form Patient_Payments_Panel
+     * @param patientID
      */
-    public Patient_Payments_Panel() {
+    public Patient_Payments_Panel(String patientID) {
+        this.patientID = patientID;
         initComponents();
+        loadBillingData();
+        
+        P_BillInfo_Table.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int selectedRow = P_BillInfo_Table.getSelectedRow();
+                if (selectedRow != -1) {
+                    String billID = P_BillInfo_Table.getValueAt(selectedRow, 0).toString();
+                    new Patient_Bill_Detail_Frame(patientID, billID).setVisible(true);
+                }
+            }
+        });
+    }
+
+    Patient_Payments_Panel() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    private void loadBillingData() {
+        DefaultTableModel model = (DefaultTableModel) P_BillInfo_Table.getModel();
+        model.setRowCount(0);
+
+        String[][] bills = File_Handling.read("billing.txt", 13); // 13 columns per row
+
+        for (String[] row : bills) {
+            if (row != null && row[1].equals(patientID)) {
+                String billID = row[0];
+                String serviceType = row[2];
+                String amount = row[3];
+                String dueDate = row[6];
+                String status = row[4];
+
+                model.addRow(new Object[] { billID, serviceType, amount, dueDate, status });
+            }
+        }
+        P_BillInfo_Table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+
+                Component cell = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                String status = table.getValueAt(row, 4).toString(); // column 4 = status
+
+                if (status.equalsIgnoreCase("Unpaid") || status.equalsIgnoreCase("Overdue")) {
+                    cell.setForeground(Color.RED); //  make text red
+                } else {
+                    cell.setForeground(Color.BLACK); // normal color
+                }
+
+                return cell;
+            }
+        });
+
     }
 
     /**
@@ -30,7 +90,8 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        P_BillInfo_Table = new javax.swing.JTable();
+        P_PayBill_Button = new javax.swing.JButton();
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -53,19 +114,23 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
             .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING)
         );
 
-        jTable1.setBackground(new java.awt.Color(194, 208, 223));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        P_BillInfo_Table.setBackground(new java.awt.Color(194, 208, 223));
+        P_BillInfo_Table.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_BillInfo_Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Bill ID", "Service Type", "Amount", "Due Date", "Bill Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(P_BillInfo_Table);
+
+        P_PayBill_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_PayBill_Button.setText("Pay Bill");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -79,7 +144,10 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
                         .addGap(54, 54, 54))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(317, 317, 317))))
+                        .addGap(317, 317, 317))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(P_PayBill_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(66, 66, 66))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -88,7 +156,9 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(141, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(P_PayBill_Button)
+                .addContainerGap(99, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -105,10 +175,11 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable P_BillInfo_Table;
+    private javax.swing.JButton P_PayBill_Button;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }

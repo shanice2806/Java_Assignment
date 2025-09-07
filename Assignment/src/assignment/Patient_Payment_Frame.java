@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package assignment;
 
@@ -8,15 +8,14 @@ package assignment;
  *
  * @author Feliciaa
  */
-public class Patient_Payment_Dialog extends javax.swing.JDialog {
+public class Patient_Payment_Frame extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Payment_Dialog.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Payment_Frame.class.getName());
 
     /**
-     * Creates new form Patient_Payment_Dialog
+     * Creates new form Patient_Payment_Frame
      */
-    public Patient_Payment_Dialog(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public Patient_Payment_Frame() {
         initComponents();
     }
 
@@ -31,7 +30,7 @@ public class Patient_Payment_Dialog extends javax.swing.JDialog {
 
         jPanel1 = new javax.swing.JPanel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
@@ -39,11 +38,11 @@ public class Patient_Payment_Dialog extends javax.swing.JDialog {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 700, Short.MAX_VALUE)
+            .addGap(0, 900, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 600, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -81,20 +80,8 @@ public class Patient_Payment_Dialog extends javax.swing.JDialog {
         }
         //</editor-fold>
 
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                Patient_Payment_Dialog dialog = new Patient_Payment_Dialog(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new Patient_Payment_Frame().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
