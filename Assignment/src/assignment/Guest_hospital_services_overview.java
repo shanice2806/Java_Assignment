@@ -62,9 +62,9 @@ public Guest_hospital_services_overview() {
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         jLabel1.setText("Search Doctor :");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 103, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 105, -1, -1));
 
-        txtSearchService.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
+        txtSearchService.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtSearchService.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSearchServiceActionPerformed(evt);
@@ -81,7 +81,7 @@ public Guest_hospital_services_overview() {
         });
         jPanel1.add(btnSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 100, -1, -1));
 
-        tblServices.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        tblServices.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblServices.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -98,11 +98,11 @@ public Guest_hospital_services_overview() {
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 139, 830, 263));
 
         txtServiceDetail.setColumns(20);
-        txtServiceDetail.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        txtServiceDetail.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtServiceDetail.setRows(5);
         jScrollPane3.setViewportView(txtServiceDetail);
 
-        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, 280, 130));
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, 300, 180));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -157,7 +157,7 @@ private void loadServicesViaHelper() {
                 new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
                 new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
             );
-            tblServices.setRowHeight(22);
+            tblServices.setRowHeight(30);
             
             sorter = new TableRowSorter<>(tblServices.getModel());
             tblServices.setRowSorter(sorter);

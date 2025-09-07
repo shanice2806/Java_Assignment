@@ -47,10 +47,11 @@ public class Guest_visitor_information extends javax.swing.JFrame {
         jPanel1.setMinimumSize(new java.awt.Dimension(900, 600));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 36)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 55)); // NOI18N
         jLabel1.setText("HOSPITAL INFORMATION");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, -1, -1));
 
+        tblVisitorInfo.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblVisitorInfo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
@@ -64,7 +65,7 @@ public class Guest_visitor_information extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblVisitorInfo);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 880, 280));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 880, 240));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -140,9 +141,9 @@ private void loadServicesViaHelper() {
         for (String[] r : rows) model.addRow(r);
 
         tblVisitorInfo.setModel(model);
-        tblVisitorInfo.setRowHeight(22);
-        tblVisitorInfo.getColumnModel().getColumn(0).setPreferredWidth(600);
-        tblVisitorInfo.getColumnModel().getColumn(1).setPreferredWidth(600);
+        tblVisitorInfo.setRowHeight(30);
+        tblVisitorInfo.getColumnModel().getColumn(0).setPreferredWidth(440);
+        tblVisitorInfo.getColumnModel().getColumn(1).setPreferredWidth(440);
 
     } catch (Exception ex) {
         JOptionPane.showMessageDialog(
