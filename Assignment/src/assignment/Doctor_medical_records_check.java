@@ -104,12 +104,13 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         txtSearchPatient.addActionListener(e -> doSearch());
     }
     private void doSearch() {
-        String q = txtSearchPatient.getText().trim();
-    if (q.isEmpty()) {
+        String key = txtSearchPatient.getText().trim();
+    if (key.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Enter a Patient ID ");
+        txtSearchPatient.requestFocus();
         return;
     }
-     Doctor.Patient p = svc.findPatient(q);
+     Doctor.Patient p = svc.findPatient(key);
 
     if (p != null) {
         fillMedicalRecord(svc.latestMedicalRecord(p.id));
@@ -122,7 +123,10 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     }
 
     // populate the three panels
+    currentPatient = p;
     fillPatientInfo(p);
+    
+    String patientId = p.id;
     fillMedicalRecord(svc.latestMedicalRecord(p.id));
     fillPrescription(svc.latestPrescription(p.id));
 
