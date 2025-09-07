@@ -22,8 +22,7 @@ import java.util.Locale;
 public class Doctor_appointment extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_appointment.class.getName());
-    private final Doctor svc = new Doctor("data", "D001");
-    
+    private final Doctor svc = new Doctor("assignment.Data");
     private DefaultTableModel apptModel;
     private final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/mm/yyyy");
     private final DateTimeFormatter HM  = DateTimeFormatter.ofPattern("HH:mm");
