@@ -92,16 +92,16 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
      * Creates new form Doctor_medical_records_check
      */
     public Doctor_medical_records_check(String doctorId) {
-        this.svc = new Doctor("assignment.Data", doctorId);
+        this.svc = new Doctor(Doctor.DEFAULT_BASE);
         
-        System.out.println("[DEBUG] P001 exists: " + (svc.findPatient("P001") != null));
 
         initComponents();
         setLocationRelativeTo(null);
-        btnSearch.addActionListener(e -> doSearch());
-        txtSearchPatient.addActionListener(e -> doSearch());
+        
 
         initOptionsPopup();
+        btnSearch.addActionListener(e -> doSearch());
+        txtSearchPatient.addActionListener(e -> doSearch());
     }
     private void doSearch() {
         String q = txtSearchPatient.getText().trim();
