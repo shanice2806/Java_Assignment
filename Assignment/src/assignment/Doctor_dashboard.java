@@ -35,7 +35,7 @@ public class Doctor_dashboard extends JFrame {
     private String specialization;
 
     // ===== file handler =====
-    private final File_Handling_Doctor fhd = new File_Handling_Doctor("data");
+    private final File_Handling_Doctor fhd = new File_Handling_Doctor(Doctor.DEFAULT_BASE);
     private static final String DELIM = "\\|";
 
 
