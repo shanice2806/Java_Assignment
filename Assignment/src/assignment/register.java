@@ -19,7 +19,8 @@ public class register extends javax.swing.JFrame {
      */
     public register() {
         initComponents();
-        setLocationRelativeTo(null);
+        setTitle("APU Hospital - Patient Register");
+        this.setLocationRelativeTo(null);
     }
 
     /**
@@ -389,13 +390,11 @@ public class register extends javax.swing.JFrame {
         String allergy = File_Handling.standard(tfA.getText());
         String emergencyConNum= File_Handling.standard(tfECN.getText());
 
-        //No Empty Field
         if (pid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||nationality.isEmpty()||ic.isEmpty()||dob.isEmpty()||gender.isEmpty()||insurance.isEmpty()||blood.isEmpty()||chronic.isEmpty()||address.isEmpty()||allergy.isEmpty()||emergencyConNum.isEmpty()) {
             JOptionPane.showMessageDialog(this, "All fields are required.");
             return;
         }
 
-        //Check ID's exist
         if (Admin.IDexist("user", 4, 0, uid, true)) {
             JOptionPane.showMessageDialog(this, "User ID already exists.");
             return;

@@ -21,8 +21,8 @@ public class guest_browse extends javax.swing.JFrame {
      */
     public guest_browse() {
         initComponents();
+        setTitle("APU Hospital - Guest Browse Page");
         this.setLocationRelativeTo(null); // centre your jframe
-        // Load announcements from /assignment/Data/program
     }
 
     /**
@@ -298,27 +298,27 @@ public class guest_browse extends javax.swing.JFrame {
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
 
     String choice = (String) jComboBox1.getSelectedItem();
-    if (choice == null || choice.startsWith("--")) return; // ignore placeholder
+        if (choice == null || choice.startsWith("--")) return; // ignore placeholder
 
     // Confirm before switching
     int Yes = JOptionPane.showConfirmDialog(
         this, "Searching for " + choice + " ?", "Confirm", JOptionPane.YES_NO_OPTION);
-    if (Yes != JOptionPane.YES_OPTION) return;
+            if (Yes != JOptionPane.YES_OPTION) return;
 
     javax.swing.JFrame myMain;
 
-switch (choice) {
-    case "A Doctor"   -> myMain = new Guest_hospital_services_overview();
-    case "Visitor Information" -> myMain = new Guest_visitor_information ();
-    case "HealthCare programs" -> myMain = new Guest_healthcare_programs ();
-    default -> {
-        JOptionPane.showMessageDialog(this, "Unknown option: " + choice);
-        return;
+    switch (choice) {
+        case "A Doctor"   -> myMain = new Guest_hospital_services_overview();
+        case "Visitor Information" -> myMain = new Guest_visitor_information ();
+        case "HealthCare programs" -> myMain = new Guest_healthcare_programs ();
+        default -> {
+            JOptionPane.showMessageDialog(this, "Unknown option: " + choice);
+            return;
+        }
     }
-}
 
 
-    myMain.setLocationRelativeTo(null);
+
     myMain.setVisible(true);
     this.dispose();
 

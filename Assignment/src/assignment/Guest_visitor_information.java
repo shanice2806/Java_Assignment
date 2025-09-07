@@ -20,7 +20,7 @@ public class Guest_visitor_information extends javax.swing.JFrame {
 
     public Guest_visitor_information() {
         initComponents();
-        setTitle("Visitor Information");
+        setTitle("APU Hospital - Visitor Information");
         setLocationRelativeTo(null);
         loadServicesViaHelper();
     }
@@ -112,16 +112,15 @@ private void loadServicesViaHelper() {
             "Announcements"
         };
 
-        // Read the resource: src/assignment/Data/hospital_info  ➜  /assignment/Data/hospital_info in the JAR
+        String text;
+        try ( // Read the resource: src/assignment/Data/hospital_info  ➜  /assignment/Data/hospital_info in the JAR
         // Make sure to Clean & Build so the resource is copied into the output.
-        java.io.InputStream in = getClass().getResourceAsStream("/assignment/Data/hospital_info");
-        if (in == null) {
-            throw new IllegalStateException("Could not find /assignment/Data/hospital_info. " +
-                    "Place the file under src/assignment/Data/ and Clean & Build.");
+                java.io.InputStream in = getClass().getResourceAsStream("/assignment/Data/hospital_info")) {
+            if (in == null) {
+                throw new IllegalStateException("Could not find /assignment/Data/hospital_info. " +
+                        "Place the file under src/assignment/Data/ and Clean & Build.");
+            }   text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
         }
-
-        String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
-        in.close();
 
         // Expect a single line with pipe-separated values
         String[] values = text.split("\\|", -1);

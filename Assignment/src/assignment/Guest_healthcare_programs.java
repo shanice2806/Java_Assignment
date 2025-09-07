@@ -25,13 +25,10 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
      */
     public Guest_healthcare_programs() {
         initComponents();                
-        setTitle("Healthcare Programs");
-        setLocationRelativeTo(null);
+        setTitle("APU Hospital - Healthcare Programs");
+        this.setLocationRelativeTo(null);
         loadProgramsViaHelper();   
-        // Build caches for search & description
         buildCaches();
-
-        // Wire up actions
         wireEvents();
     }
 
@@ -172,47 +169,47 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSearchActionPerformed
-private void loadProgramsViaHelper() {
-        try {
-            File_Handling.loadTable(
-                    "program",
-                    8,
-                    tblPrograms,
-                    new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
-                    new int[]{1, 3, 4, 5, 6, 7}
-            );
-            tblPrograms.setRowHeight(30);
-            tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(300);
-            tblPrograms.getColumnModel().getColumn(1).setPreferredWidth(120);
-            tblPrograms.getColumnModel().getColumn(2).setPreferredWidth(80);
-            tblPrograms.getColumnModel().getColumn(3).setPreferredWidth(180);
-            tblPrograms.getColumnModel().getColumn(4).setPreferredWidth(80);
-            tblPrograms.getColumnModel().getColumn(5).setPreferredWidth(80);
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Failed to load programs: " + ex.getMessage(),
-                    "Load error", JOptionPane.ERROR_MESSAGE);
+    private void loadProgramsViaHelper() {
+            try {
+                File_Handling.loadTable(
+                        "program",
+                        8,
+                        tblPrograms,
+                        new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
+                        new int[]{1, 3, 4, 5, 6, 7}
+                );
+                tblPrograms.setRowHeight(30);
+                tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(300);
+                tblPrograms.getColumnModel().getColumn(1).setPreferredWidth(120);
+                tblPrograms.getColumnModel().getColumn(2).setPreferredWidth(80);
+                tblPrograms.getColumnModel().getColumn(3).setPreferredWidth(180);
+                tblPrograms.getColumnModel().getColumn(4).setPreferredWidth(80);
+                tblPrograms.getColumnModel().getColumn(5).setPreferredWidth(80);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this,
+                        "Failed to load programs: " + ex.getMessage(),
+                        "Load error", JOptionPane.ERROR_MESSAGE);
+            }
         }
-    }
-private void wireEvents() {
+    private void wireEvents() {
         // search by button
-        btnSearch.addActionListener(e -> doSearch());
+            btnSearch.addActionListener(e -> doSearch());
         // refresh -> reload full table via helper & rebuild caches
-        btnRefresh.addActionListener(e -> {
-            loadProgramsViaHelper();
-            buildCaches();
-            txtDescription.setText("");
-        });
+            btnRefresh.addActionListener(e -> {
+                loadProgramsViaHelper();
+                buildCaches();
+                txtDescription.setText("");
+            });
         // click a row -> show description
-        tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
-            if (evt.getValueIsAdjusting()) return;
-            int row = tblPrograms.getSelectedRow();
-            if (row < 0) { txtDescription.setText(""); return; }
-            Object val = tblPrograms.getValueAt(row, 0); // 0 = Program Name
-            String name = val == null ? "" : val.toString();
-            txtDescription.setText(descByName.getOrDefault(name, ""));
-        });
-    }
+            tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
+                if (evt.getValueIsAdjusting()) return;
+                int row = tblPrograms.getSelectedRow();
+                if (row < 0) { txtDescription.setText(""); return; }
+                Object val = tblPrograms.getValueAt(row, 0); // 0 = Program Name
+                String name = val == null ? "" : val.toString();
+                txtDescription.setText(descByName.getOrDefault(name, ""));
+            });
+        }
 
     // ---------- Build caches from the raw program file ----------
     private void buildCaches() {

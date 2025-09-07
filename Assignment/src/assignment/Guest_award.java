@@ -17,6 +17,8 @@ public class Guest_award extends javax.swing.JFrame {
      */
     public Guest_award() {
         initComponents();
+        setTitle("APU Hospital - Award");
+        this.setLocationRelativeTo(null);
     }
 
     /**

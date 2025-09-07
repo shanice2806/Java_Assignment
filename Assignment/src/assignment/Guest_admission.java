@@ -19,8 +19,8 @@ public class Guest_admission extends javax.swing.JFrame {
      */
     public Guest_admission() {
         initComponents();
-        setTitle("Admission Guide");
-        setLocationRelativeTo(null);
+        setTitle("APU Hospital - Admission Guide");
+        this.setLocationRelativeTo(null);
         
         loadAdmissionGuide();
         

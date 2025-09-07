@@ -20,6 +20,7 @@ public class page extends javax.swing.JFrame {
      */
     public page() {
         initComponents();
+        setTitle("APU Hospital - Login Page");
         this.setLocationRelativeTo(null); // centre your jframe
     }
 
