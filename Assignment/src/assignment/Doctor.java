@@ -22,8 +22,8 @@ public class Doctor {
 
     
     public static class Appointment {
-        public final String id, patientId, doctorId, status, reason;
-        public final LocalDateTime dateTime;
+        public  String id, patientId, doctorId, status, reason;
+        public  LocalDateTime dateTime;
         public Appointment(String id, String patientId, String doctorId,
                            LocalDateTime dt, String status, String reason) {
             this.id=id; this.patientId=patientId; this.doctorId=doctorId;
@@ -32,7 +32,7 @@ public class Doctor {
     }
 
     public static class Patient {
-        public final String id, name, gender, dob, contact_no, conditions, allergy;
+        public  String id, name, gender, dob, contact_no, conditions, allergy;
         public Patient(String id, String name, String gender, String dob,
                        String contact_no, String conditions, String allergy) {
             this.id=id; this.name=name; this.gender=gender; this.dob=dob;
@@ -64,6 +64,12 @@ public class Doctor {
         public final String itemId, name; public final int stock;
         public Inventory(String itemId, String name, int stock){ this.itemId=itemId; this.name=name; this.stock=stock; }
     }
+    private static int indexOfIgnoreCase(String[] cols, String key) {
+    for (int i = 0; i < cols.length; i++) {
+        if (cols[i] != null && cols[i].trim().equalsIgnoreCase(key)) return i;
+    }
+    return -1;
+}
 
     /* ---------- fields ---------- */
     private final File_Handling_Doctor store;
@@ -74,6 +80,8 @@ public class Doctor {
     private final List<MedicalRecord> records = new ArrayList<>();
     private final List<Prescription> prescriptions = new ArrayList<>();
     private final Map<String,String> itemNameById = new HashMap<>(); // supplies map
+    
+
 
     /* ---------- ctor ---------- */
     public Doctor(String baseFolder, String doctorId) {
@@ -220,6 +228,60 @@ public class Doctor {
         }
         return null;
     }
+    public void updatePatient(Patient p) {
+    if (p == null || p.id == null || p.id.isEmpty()) return;
+
+    // update in-memory cache
+    patients.put(p.id, p);
+
+    // write back to disk
+    savePatientToFile(p);
+}
+    private void savePatientToFile(Patient p) {
+    try {
+        java.util.List<String> lines = store.readFile(FN_PATIENT);
+        if (lines == null || lines.isEmpty()) return;
+
+        String header = lines.get(0);
+        String[] cols = header.split("\\|", -1);
+
+        int iId   = idxOf(cols, "patientID", "PatientID");
+        int iName = idxOf(cols, "fullName", "name");
+        int iDob  = idxOf(cols, "DOB", "dob");
+        int iGen  = idxOf(cols, "gender");
+        int iTel  = idxOf(cols, "contact_no", "contact", "phone");
+        int iCond = idxOf(cols, "chronicConditions", "conditions");
+        int iAlg  = idxOf(cols, "allergies", "allergy");
+
+        for (int i = 1; i < lines.size(); i++) {
+            String[] a = lines.get(i).split("\\|", -1);
+            if (iId < 0 || a.length <= iId) continue;
+            if (!p.id.equalsIgnoreCase(a[iId])) continue;
+
+            if (iName >= 0 && iName < a.length) a[iName] = nz(p.name);
+            if (iDob  >= 0 && iDob  < a.length) a[iDob]  = nz(p.dob);
+            if (iGen  >= 0 && iGen  < a.length) a[iGen]  = nz(p.gender);
+            if (iTel  >= 0 && iTel  < a.length) a[iTel]  = nz(p.contact_no);
+            if (iCond >= 0 && iCond < a.length) a[iCond] = nz(p.conditions);
+            if (iAlg  >= 0 && iAlg  < a.length) a[iAlg]  = nz(p.allergy);
+
+            lines.set(i, String.join("|", a));
+            break;
+        }
+        store.writeFile(FN_PATIENT, lines);
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
+}
+    private static int idxOf(String[] cols, String... names) {
+    for (int i = 0; i < cols.length; i++) {
+        String c = cols[i] == null ? "" : cols[i].trim();
+        for (String n : names) if (c.equalsIgnoreCase(n)) return i;
+    }
+    return -1;
+}
+
+
 
     public MedicalRecord latestMedicalRecord(String patientId) {
         return records.stream()
@@ -265,6 +327,31 @@ public class Doctor {
         // rows
         for (Prescription r : prescriptions) lines.add(rxToLine(r));
         store.writeFile("prescription.txt", lines);
+    }
+    private void saveAppointmentStatusToFile(String apptId, String newStatus) {
+    try {
+        java.util.List<String> lines = store.readFile(FN_APPOINTMENT);
+        if (lines == null || lines.isEmpty()) return;
+
+        String header = lines.get(0);
+        String[] cols = header.split("\\|", -1);
+        int idxId     = indexOfIgnoreCase(cols, "AppointmentID");
+        int idxStatus = indexOfIgnoreCase(cols, "Status");
+        if (idxId < 0 || idxStatus < 0) return;
+
+        for (int i = 1; i < lines.size(); i++) {
+            String[] a = lines.get(i).split("\\|", -1);
+            if (a.length <= Math.max(idxId, idxStatus)) continue;
+            if (apptId.equals(a[idxId])) {
+                a[idxStatus] = newStatus;
+                lines.set(i, String.join("|", a));
+                break;
+            }
+        }
+        store.writeFile(FN_APPOINTMENT, lines);
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
     }
 
     private String rxToLine(Prescription r) {
@@ -319,6 +406,7 @@ public class Doctor {
                 break;
             }
         }
+        if (changed) saveAppointmentStatusToFile(apptId, newStatus);
     }
 }
 
