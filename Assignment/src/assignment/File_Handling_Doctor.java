@@ -7,11 +7,17 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+
 
 /**
  *
  * @author Amirul
  */
+
+
 public class File_Handling_Doctor {
     private final String baseFolder;
     
@@ -47,5 +53,44 @@ public class File_Handling_Doctor {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+    public List<Map<String, String>> readFileAsTable(String fileName, String delimiterRegex) {
+        List<String> lines = readFile(fileName);
+        List<Map<String, String>> rows = new ArrayList<>();
+        if (lines.isEmpty()) return rows;
+
+        String[] cols = lines.get(0).split(delimiterRegex, -1); // header
+        for (int i = 1; i < lines.size(); i++) {
+            String line = lines.get(i);
+            if (line == null || line.isBlank()) continue;
+            String[] vals = line.split(delimiterRegex, -1);
+            Map<String, String> row = new LinkedHashMap<>();
+            for (int j = 0; j < cols.length && j < vals.length; j++) {
+                row.put(cols[j].trim(), vals[j].trim());
+            }
+            rows.add(row);
+        }
+        return rows;
+    }
+    public String getPatientName(String patientId) {
+        List<Map<String,String>> patients =
+            readFileAsTable("patient.txt", "\\|");
+        for (Map<String,String> p : patients) {
+            if (patientId.equalsIgnoreCase(p.getOrDefault("patientID",""))) {
+                return p.getOrDefault("fullName", patientId);
+            }
+        }
+        return patientId;
+    }
+
+    public String getMedicineName(String itemId) {
+        List<Map<String,String>> supplies =
+            readFileAsTable("supplies.txt", "\\|");
+        for (Map<String,String> s : supplies) {
+            if (itemId.equalsIgnoreCase(s.getOrDefault("itemID",""))) {
+                return s.getOrDefault("name", itemId);
+            }
+        }
+        return itemId;
     }
 }
