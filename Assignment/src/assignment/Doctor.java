@@ -12,12 +12,12 @@ import java.util.stream.Collectors;
 public class Doctor {
 
     private static final String DELIM = "\\|";
-    private static final String FN_PATIENT        = "patient.txt";
-    private static final String FN_APPOINTMENT    = "appointments.txt";
-    private static final String FN_MEDICAL_RECORD = "medical_records.txt";
-    private static final String FN_PRESCRIPTION   = "prescription.txt";
-    private static final String FN_SUPPLIES       = "supplies.txt";
-    private static final String FN_INVENTORY      = "inventory/inventory.txt";
+    private static final String FN_PATIENT        = "patient";
+    private static final String FN_APPOINTMENT    = "appointments";
+    private static final String FN_MEDICAL_RECORD = "medical_records";
+    private static final String FN_PRESCRIPTION   = "prescription";
+    private static final String FN_SUPPLIES       = "supplies";
+    private static final String FN_INVENTORY      = "inventory";
 
 
     /* ---------- DTOs ---------- */
@@ -310,25 +310,10 @@ public class Doctor {
         }
         return LocalDate.MIN;
     }
-    public String getBaseFolder() { return baseFolder; }
-    public int debugPatientCount() { return patients.size(); }
-    public Set<String> debugPatientIds() { return patients.keySet(); }
-
-
-    public void debugProbePatientsFile() {
-    try {
-        java.nio.file.Path p = java.nio.file.Paths.get(store.getBaseFolder(), FN_PATIENT);
-        System.out.println("[DEBUG] patients file: " + p.toAbsolutePath());
-        java.util.List<String> lines = java.nio.file.Files.exists(p)
-                ? java.nio.file.Files.readAllLines(p) : java.util.List.of();
-        System.out.println("[DEBUG] exists=" + java.nio.file.Files.exists(p) + ", lines=" + lines.size());
-        if (!lines.isEmpty()) System.out.println("[DEBUG] header=" + lines.get(0));
-    } catch (Exception ex) {
-        ex.printStackTrace();
-    }
+    
 }
 
 
     
-}
+
 
