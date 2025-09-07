@@ -45,8 +45,11 @@
               <Color blue="df" green="d0" red="c2" type="rgb"/>
             </Property>
             <Property name="toolTipText" type="java.lang.String" value=""/>
+            <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[900, 800]"/>
+            </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[700, 800]"/>
+              <Dimension value="[900, 800]"/>
             </Property>
           </Properties>
 
@@ -479,7 +482,11 @@
                       <Font name="Times New Roman" size="12" style="1"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="For 5 decades, APUHospital Kuala Lumpur (APUHKL) has remained the heartbeat of Kuala Lumpur, steadfastly dedicated to delivering&#xa; exceptional care and accessible cutting-edge technology to patients from all walks of life. Our journey began in 1990, with just 60 beds &#xa;and a team of 15 medical specialists. Fast forward to the present day, we stand as a healthcare icon, licensed for 500 beds and home to &#xa;over 200 consultants, each specialising in diverse medical and surgical disciplines. At APU Hospital Kuala Lumpur, we are unwavering in &#xa;our commitment to provide quality healthcare services while fostering clinical research and trials. We take pride in championing clinical &#xa;excellence, service quality, and operational efficiency. Our pursuit of excellence has earned us accreditations from the Malaysian Society&#xa;for Quality in Health (MSQH) and the Joint Commission International (JCI). Additionally, we are honoured to hold certification as a Baby&#xa;Friendly Hospital and a preferred hospital in Malaysia by the World Health Organization (WHO).  As we celebrate our 35th anniversary, &#xa;APU Hospital Kuala Lumpur reaffirms its role as a pillar of the city, offering world-class healthcare services, innovative treatments,&#xa; and a legacy of excellence."/>
+                    <Property name="text" type="java.lang.String" value="For 5 decades, APU Hospital Kuala Lumpur (APUHKL) has remained the heartbeat of Kuala Lumpur, steadfastly dedicated to delivering&#xa;exceptional care and accessible cutting-edge technology to patients from all walks of life. Our journey began in 1990, with just 60 beds &#xa;and a team of 15 medical specialists. Fast forward to the present day, we stand as a healthcare icon, licensed for 500 beds and home to &#xa;over 200 consultants, each specialising in diverse medical and surgical disciplines. At APU Hospital Kuala Lumpur, we are unwavering in &#xa;our commitment to provide quality healthcare services while fostering clinical research and trials. We take pride in championing clinical &#xa;excellence, service quality, and operational efficiency. Our pursuit of excellence has earned us accreditations from the Malaysian Society&#xa;for Quality in Health (MSQH) and the Joint Commission International (JCI). Additionally, we are honoured to hold certification as a Baby&#xa;Friendly Hospital and a preferred hospital in Malaysia by the World Health Organization (WHO).  As we celebrate our 35th anniversary, &#xa;APU Hospital Kuala Lumpur reaffirms its role as a pillar of the city, offering world-class healthcare services, innovative treatments,&#xa; and a legacy of excellence."/>
+                    <Property name="disabledTextColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="0" green="0" red="0" type="rgb"/>
+                    </Property>
+                    <Property name="enabled" type="boolean" value="false"/>
                   </Properties>
                 </Component>
               </SubComponents>

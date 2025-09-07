@@ -79,7 +79,8 @@ public class guest_browse extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setToolTipText("");
-        jPanel1.setPreferredSize(new java.awt.Dimension(700, 800));
+        jPanel1.setMinimumSize(new java.awt.Dimension(900, 800));
+        jPanel1.setPreferredSize(new java.awt.Dimension(900, 800));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton1.setBackground(new java.awt.Color(146, 173, 203));
@@ -245,7 +246,9 @@ public class guest_browse extends javax.swing.JFrame {
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jTextArea1.setRows(5);
-        jTextArea1.setText("For 5 decades, APUHospital Kuala Lumpur (APUHKL) has remained the heartbeat of Kuala Lumpur, steadfastly dedicated to delivering\n exceptional care and accessible cutting-edge technology to patients from all walks of life. Our journey began in 1990, with just 60 beds \nand a team of 15 medical specialists. Fast forward to the present day, we stand as a healthcare icon, licensed for 500 beds and home to \nover 200 consultants, each specialising in diverse medical and surgical disciplines. At APU Hospital Kuala Lumpur, we are unwavering in \nour commitment to provide quality healthcare services while fostering clinical research and trials. We take pride in championing clinical \nexcellence, service quality, and operational efficiency. Our pursuit of excellence has earned us accreditations from the Malaysian Society\nfor Quality in Health (MSQH) and the Joint Commission International (JCI). Additionally, we are honoured to hold certification as a Baby\nFriendly Hospital and a preferred hospital in Malaysia by the World Health Organization (WHO).  As we celebrate our 35th anniversary, \nAPU Hospital Kuala Lumpur reaffirms its role as a pillar of the city, offering world-class healthcare services, innovative treatments,\n and a legacy of excellence.");
+        jTextArea1.setText("For 5 decades, APU Hospital Kuala Lumpur (APUHKL) has remained the heartbeat of Kuala Lumpur, steadfastly dedicated to delivering\nexceptional care and accessible cutting-edge technology to patients from all walks of life. Our journey began in 1990, with just 60 beds \nand a team of 15 medical specialists. Fast forward to the present day, we stand as a healthcare icon, licensed for 500 beds and home to \nover 200 consultants, each specialising in diverse medical and surgical disciplines. At APU Hospital Kuala Lumpur, we are unwavering in \nour commitment to provide quality healthcare services while fostering clinical research and trials. We take pride in championing clinical \nexcellence, service quality, and operational efficiency. Our pursuit of excellence has earned us accreditations from the Malaysian Society\nfor Quality in Health (MSQH) and the Joint Commission International (JCI). Additionally, we are honoured to hold certification as a Baby\nFriendly Hospital and a preferred hospital in Malaysia by the World Health Organization (WHO).  As we celebrate our 35th anniversary, \nAPU Hospital Kuala Lumpur reaffirms its role as a pillar of the city, offering world-class healthcare services, innovative treatments,\n and a legacy of excellence.");
+        jTextArea1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        jTextArea1.setEnabled(false);
         jScrollPane2.setViewportView(jTextArea1);
 
         jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 380, 790, 160));
