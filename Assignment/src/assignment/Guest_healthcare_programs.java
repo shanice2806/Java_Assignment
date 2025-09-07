@@ -4,12 +4,16 @@
  */
 package assignment;
 
+import java.awt.GridLayout;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -29,7 +33,6 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         loadProgramsViaHelper();   
         buildCaches();
-        wireEvents();
     }
 
     /**
@@ -48,10 +51,10 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         btnSearch = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPrograms = new javax.swing.JTable();
-        btnRefresh = new javax.swing.JButton();
         txtDescription = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jButton3 = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -86,29 +89,9 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         jPanel1.add(btnSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 188, 140, -1));
 
         tblPrograms.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
-        tblPrograms.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4", "Title 5", "Title 6"
-            }
-        ));
         jScrollPane1.setViewportView(tblPrograms);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 840, 170));
-
-        btnRefresh.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
-        btnRefresh.setText("Refresh");
-        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnRefreshActionPerformed(evt);
-            }
-        });
-        jPanel1.add(btnRefresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(755, 477, -1, -1));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 840, 230));
 
         txtDescription.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtDescription.addActionListener(new java.awt.event.ActionListener() {
@@ -131,6 +114,15 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
             }
         });
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, -1, -1));
+
+        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        jButton1.setText("Register");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(755, 476, -1, -1));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download (1) (1).jpg"))); // NOI18N
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 600));
@@ -162,54 +154,96 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
-    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnRefreshActionPerformed
-
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    int row = tblPrograms.getSelectedRow();
+    if (row < 0) {
+        JOptionPane.showMessageDialog(this, "Please select a program first.");
+        return;
+    }
+
+    // Get program details from the selected row
+    String progId   = File_Handling.standard(tblPrograms.getValueAt(row, 0).toString());
+    String progName = File_Handling.standard(tblPrograms.getValueAt(row, 1).toString());
+
+    // Build input fields for guest info
+    JTextField tfName    = new JTextField();
+    JTextField tfContact = new JTextField();
+    JTextField tfEmail   = new JTextField();
+    JTextField tfic   = new JTextField();
+    
+
+    JPanel panel = new JPanel(new GridLayout(0, 1, 6, 6 ));
+    panel.add(new JLabel("Guest Name:"));
+    panel.add(tfName);
+    panel.add(new JLabel("Contact Number:"));
+    panel.add(tfContact);
+    panel.add(new JLabel("Email :"));
+    panel.add(tfEmail);
+    panel.add(new JLabel("IC number:"));
+    panel.add(tfic);
+    
+    // Show dialog
+    int result = JOptionPane.showConfirmDialog(
+            this, panel, "Guest Registration",
+            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+    if (result != JOptionPane.OK_OPTION) return;
+
+    // Read and sanitize values
+    String guest   = File_Handling.standard(tfName.getText());
+    String contact = File_Handling.standard(tfContact.getText());
+    String email   = File_Handling.standard(tfEmail.getText());
+
+    if (guest.isEmpty() || contact.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Name and Contact are required.");
+        return;
+    }
+
+    // Save record with File_Handling.append
+    try {
+        File_Handling.append("Guest",
+                new String[]{ progId, progName, guest, contact, email});
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Failed to save registration: " + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    JOptionPane.showMessageDialog(this,
+            "Guest registered successfully!\n\nProgram: " + progName +
+            "\nGuest: " + guest + "\nContact: " + contact,
+            "Success", JOptionPane.INFORMATION_MESSAGE);
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
     private void loadProgramsViaHelper() {
             try {
                 File_Handling.loadTable(
                         "program",
                         8,
                         tblPrograms,
-                        new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
-                        new int[]{1, 3, 4, 5, 6, 7}
+                        new String[]{"Program ID","Program Name","Date","Time","Venue","Capacity","Registered"},
+                        new int[]{0 ,1, 3, 4, 5, 6 , 7}
                 );
                 tblPrograms.setRowHeight(30);
-                tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(300);
-                tblPrograms.getColumnModel().getColumn(1).setPreferredWidth(120);
-                tblPrograms.getColumnModel().getColumn(2).setPreferredWidth(80);
-                tblPrograms.getColumnModel().getColumn(3).setPreferredWidth(180);
-                tblPrograms.getColumnModel().getColumn(4).setPreferredWidth(80);
-                tblPrograms.getColumnModel().getColumn(5).setPreferredWidth(80);
+                tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(80);
+                tblPrograms.getColumnModel().getColumn(1).setPreferredWidth(300);
+                tblPrograms.getColumnModel().getColumn(2).setPreferredWidth(110);
+                tblPrograms.getColumnModel().getColumn(3).setPreferredWidth(70);
+                tblPrograms.getColumnModel().getColumn(4).setPreferredWidth(180);
+                tblPrograms.getColumnModel().getColumn(5).setPreferredWidth(50);
+                tblPrograms.getColumnModel().getColumn(6).setPreferredWidth(50);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this,
                         "Failed to load programs: " + ex.getMessage(),
                         "Load error", JOptionPane.ERROR_MESSAGE);
             }
         }
-    private void wireEvents() {
-        // search by button
-            btnSearch.addActionListener(e -> doSearch());
-        // refresh -> reload full table via helper & rebuild caches
-            btnRefresh.addActionListener(e -> {
-                loadProgramsViaHelper();
-                buildCaches();
-                txtDescription.setText("");
-            });
-        // click a row -> show description
-            tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
-                if (evt.getValueIsAdjusting()) return;
-                int row = tblPrograms.getSelectedRow();
-                if (row < 0) { txtDescription.setText(""); return; }
-                Object val = tblPrograms.getValueAt(row, 0); // 0 = Program Name
-                String name = val == null ? "" : val.toString();
-                txtDescription.setText(descByName.getOrDefault(name, ""));
-            });
-        }
+
 
     // ---------- Build caches from the raw program file ----------
     private void buildCaches() {
@@ -220,37 +254,47 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
             allRows.add(r);
             // Map Program Name -> Description
             if (r.length >= 3) {
-                descByName.put(r[1], r[2] == null ? "" : r[2].trim());
+                descByName.put(r[0], r[2] == null ? "" : r[2].trim());
             }
         }
     }
 
     // ---------- Execute a filtered search and replace the table model ----------
-    private void doSearch() {
-        String q = txtSearch.getText().trim().toLowerCase();
+private void doSearch() {
+    String q = txtSearch.getText().trim().toLowerCase();
 
-        // fresh model with our visible columns
-        DefaultTableModel model = new DefaultTableModel(
-            new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"}, 0
-        ) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-            @Override public Class<?> getColumnClass(int columnIndex) {
-                return (columnIndex >= 4) ? Integer.class : String.class;
-            }
-        };
-
-        for (String[] r : allRows) {
-            // r = [ID, Name, Desc, Date, Time, Venue, Capacity, Registered]
-            String hay = String.join(" ", r).toLowerCase();
-            if (q.isEmpty() || hay.contains(q)) {
-                int capacity = safeInt(r, 6);
-                int registered = safeInt(r, 7);
-                model.addRow(new Object[]{ r[1], r[3], r[4], r[5], capacity, registered });
-            }
+    DefaultTableModel model = new DefaultTableModel(
+        new String[]{"Program ID","Program Name","Date","Time","Venue","Capacity","Registered"}, 0
+    ) {
+        @Override public boolean isCellEditable(int r, int c) { return false; }
+        @Override public Class<?> getColumnClass(int columnIndex) {
+            // columns 5 and 6 (0-based) are Capacity and Registered
+            return (columnIndex >= 5) ? Integer.class : String.class;
         }
-        tblPrograms.setModel(model);
-        txtDescription.setText("");
+    };
+
+    for (String[] r : allRows) {
+        String hay = String.join(" ", r).toLowerCase();
+        if (q.isEmpty() || hay.contains(q)) {
+            int capacity   = safeInt(r, 6);
+            int registered = safeInt(r, 7);
+            model.addRow(new Object[]{
+                r[0],      // ID
+                r[1],      // Name
+                r[3],      // Date
+                r[4],      // Time
+                r[5],      // Venue
+                capacity,  // Capacity
+                registered // Registered
+            });
+        }
     }
+
+    tblPrograms.setModel(model);
+    txtDescription.setText("");
+
+}
+
 
     // ---------- Read the raw program file from resources ----------
     private java.util.List<String[]> readProgramFile(String resourcePath) {
@@ -273,6 +317,9 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         private int safeInt(String[] arr, int idx) {
         try { return Integer.parseInt(arr[idx].trim()); } catch (Exception e) { return 0; }
         }
+        
+    
+
     /**
      * @param args the command line arguments
      */
@@ -283,8 +330,8 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
