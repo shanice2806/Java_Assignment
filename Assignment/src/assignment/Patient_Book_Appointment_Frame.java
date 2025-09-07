@@ -13,13 +13,13 @@ import java.util.HashMap;
  * @author Feliciaa
  */
 public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
-    private String patientID;
-
+        private String patientID;
+   
     
         public Patient_Book_Appointment_Frame(String patientID) {
-        initComponents();
-        this.patientID = patientID;
-    }
+            this.patientID = patientID;
+            initComponents();
+        }
 
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Book_Appointment_Frame.class.getName());
@@ -43,9 +43,7 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
     /**
      * Creates new form Patient_Book_Appointment_Frame
      */
-    public Patient_Book_Appointment_Frame() {
-        initComponents();
-    }
+  
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -357,7 +355,8 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Please select a slot to book.", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
-
+        
+        String patientID = this.patientID;
         String doctor = P_AvailableSlots_Table.getValueAt(selectedRow, 0).toString();
         String specialty = P_AvailableSlots_Table.getValueAt(selectedRow, 1).toString();
         String date = P_AvailableSlots_Table.getValueAt(selectedRow, 2).toString();
@@ -383,8 +382,6 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
             return;
         }
 
-        String patientID = this.patientID;
-
         Patient_Booking_Popup_Frame popup = new Patient_Booking_Popup_Frame(
             patientID, slotID, doctor, specialty, date, time, room
         );
@@ -395,27 +392,7 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Patient_Book_Appointment_Frame().setVisible(true));
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable P_AvailableSlots_Table;

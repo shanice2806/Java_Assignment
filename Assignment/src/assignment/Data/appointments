@@ -22,8 +22,4 @@ A021|P007|S024|John Smith|2025-09-27|10:00|Confirmed|Allergy follow-up|2025-09-2
 A022|P008|S012|Jackson Wang|2025-08-27|14:00|Confirmed|Gout treatment review|2025-08-22 13:40
 A023|P008|S034|Jackson Wang|2025-09-23|09:00|Pending|Joint pain assessment|2025-09-04 13:05
 A024|P008|S036|Jackson Wang|2025-09-27|15:00|Confirmed|Uric acid level check|2025-09-25 08:30
-A025|null|S051|John Smith|2025-10-02|09:00|Confirmed|try|2025-09-07 18:44
-A026|null|S052|John Smith|2025-10-02|10:30|Confirmed|try02|2025-09-07 18:47
-A027|null|S053|John Smith|2025-10-03|13:00|Confirmed|debug|2025-09-07 19:08
-A028|P001|S054|John Smith|2025-10-03|15:00|Confirmed|debug2|2025-09-07 19:12
-A029|P001|S055|John Smith|2025-10-04|09:00|Confirmed|debug 3|2025-09-07 19:32
+

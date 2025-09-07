@@ -4,12 +4,14 @@
  */
 package assignment;
 
-import assignment.File_Handling;
 /**
  *
  * @author Feliciaa
  */
 public class Patient_Bill_Detail_Frame extends javax.swing.JFrame {
+    
+    private String patientID;
+    private String billID;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Bill_Detail_Frame.class.getName());
  
@@ -23,38 +25,67 @@ public class Patient_Bill_Detail_Frame extends javax.swing.JFrame {
         P_Method_Label.setVisible(false);
         P_ViewReceipt_Button.setVisible(false);
         P_PayBill_Button.setVisible(false);
+        this.patientID = patientID;
+        this.billID = billID;
         loadBillDetails(patientID, billID);
     }
-            private void loadBillDetails(String patientID, String billID) {
-            String[][] bills = File_Handling.read("billing.txt", 13);
+        private void loadBillDetails(String patientID, String billID) {
+        // Read billing data
+        String[][] bills = File_Handling.read("billing", 13);
+        boolean found = false;
+
+        if (bills != null) {
             for (String[] row : bills) {
-                if (row != null && row[0].equals(billID) && row[1].equals(patientID)) {
+                if (row == null) continue;
+
+                String rowBillID = row[0];
+                String rowPatientID = row[1];
+
+                if (billID.equals(rowBillID) && patientID.equals(rowPatientID)) {
+                    found = true;
+
+                    // Set basic info
                     P_BillId_Label.setText(row[0]);
-                    P_Doctor_Label.setText(row[10]);
-                    P_IssueDate_Label.setText(row[5]);
-                    P_DueDate_Label.setText(row[6]);
                     P_Service_Label.setText(row[2]);
-                    P_Description_Label.setText(row[11]);
-                    P_Insurance_Label.setText(row[9]);
                     P_Amount_Label.setText("RM " + row[3]);
                     P_Status_Label.setText(row[4]);
+                    P_IssueDate_Label.setText(row[5]);
+                    P_DueDate_Label.setText(row[6]);
+                    P_Insurance_Label.setText(row[9]);
+                    P_Doctor_Label.setText(row[10]);
+                    P_Description_Label.setText(row[11]);
 
-                    if (row[4].equalsIgnoreCase("Paid")) {
-                        P_Method_Label.setText(row[8]);
+                    // Payment status handling
+                    String status = row[4];
+                    if ("Paid".equalsIgnoreCase(status)) {
+                        P_Method_Label.setText(row[8]); // payment method
                         P_Method_Label.setVisible(true);
                         P_ViewReceipt_Button.setVisible(true);
                         P_PayBill_Button.setVisible(false);
+                        P_Cancel_Button.setVisible(true);
                         P_Message_Label.setText("Payment received. Thank you!");
+                        P_Message_Label.setForeground(new java.awt.Color(0, 128, 0)); // green
                     } else {
                         P_Method_Label.setVisible(false);
                         P_ViewReceipt_Button.setVisible(false);
                         P_PayBill_Button.setVisible(true);
+                        P_Cancel_Button.setVisible(true);
                         P_Message_Label.setText("Please settle your bill as soon as possible.");
+                        P_Message_Label.setForeground(new java.awt.Color(255, 0, 0)); // red
                     }
-                    break;
+
+                    break; // stop after finding the correct bill
                 }
             }
         }
+
+        if (!found) {
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Bill not found for patient ID: " + patientID + " and bill ID: " + billID,
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -381,8 +412,8 @@ public class Patient_Bill_Detail_Frame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void P_Cancel_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Cancel_ButtonActionPerformed
-         dispose(); // closes the frame
-        // TODO add your handling code here:
+        dispose(); // close this frame
+// TODO add your handling code here:
     }//GEN-LAST:event_P_Cancel_ButtonActionPerformed
 
     private void P_PayBill_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_PayBill_ButtonActionPerformed
@@ -392,7 +423,8 @@ public class Patient_Bill_Detail_Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_P_PayBill_ButtonActionPerformed
 
     private void P_ViewReceipt_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_ViewReceipt_ButtonActionPerformed
-        // TODO add your handling code here:
+         new Patient_Receipt_Frame(patientID, billID).setVisible(true);
+// TODO add your handling code here:
     }//GEN-LAST:event_P_ViewReceipt_ButtonActionPerformed
 
     /**
@@ -417,6 +449,8 @@ public class Patient_Bill_Detail_Frame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
+        String patientID = "P006"; // from login
+        String billID = "B006";    // from selection
         java.awt.EventQueue.invokeLater(() -> new Patient_Bill_Detail_Frame(patientID, billID).setVisible(true));
     }
 

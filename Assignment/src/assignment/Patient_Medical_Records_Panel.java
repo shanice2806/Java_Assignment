@@ -48,7 +48,7 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
     /**
      * Creates new form Patient_Medical_Records_Panel
      */
-    public Patient_Medical_Records_Panel() {
+    public Patient_Medical_Records_Panel(Patient patient) {
         initComponents();
         String[] columns = { "Record ID", "Date", "Diagnosis", "Follow-up Required", "Record Status" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);

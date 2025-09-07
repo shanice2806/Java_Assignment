@@ -14,13 +14,16 @@ public class File_Handling_Patient {
     public static String lookupPatientID(String userID) {
         String[][] patients = File_Handling.read("patient", 16); // 16 columns
         for (String[] row : patients) {
-            if (row != null && row.length >= 2 && row[1].equals(userID)) {
-                return row[0]; // patientID
+            if (row != null && row.length >= 2) {
+                String fileUserId = row[1].trim();
+                if (fileUserId.equalsIgnoreCase(userID.trim())) {
+                    return row[0].trim(); // patientID
+                }
             }
         }
         return "UNKNOWN";
     }
-    
+
     //-------------Get Patient Details-----------------------
     public static String[] getPatientDetails(String patientID) {
         String[][] patients = File_Handling.read("patients", 16);

@@ -11,26 +11,14 @@ package assignment;
  */
 public class Patient {
     
-    private final String patientID;
-    private String name;
-    private String email;
+    private String patientID;
 
-    public Patient(String patientID, String name, String email) {
+    public Patient(String patientID) {
         this.patientID = patientID;
-        this.name = name;
-        this.email = email;
     }
 
     public String getPatientID() {
         return patientID;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
     }
 
     public void viewMedicalRecords() {

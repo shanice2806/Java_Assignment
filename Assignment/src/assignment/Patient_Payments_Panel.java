@@ -16,14 +16,17 @@ import javax.swing.table.DefaultTableModel;
  */
 public class Patient_Payments_Panel extends javax.swing.JPanel {
     
+    private Patient patient;
+    
     private String patientID;
     /**
      * Creates new form Patient_Payments_Panel
-     * @param patientID
      */
-    public Patient_Payments_Panel(String patientID) {
-        this.patientID = patientID;
+    public Patient_Payments_Panel(Patient patient) {
+        this.patient = patient;
+        this.patientID = patient.getPatientID();
         initComponents();
+    
         loadBillingData();
         
         P_BillInfo_Table.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -36,15 +39,11 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
             }
         });
     }
-
-    Patient_Payments_Panel() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
     private void loadBillingData() {
         DefaultTableModel model = (DefaultTableModel) P_BillInfo_Table.getModel();
         model.setRowCount(0);
 
-        String[][] bills = File_Handling.read("billing.txt", 13); // 13 columns per row
+        String[][] bills = File_Handling.read("billing", 13); // 13 columns per row
 
         for (String[] row : bills) {
             if (row != null && row[1].equals(patientID)) {
@@ -92,6 +91,7 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         P_BillInfo_Table = new javax.swing.JTable();
         P_PayBill_Button = new javax.swing.JButton();
+        P_ViewPayRecord_Button = new javax.swing.JButton();
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -132,6 +132,14 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
         P_PayBill_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_PayBill_Button.setText("Pay Bill");
 
+        P_ViewPayRecord_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_ViewPayRecord_Button.setText("View Payment Record");
+        P_ViewPayRecord_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_ViewPayRecord_ButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -146,6 +154,8 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(317, 317, 317))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(P_ViewPayRecord_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(P_PayBill_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(66, 66, 66))))
         );
@@ -157,7 +167,9 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(P_PayBill_Button)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(P_PayBill_Button)
+                    .addComponent(P_ViewPayRecord_Button))
                 .addContainerGap(99, Short.MAX_VALUE))
         );
 
@@ -173,10 +185,15 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void P_ViewPayRecord_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_ViewPayRecord_ButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_P_ViewPayRecord_ButtonActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable P_BillInfo_Table;
     private javax.swing.JButton P_PayBill_Button;
+    private javax.swing.JButton P_ViewPayRecord_Button;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
