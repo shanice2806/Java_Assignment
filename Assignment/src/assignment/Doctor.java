@@ -3,263 +3,332 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package assignment;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- *
- * @author SHANICEWONG
- */
 public class Doctor {
-    public String getDoctorId() {
-        return doctorId;
-    }
-    public static class Appointment {
-        public String id, patientId, status, reason;
-        public LocalDateTime dateTime;
-        public Appointment(String id, String patientId, LocalDateTime dt, String status, String reason) {
-            this.id = id; this.patientId = patientId; this.dateTime = dt; this.status = status; this.reason = reason;
-        }    
-    }
-    public static class Patient {
-         public String id;
-        public String name;
-        public String dob;
-        public String gender;
-        public String contact_no;
-        public String conditions;
-        public String allergy;
-        
-    
-        
-        public Patient(String id, String name) { this.id = id; this.name = name; }
-    }
-    public static class MedicalRecord {
-    public String recordId;
-    public String patientId;
-    public String date;
-    public String diagnosis;
-    public String doctorNote;
-    public String doctorId;
-    public String treatmentPlan;
-    public String followUpRequired;
-    public String prescriptionId;
-    public String labTestRequired;
-    public String referralNeeded;
-    public String recordStatus;
 
-    public MedicalRecord(String patientId) {this.patientId = patientId;}
+    private static final String DELIM = "\\|";
+    private static final String FN_PATIENT        = "patient.txt";
+    private static final String FN_APPOINTMENT    = "appointments.txt";
+    private static final String FN_MEDICAL_RECORD = "medical_records.txt";
+    private static final String FN_PRESCRIPTION   = "prescription.txt";
+    private static final String FN_SUPPLIES       = "supplies.txt";
+    private static final String FN_INVENTORY      = "inventory/inventory.txt";
+
+
+    /* ---------- DTOs ---------- */
+    public static class Appointment {
+        public final String id, patientId, doctorId, status, reason;
+        public final LocalDateTime dateTime;
+        public Appointment(String id, String patientId, String doctorId,
+                           LocalDateTime dt, String status, String reason) {
+            this.id=id; this.patientId=patientId; this.doctorId=doctorId;
+            this.dateTime=dt; this.status=status; this.reason=reason;
+        }
+    }
+
+    public static class Patient {
+        public final String id, name, gender, dob, contact_no, conditions, allergy;
+        public Patient(String id, String name, String gender, String dob,
+                       String contact_no, String conditions, String allergy) {
+            this.id=id; this.name=name; this.gender=gender; this.dob=dob;
+            this.contact_no=contact_no; this.conditions=conditions; this.allergy=allergy;
+        }
+    }
+
+    public static class MedicalRecord {
+        public final String recordId, patientId, diagnosis, doctorNote, doctorId,
+                treatmentPlan, followUpRequired, labTestRequired, referralNeeded, recordStatus;
+        public final LocalDate date;
+        public MedicalRecord(String recordId, String patientId, LocalDate date,
+                             String diagnosis, String doctorNote, String doctorId,
+                             String treatmentPlan, String followUpRequired,
+                             String labTestRequired, String referralNeeded, String recordStatus) {
+            this.recordId=recordId; this.patientId=patientId; this.date=date;
+            this.diagnosis=diagnosis; this.doctorNote=doctorNote; this.doctorId=doctorId;
+            this.treatmentPlan=treatmentPlan; this.followUpRequired=followUpRequired;
+            this.labTestRequired=labTestRequired; this.referralNeeded=referralNeeded; this.recordStatus=recordStatus;
+        }
     }
 
     public static class Prescription {
-    public String patientId;
-    public String medicine;
-    public String preId;
-    public String doctorId;
-    public String preDate;
-    public String startDate;
-    public String endDate;
-    public String dosage;
-    public String frequency;
-    public String quantity;
-    public String instructions;
-    public String dispenseStatus;
-    public String therapyStatus;
-
-    public Prescription(String patientId) {
-        this.patientId = patientId;
+        public String preId, itemId, patientId, doctorId, preDate, startDate, endDate,
+                frequency, dosage, quantity, instructions, dispenseStatus, therapyStatus, medicineName;
     }
-}
 
-    
     public static class Inventory {
-        public String sku, name; public int stock;
-        public Inventory(String sku, String name, int stock){ this.sku=sku; this.name=name; this.stock=stock; }
+        public final String itemId, name; public final int stock;
+        public Inventory(String itemId, String name, int stock){ this.itemId=itemId; this.name=name; this.stock=stock; }
     }
+
+    /* ---------- fields ---------- */
     private final File_Handling_Doctor store;
-    private String doctorId;
-    private final Map<String, Patient> patients = new java.util.LinkedHashMap<>();
+    private final String doctorId;
+
+    private final Map<String,Patient> patients = new LinkedHashMap<>();
     private final List<Appointment> appts = new ArrayList<>();
-    private final List<Inventory> inventory = new ArrayList<>();
-    
-    public Doctor(String baseFolder) {
+    private final List<MedicalRecord> records = new ArrayList<>();
+    private final List<Prescription> prescriptions = new ArrayList<>();
+    private final Map<String,String> itemNameById = new HashMap<>(); // supplies map
+
+    /* ---------- ctor ---------- */
+    public Doctor(String baseFolder, String doctorId) {
         this.store = new File_Handling_Doctor(baseFolder);
+        this.doctorId = doctorId;
         loadAll();
     }
-    public Doctor(String baseFolder, String doctorId) {
-        this(baseFolder);          // reuse the 1-arg constructor
-        this.doctorId = doctorId;  // store it if you need it later
+
+    public String getDoctorId() { return doctorId; }
+
+    /* ---------- loading ---------- */
+    private void loadAll() {
+        loadSupplies();
+        loadPatients();
+        loadAppointments();
+        loadMedicalRecords();
+        loadPrescriptions();
+        appts.sort(Comparator.comparing(a -> a.dateTime));
     }
-    private void loadAll(){
-        for (String line : store.readFile("patients.txt")) {
-            if (line.isBlank()) continue;
-            String[] a = line.split(",", -1);
-            patients.put(a[0], new Patient(a[0], a[1]));
+
+    private void loadSupplies() {
+        for (Map<String,String> r : store.readFileAsTable(FN_SUPPLIES, DELIM)) {
+            String id = val(r,"itemID","ItemID");
+            String nm = val(r,"name","Name");
+            if (!id.isBlank()) itemNameById.put(id, nm);
         }
-        for (String line : store.readFile("appointments.txt")) {
-            if (line.isBlank()) continue;
-            String[] a = line.split(",", -1);
-            appts.add(new Appointment(a[0], a[1], LocalDateTime.parse(a[2]), a[3], a[4]));
-        }
-        for (String line : store.readFile("inventory.txt")) {
-            if (line.isBlank()) continue;
-            String[] a = line.split(",", -1);
-            inventory.add(new Inventory(a[0], a[1], Integer.parseInt(a[2])));
-        }
-        appts.sort(Comparator.comparing(ap -> ap.dateTime));
     }
-    public String todayString() { return LocalDate.now().toString(); }
-    
+
+    private void loadPatients() {
+        for (Map<String,String> r : store.readFileAsTable(FN_PATIENT, DELIM)) {
+            String id = val(r,"patientID","PatientID");
+            if (id.isBlank()) continue;
+            patients.put(id, new Patient(
+                id,
+                val(r,"fullName","name","FullName"),
+                val(r,"gender","Gender"),
+                val(r,"DOB","dob"),
+                val(r,"contact_no","contact","Contact"),
+                val(r,"chronicConditions","conditions","ChronicConditions"),
+                val(r,"allergies","Allergies")
+            ));
+        }
+    }
+
+    private void loadAppointments() {
+        DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter tf = DateTimeFormatter.ofPattern("HH:mm");
+        for (Map<String,String> r : store.readFileAsTable(FN_APPOINTMENT, DELIM)) {
+            String did = val(r,"DoctorID","doctorID");
+            if (!doctorId.equalsIgnoreCase(did)) continue;           // only this doctor’s
+            try {
+                LocalDate d = LocalDate.parse(val(r,"AppointmentDate"), df);
+                LocalTime t = LocalTime.parse(val(r,"Time"), tf);
+                appts.add(new Appointment(
+                    val(r,"AppointmentID"),
+                    val(r,"PatientID","patientID"),
+                    did,
+                    LocalDateTime.of(d,t),
+                    val(r,"Status"),
+                    val(r,"ReasonForVisit","reason")
+                ));
+            } catch (Exception ignore) { /* skip malformed rows */ }
+        }
+    }
+
+    private void loadMedicalRecords() {
+        DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        for (Map<String,String> r : store.readFileAsTable(FN_MEDICAL_RECORD, DELIM)) {
+            String did = val(r,"DoctorID","doctorID");
+            if (!doctorId.equalsIgnoreCase(did)) continue;
+            LocalDate d = parseDate(val(r,"Date","date"), df);
+            records.add(new MedicalRecord(
+                val(r,"RecordID","recordId","id"),
+                val(r,"PatientID","patientID"),
+                d,
+                val(r,"Diagnosis"),
+                val(r,"DoctorNote","note"),
+                did,
+                val(r,"TreatmentPlan","treatmentPlan"),
+                val(r,"Follow-up Required","followUpRequired","FollowUpRequired"),
+                val(r,"LabTestRequired","labTestRequired"),
+                val(r,"ReferralNeeded","referralNeeded"),
+                val(r,"RecordStatus","status")
+            ));
+        }
+        records.sort(Comparator.comparing(r -> r.date, Comparator.nullsLast(Comparator.naturalOrder())));
+    }
+
+    private void loadPrescriptions() {
+        for (Map<String,String> r : store.readFileAsTable(FN_PRESCRIPTION, DELIM)) {
+            String did = val(r,"doctorID","DoctorID");
+            if (!doctorId.equalsIgnoreCase(did)) continue;
+            Prescription rx = new Prescription();
+            rx.preId = val(r,"preID","PreID");
+            rx.itemId = val(r,"itemID","ItemID");
+            rx.medicineName = itemNameById.getOrDefault(rx.itemId, rx.itemId);
+            rx.patientId = val(r,"patientID","PatientID");
+            rx.doctorId = did;
+            rx.preDate = val(r,"preDate","PreDate","Date");
+            rx.startDate = val(r,"startDate");
+            rx.endDate = val(r,"endDate");
+            rx.frequency = val(r,"frequency");
+            rx.dosage = val(r,"dosage");
+            rx.quantity = val(r,"quantity");
+            rx.instructions = val(r,"instructions");
+            rx.dispenseStatus = val(r,"dispenseStatus","DispenseStatus");
+            rx.therapyStatus = val(r,"therapyStatus","TherapyStatus");
+            prescriptions.add(rx);
+        }
+    }
+
+    /* ---------- Queries (used by frames) ---------- */
+
     public Optional<Appointment> nextAppointmentFrom(LocalDate from) {
+        LocalDateTime start = from == null ? LocalDateTime.now() : from.atStartOfDay();
         return appts.stream()
-                .filter(a -> !a.dateTime.toLocalDate().isBefore(from))
-                .min(Comparator.comparing(a -> a.dateTime));
+            .filter(a -> !"Cancelled".equalsIgnoreCase(a.status))
+            .filter(a -> !a.dateTime.isBefore(start))
+            .min(Comparator.comparing(a -> a.dateTime));
     }
+
     public long pendingApprovalsCount() {
-        return appts.stream().filter(a -> "REQUESTED".equalsIgnoreCase(a.status)).count();
+        return prescriptions.stream()
+            .filter(p -> "PENDING".equalsIgnoreCase(p.dispenseStatus))
+            .count();
     }
-    public List<Inventory> firstNInventory(int n) {
-        return inventory.stream().limit(n).collect(Collectors.toList());
-    }
-    public String patientName(String patientId) {
-        Patient p = patients.get(patientId);
-        return (p == null) ? patientId : p.name;
-    }
-    public static final DateTimeFormatter DT_DMY_HM = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-    
+
     public List<Appointment> listAppointments(LocalDate from, LocalDate to) {
-    return appts.stream()
-            .filter(a -> from == null || !a.dateTime.toLocalDate().isBefore(from))
-            .filter(a -> to   == null || !a.dateTime.toLocalDate().isAfter(to))
+        return appts.stream()
+            .filter(a -> from==null || !a.dateTime.toLocalDate().isBefore(from))
+            .filter(a -> to==null   || !a.dateTime.toLocalDate().isAfter(to))
             .sorted(Comparator.comparing(a -> a.dateTime))
             .collect(Collectors.toList());
-}
+    }
+
     public List<LocalDate> distinctAppointmentDates() {
-    return appts.stream()
-            .map(a -> a.dateTime.toLocalDate())
-            .distinct()
-            .sorted()
-            .collect(Collectors.toList());
-}
-    public void updateAppointmentStatus(String apptId, String newStatus) {
-    boolean changed = false;
-    for (Appointment a : appts) {
-        if (a.id.equals(apptId)) {
-            a.status = newStatus;
-            changed = true;
-            break;
-        }
+        return appts.stream().map(a -> a.dateTime.toLocalDate()).distinct().sorted().collect(Collectors.toList());
     }
-    if (changed) saveAppointmentsToFile();
-}
-    private void saveAppointmentsToFile() {
-    List<String> lines = appts.stream().map(a ->
-        String.join(",",
-            a.id, a.patientId,
-            a.dateTime.toString(),     // ISO 8601, e.g. 2025-09-06T10:00
-            a.status,
-            a.reason)
-    ).collect(Collectors.toList());
-    store.writeFile("appointments.txt", lines);
-}
+
     public Patient findPatient(String key) {
-    // Example: match by id or name
-    for (Patient p : patients.values()) {
-        if (p.id.equalsIgnoreCase(key) || p.name.equalsIgnoreCase(key)) {
-            return p;
+        if (key == null) return null;
+        for (Patient p : patients.values()) {
+            if (p.id.equalsIgnoreCase(key) || safe(p.name).equalsIgnoreCase(key)) return p;
         }
+        return null;
     }
-    return null; // not found
+
+    public MedicalRecord latestMedicalRecord(String patientId) {
+        return records.stream()
+            .filter(r -> patientId.equalsIgnoreCase(r.patientId))
+            .max(Comparator.comparing(r -> r.date, Comparator.nullsFirst(Comparator.naturalOrder())))
+            .orElse(null);
+    }
+
+    public Prescription latestPrescription(String patientId) {
+        return prescriptions.stream()
+            .filter(r -> patientId.equalsIgnoreCase(r.patientId))
+            .max(Comparator.comparing(r -> parseDateSafe(r.preDate)))
+            .orElse(null);
+    }
+
+    public String patientName(String patientId) {
+        Patient p = patients.get(patientId);
+        return p == null ? patientId : p.name;
+    }
+
+    /* ---------- Writing prescriptions ---------- */
+
+    public void saveOrUpdatePrescription(Prescription rx) {
+        // upsert by (patientId, itemId)
+        for (int i=0; i<prescriptions.size(); i++) {
+            Prescription p = prescriptions.get(i);
+            if (eq(p.patientId, rx.patientId) && eq(p.itemId, rx.itemId)) {
+                prescriptions.set(i, rx);
+                persistPrescriptions();
+                return;
+            }
+        }
+        // new
+        if (isEmpty(rx.preId)) rx.preId = nextPreId();
+        prescriptions.add(rx);
+        persistPrescriptions();
+    }
+
+    private void persistPrescriptions() {
+        List<String> lines = new ArrayList<>();
+        // header
+        lines.add("preID|itemID|patientID|doctorID|preDate|startDate|endDate|frequency|dosage|quantity|instructions|dispenseStatus|therapyStatus");
+        // rows
+        for (Prescription r : prescriptions) lines.add(rxToLine(r));
+        store.writeFile("prescription.txt", lines);
+    }
+
+    private String rxToLine(Prescription r) {
+        return String.join("|",
+            nz(r.preId), nz(r.itemId), nz(r.patientId), nz(r.doctorId),
+            nz(r.preDate), nz(r.startDate), nz(r.endDate),
+            nz(r.frequency), nz(r.dosage), nz(r.quantity),
+            nz(r.instructions), nz(r.dispenseStatus), nz(r.therapyStatus)
+        );
+    }
+
+    private String nextPreId() {
+        int max = 0;
+        for (Prescription p : prescriptions) {
+            String n = p.preId == null ? "" : p.preId.replaceAll("\\D+", "");
+            try { max = Math.max(max, Integer.parseInt(n)); } catch (Exception ignore) {}
+        }
+        return "PR" + String.format("%04d", max+1);
+    }
+
+    /* ---------- helpers ---------- */
+    private static String val(Map<String,String> m, String... keys) {
+        for (String k : keys) {
+            String v = m.get(k);
+            if (v != null && !v.isEmpty()) return v.trim();
+        }
+        return "";
+    }
+    private static String nz(String s){ return s==null? "" : s; }
+    private static String safe(String s){ return s==null? "" : s; }
+    private static boolean eq(String a,String b){ return nz(a).equalsIgnoreCase(nz(b)); }
+    private static LocalDate parseDate(String s, DateTimeFormatter f){
+        try { return (s==null||s.isBlank()) ? null : LocalDate.parse(s.trim(), f); }
+        catch(Exception e){ return null; }
+    }
+    private static boolean isEmpty(String s) {
+    return s == null || s.trim().isEmpty();
+    }
+    private static LocalDate parseDateSafe(String s){
+        if (s==null||s.isBlank()) return LocalDate.MIN;
+        for (String fmt : new String[]{"yyyy-MM-dd","dd/MM/yyyy","MM/dd/yyyy"}) {
+            try { return LocalDate.parse(s, DateTimeFormatter.ofPattern(fmt)); } catch(Exception ignored){}
+        }
+        return LocalDate.MIN;
+    }
+    public String getBaseFolder() { return baseFolder; }
+    public int debugPatientCount() { return patients.size(); }
+    public Set<String> debugPatientIds() { return patients.keySet(); }
+
+
+    public void debugProbePatientsFile() {
+    try {
+        java.nio.file.Path p = java.nio.file.Paths.get(store.getBaseFolder(), FN_PATIENT);
+        System.out.println("[DEBUG] patients file: " + p.toAbsolutePath());
+        java.util.List<String> lines = java.nio.file.Files.exists(p)
+                ? java.nio.file.Files.readAllLines(p) : java.util.List.of();
+        System.out.println("[DEBUG] exists=" + java.nio.file.Files.exists(p) + ", lines=" + lines.size());
+        if (!lines.isEmpty()) System.out.println("[DEBUG] header=" + lines.get(0));
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
 }
 
-    public MedicalRecord findMedicalRecord(String patientId) {
-    for (MedicalRecord r : records) {   // make sure you have a List<MedicalRecord> records
-        if (r.patientId.equals(patientId)) {
-            return r;
-        }
-    }
-    return null;
-}
 
-    public Prescription findPrescription(String patientId) {
-    for (Prescription rx : prescriptions) {  // make sure you have a List<Prescription> prescriptions
-        if (rx.patientId.equals(patientId)) {
-            return rx;
-        }
-    }
-    return null;
-}
-    private final List<MedicalRecord> records   = new ArrayList<>();      // <— add
-    private final List<Prescription> prescriptions = new ArrayList<>();
-
-    public java.util.List<Patient> searchPatients(String key) {
-        if (key == null) return java.util.Collections.emptyList();
-        String k = key.trim().toLowerCase(Locale.ROOT);
-        if (k.isEmpty()) return java.util.Collections.emptyList();
-
-        return patients.values().stream()
-                .filter(p ->
-                        p.id.equalsIgnoreCase(k) ||
-                        (p.name != null && p.name.toLowerCase(Locale.ROOT).contains(k)) ||
-                        // Optional: if you also store fullName
-                        (hasText(p.name) && p.name.toLowerCase(Locale.ROOT).contains(k))
-                )
-                .collect(Collectors.toList());
-    }
-
-    private static boolean hasText(String s) { return s != null && !s.isEmpty(); }
-    // in Doctor.java (fields you already have)
     
-
-
-// Call this after you load from disk
-private void persistPrescriptions() {
-    // convert to lines and write via File_Handling_Doctor
-    List<String> lines = prescriptions.stream().map(this::rxToLine).collect(java.util.stream.Collectors.toList());
-    store.writeFile("prescription.txt", lines); // adjust your file name
 }
 
-private String rxToLine(Prescription rx) {
-    // align with your schema: preID|itemID|patientID|doctorID|preDate|startDate|endDate|frequency|dosage|quantity|instructions|dispenseStatus|therapyStatus
-    // Generate preID if missing
-    if (rx.medicine == null || rx.preId.isEmpty()) rx.preId = "RX" + System.currentTimeMillis();
-    // If you only store item name, put it into itemID or add mapping
-    String itemId = (rx.medicine != null && !rx.medicine.isEmpty()) ? rx.medicine : rx.preId;
-    return String.join("|",
-            nz(rx.preId), nz(rx.medicine), nz(rx.patientId), nz(rx.doctorId),
-            nz(rx.preDate), nz(rx.startDate), nz(rx.endDate),
-            nz(rx.frequency), nz(rx.dosage), nz(rx.quantity),
-            nz(rx.instructions), nz(rx.dispenseStatus));
-}
-
-private static String nz(String s){ return (s==null)?"":s; }
-
-// Replace or insert a prescription for a patient+medicine
-public void saveOrUpdatePrescription(Prescription rx) {
-    // simple upsert rule: match by (patientId, itemName) or (patientId, itemID)
-    for (int i = 0; i < prescriptions.size(); i++) {
-        Prescription p = prescriptions.get(i);
-        boolean samePatient = nz(p.patientId).equals(nz(rx.patientId));
-        boolean sameItem =
-                !nz(p.medicine).isEmpty()  && nz(p.medicine).equals(nz(rx.medicine)) ||
-                !nz(p.medicine).isEmpty()&& nz(p.medicine).equalsIgnoreCase(nz(rx.medicine));
-        if (samePatient && sameItem) {
-            prescriptions.set(i, rx);
-            persistPrescriptions();
-            return;
-        }
-    }
-    prescriptions.add(rx);
-    persistPrescriptions();
-}
-
-public void addPrescription(Prescription rx) {
-    prescriptions.add(rx);
-    persistPrescriptions();
-}
-
-    
-}
