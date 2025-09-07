@@ -22,7 +22,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
     
     public Admin_Assign_Bed(String bid) {
         initComponents();
-        lblBID.setText(bid);   // <-- your Bed ID text field
+        lblBID.setText(bid);   
 
     }
     /**
@@ -191,7 +191,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
     private void btnAssignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignActionPerformed
  // Read inputs
     String bedId   = Admin.t(lblBID.getText());
-    String admId   = Admin.t(tfAID.getText());   // user-provided
+    String admId   = Admin.t(tfAID.getText());
     String patient = Admin.t(tfPID.getText());
 
     // Admission date = local date 
