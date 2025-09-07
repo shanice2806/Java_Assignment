@@ -93,4 +93,23 @@ public class File_Handling_Doctor {
         }
         return itemId;
     }
+    // Find a doctor row by id (doctorID/DoctorID)
+public Map<String,String> findDoctor(String doctorId) {
+    List<Map<String,String>> rows = readFileAsTable("doctor.txt", "\\|");
+    for (Map<String,String> r : rows) {
+        String id = r.getOrDefault("doctorID", r.getOrDefault("DoctorID", ""));
+        if (doctorId.equalsIgnoreCase(id)) return r;
+    }
+    return java.util.Collections.emptyMap();
+}
+
+public String getDoctorName(String doctorId) {
+    return findDoctor(doctorId).getOrDefault("doctorName", "");
+}
+
+public String getDoctorSpecialization(String doctorId) {
+    // Your column seems to be "speciality"
+    return findDoctor(doctorId).getOrDefault("speciality", "");
+}
+
 }

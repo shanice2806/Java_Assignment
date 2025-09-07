@@ -5,19 +5,22 @@
 package assignment;
 
 import javax.swing.*;
+import assignment.Doctor;
 
 /**
  *
  * @author Amirul
  */
 public class EditPatientInfoDialog extends JDialog {
+    private final Doctor svc;
     private Doctor.Patient patient;
     private boolean saved = false;
 
     private JTextField txtName, txtGender, txtDOB, txtContact, txtConditions,txtAllergy;
 
-    public EditPatientInfoDialog(JFrame parent, boolean modal, Doctor.Patient patient) {
-        super(parent, modal);
+    public EditPatientInfoDialog(java.awt.Frame owner, boolean modal, Doctor svc,Doctor.Patient patient) {
+        super(owner, modal);
+        this.svc = svc;
         this.patient = patient;
         initUI();
         loadPatientData();
@@ -66,6 +69,7 @@ public class EditPatientInfoDialog extends JDialog {
         patient.contact_no = txtContact.getText();
         patient.conditions = txtConditions.getText();
         patient.allergy = txtAllergy.getText();
+        svc.updatePatient(patient);
         saved = true;
         dispose();
     }
