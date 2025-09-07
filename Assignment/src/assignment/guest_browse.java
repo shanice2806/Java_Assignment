@@ -210,7 +210,7 @@ public class guest_browse extends javax.swing.JFrame {
         });
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 290, 190, 90));
 
-        jPanel2.setBackground(new java.awt.Color(102, 204, 255));
+        jPanel2.setBackground(new java.awt.Color(142, 217, 255));
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 3, 60)); // NOI18N
         jLabel2.setText("APU Hospital ");
@@ -332,7 +332,8 @@ switch (choice) {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+    Guest.openOnCommand(this,new Guest_award());    // TODO add your handling code here:
+    // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
     /**
      * @param args the command line arguments

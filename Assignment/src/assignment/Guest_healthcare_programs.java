@@ -69,7 +69,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
 
         lblSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblSearch.setText("Search :");
-        jPanel1.add(lblSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 133, -1, -1));
+        jPanel1.add(lblSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 190, -1, -1));
 
         txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -77,7 +77,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
                 txtSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 132, 110, -1));
+        jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 190, 110, -1));
 
         btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnSearch.setText("Search");
@@ -86,7 +86,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
                 btnSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(btnSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 130, 140, -1));
+        jPanel1.add(btnSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 188, 140, -1));
 
         tblPrograms.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblPrograms.setModel(new javax.swing.table.DefaultTableModel(
@@ -102,7 +102,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblPrograms);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 179, 840, 266));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 840, 170));
 
         btnRefresh.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnRefresh.setText("Refresh");
