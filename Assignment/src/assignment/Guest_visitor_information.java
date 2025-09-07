@@ -20,7 +20,7 @@ public class Guest_visitor_information extends javax.swing.JFrame {
 
     public Guest_visitor_information() {
         initComponents();
-        setTitle("Visitor Information");
+        setTitle("APU Hospital - Visitor Information");
         setLocationRelativeTo(null);
         loadServicesViaHelper();
     }
@@ -47,10 +47,11 @@ public class Guest_visitor_information extends javax.swing.JFrame {
         jPanel1.setMinimumSize(new java.awt.Dimension(900, 600));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 36)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 55)); // NOI18N
         jLabel1.setText("HOSPITAL INFORMATION");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, -1, -1));
 
+        tblVisitorInfo.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblVisitorInfo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
@@ -64,7 +65,7 @@ public class Guest_visitor_information extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblVisitorInfo);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 880, 280));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 880, 240));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -111,16 +112,15 @@ private void loadServicesViaHelper() {
             "Announcements"
         };
 
-        // Read the resource: src/assignment/Data/hospital_info  ➜  /assignment/Data/hospital_info in the JAR
+        String text;
+        try ( // Read the resource: src/assignment/Data/hospital_info  ➜  /assignment/Data/hospital_info in the JAR
         // Make sure to Clean & Build so the resource is copied into the output.
-        java.io.InputStream in = getClass().getResourceAsStream("/assignment/Data/hospital_info");
-        if (in == null) {
-            throw new IllegalStateException("Could not find /assignment/Data/hospital_info. " +
-                    "Place the file under src/assignment/Data/ and Clean & Build.");
+                java.io.InputStream in = getClass().getResourceAsStream("/assignment/Data/hospital_info")) {
+            if (in == null) {
+                throw new IllegalStateException("Could not find /assignment/Data/hospital_info. " +
+                        "Place the file under src/assignment/Data/ and Clean & Build.");
+            }   text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
         }
-
-        String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
-        in.close();
 
         // Expect a single line with pipe-separated values
         String[] values = text.split("\\|", -1);
@@ -140,9 +140,9 @@ private void loadServicesViaHelper() {
         for (String[] r : rows) model.addRow(r);
 
         tblVisitorInfo.setModel(model);
-        tblVisitorInfo.setRowHeight(22);
-        tblVisitorInfo.getColumnModel().getColumn(0).setPreferredWidth(600);
-        tblVisitorInfo.getColumnModel().getColumn(1).setPreferredWidth(600);
+        tblVisitorInfo.setRowHeight(30);
+        tblVisitorInfo.getColumnModel().getColumn(0).setPreferredWidth(440);
+        tblVisitorInfo.getColumnModel().getColumn(1).setPreferredWidth(440);
 
     } catch (Exception ex) {
         JOptionPane.showMessageDialog(

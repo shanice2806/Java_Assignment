@@ -25,13 +25,10 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
      */
     public Guest_healthcare_programs() {
         initComponents();                
-        setTitle("Healthcare Programs");
-        setLocationRelativeTo(null);
+        setTitle("APU Hospital - Healthcare Programs");
+        this.setLocationRelativeTo(null);
         loadProgramsViaHelper();   
-        // Build caches for search & description
         buildCaches();
-
-        // Wire up actions
         wireEvents();
     }
 
@@ -63,21 +60,21 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         jPanel1.setPreferredSize(new java.awt.Dimension(900, 600));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitle.setFont(new java.awt.Font("Times New Roman", 3, 48)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 3, 55)); // NOI18N
         lblTitle.setText("HealthCare Programs");
-        jPanel1.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 60, 514, -1));
+        jPanel1.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 60, 514, -1));
 
         lblSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblSearch.setText("Search :");
-        jPanel1.add(lblSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(501, 128, -1, -1));
+        jPanel1.add(lblSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 190, -1, -1));
 
-        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
+        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 130, 110, -1));
+        jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 190, 110, -1));
 
         btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnSearch.setText("Search");
@@ -86,8 +83,9 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
                 btnSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(btnSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(706, 125, 140, -1));
+        jPanel1.add(btnSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 188, 140, -1));
 
+        tblPrograms.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblPrograms.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -101,7 +99,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblPrograms);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 179, 824, 266));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 840, 170));
 
         btnRefresh.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnRefresh.setText("Refresh");
@@ -110,15 +108,15 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
                 btnRefreshActionPerformed(evt);
             }
         });
-        jPanel1.add(btnRefresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(693, 477, -1, -1));
+        jPanel1.add(btnRefresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(755, 477, -1, -1));
 
-        txtDescription.setFont(new java.awt.Font("Times New Roman", 0, 16)); // NOI18N
+        txtDescription.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtDescription.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtDescriptionActionPerformed(evt);
             }
         });
-        jPanel1.add(txtDescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(161, 476, 520, 37));
+        jPanel1.add(txtDescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(161, 476, 580, 37));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel1.setText("Description :");
@@ -171,42 +169,47 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSearchActionPerformed
-private void loadProgramsViaHelper() {
-        try {
-            File_Handling.loadTable(
-                    "program",
-                    8,
-                    tblPrograms,
-                    new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
-                    new int[]{1, 3, 4, 5, 6, 7}
-            );
-            tblPrograms.setRowHeight(22);
-            tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(160);
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Failed to load programs: " + ex.getMessage(),
-                    "Load error", JOptionPane.ERROR_MESSAGE);
+    private void loadProgramsViaHelper() {
+            try {
+                File_Handling.loadTable(
+                        "program",
+                        8,
+                        tblPrograms,
+                        new String[]{"Program Name","Date","Time","Venue","Capacity","Registered"},
+                        new int[]{1, 3, 4, 5, 6, 7}
+                );
+                tblPrograms.setRowHeight(30);
+                tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(300);
+                tblPrograms.getColumnModel().getColumn(1).setPreferredWidth(120);
+                tblPrograms.getColumnModel().getColumn(2).setPreferredWidth(80);
+                tblPrograms.getColumnModel().getColumn(3).setPreferredWidth(180);
+                tblPrograms.getColumnModel().getColumn(4).setPreferredWidth(80);
+                tblPrograms.getColumnModel().getColumn(5).setPreferredWidth(80);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this,
+                        "Failed to load programs: " + ex.getMessage(),
+                        "Load error", JOptionPane.ERROR_MESSAGE);
+            }
         }
-    }
-private void wireEvents() {
+    private void wireEvents() {
         // search by button
-        btnSearch.addActionListener(e -> doSearch());
+            btnSearch.addActionListener(e -> doSearch());
         // refresh -> reload full table via helper & rebuild caches
-        btnRefresh.addActionListener(e -> {
-            loadProgramsViaHelper();
-            buildCaches();
-            txtDescription.setText("");
-        });
+            btnRefresh.addActionListener(e -> {
+                loadProgramsViaHelper();
+                buildCaches();
+                txtDescription.setText("");
+            });
         // click a row -> show description
-        tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
-            if (evt.getValueIsAdjusting()) return;
-            int row = tblPrograms.getSelectedRow();
-            if (row < 0) { txtDescription.setText(""); return; }
-            Object val = tblPrograms.getValueAt(row, 0); // 0 = Program Name
-            String name = val == null ? "" : val.toString();
-            txtDescription.setText(descByName.getOrDefault(name, ""));
-        });
-    }
+            tblPrograms.getSelectionModel().addListSelectionListener(evt -> {
+                if (evt.getValueIsAdjusting()) return;
+                int row = tblPrograms.getSelectedRow();
+                if (row < 0) { txtDescription.setText(""); return; }
+                Object val = tblPrograms.getValueAt(row, 0); // 0 = Program Name
+                String name = val == null ? "" : val.toString();
+                txtDescription.setText(descByName.getOrDefault(name, ""));
+            });
+        }
 
     // ---------- Build caches from the raw program file ----------
     private void buildCaches() {

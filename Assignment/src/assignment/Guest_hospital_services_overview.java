@@ -7,7 +7,6 @@ package assignment;
 import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 import javax.swing.RowFilter;
-import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
 
@@ -25,8 +24,8 @@ public class Guest_hospital_services_overview extends javax.swing.JFrame {
      */
 public Guest_hospital_services_overview() {
     initComponents();
-    setTitle("Hospital - Search Doctor");
-    setLocationRelativeTo(null);
+    setTitle("APU Hospital - Search Doctor");
+    this.setLocationRelativeTo(null);
     loadServicesViaHelper();
     wireEvents();  
 
@@ -62,9 +61,9 @@ public Guest_hospital_services_overview() {
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         jLabel1.setText("Search Doctor :");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 103, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 105, -1, -1));
 
-        txtSearchService.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
+        txtSearchService.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtSearchService.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSearchServiceActionPerformed(evt);
@@ -81,7 +80,7 @@ public Guest_hospital_services_overview() {
         });
         jPanel1.add(btnSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 100, -1, -1));
 
-        tblServices.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        tblServices.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblServices.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -98,11 +97,11 @@ public Guest_hospital_services_overview() {
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 139, 830, 263));
 
         txtServiceDetail.setColumns(20);
-        txtServiceDetail.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        txtServiceDetail.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtServiceDetail.setRows(5);
         jScrollPane3.setViewportView(txtServiceDetail);
 
-        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, 280, 130));
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, 300, 180));
 
         jButton3.setBackground(new java.awt.Color(146, 173, 203));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -147,40 +146,40 @@ public Guest_hospital_services_overview() {
     private void txtSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchServiceActionPerformed
     doSearch();        // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchServiceActionPerformed
-private void loadServicesViaHelper() {
-        try {
+    private void loadServicesViaHelper() {
+            try {
             // Example: doctor file format = ID|Name|Specialty|Days|Time|Room|Phone
-            File_Handling.loadTable(
-                "doctor_schedule",   // file: src/assignment/Data/doctor
-                6,          // expect at least 6 columns
-                tblServices,
-                new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
-                new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
-            );
-            tblServices.setRowHeight(22);
+                File_Handling.loadTable(
+                    "doctor_schedule",   // file: src/assignment/Data/doctor
+                    6,          // expect at least 6 columns
+                    tblServices,
+                    new String[]{"Doctor Name","Specialty","Days","Time","Status","Room"},
+                    new int[]{2, 3, 4, 5, 6, 7}   // map file cols to table cols
+                );
+                tblServices.setRowHeight(30);
             
-            sorter = new TableRowSorter<>(tblServices.getModel());
-            tblServices.setRowSorter(sorter);
+                sorter = new TableRowSorter<>(tblServices.getModel());
+                tblServices.setRowSorter(sorter);
             
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Failed to load services: " + ex.getMessage(),
-                "Load error",
-                JOptionPane.ERROR_MESSAGE
-            );
-        }
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Failed to load services: " + ex.getMessage(),
+                    "Load error",
+                    JOptionPane.ERROR_MESSAGE
+                );
+            }
                 // Clear detail areas
-        txtServiceDetail.setText("");
+            txtServiceDetail.setText("");
     
     }
-private void wireEvents() {
+    private void wireEvents() {
         // When a row is selected: fill specialty list + detail box
-        tblServices.getSelectionModel().addListSelectionListener(evt -> {
+            tblServices.getSelectionModel().addListSelectionListener(evt -> {
             if (evt.getValueIsAdjusting()) return;
 
-            int viewRow = tblServices.getSelectedRow();
-            if (viewRow < 0) { // nothing selected
+                int viewRow = tblServices.getSelectedRow();
+                if (viewRow < 0) { // nothing selected
                 txtServiceDetail.setText("");
                 return;
             }
