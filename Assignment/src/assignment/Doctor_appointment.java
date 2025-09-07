@@ -84,7 +84,7 @@ public class Doctor_appointment extends javax.swing.JFrame {
         optionsMenu = new JPopupMenu();
 
         JMenuItem mDash = new JMenuItem("Dashboard");
-        mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
+        mDash.addActionListener(e -> { new Doctor_dashboard("D000").setVisible(true); dispose(); });
 
         JMenuItem mRecords = new JMenuItem("Medical Records");
         mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));

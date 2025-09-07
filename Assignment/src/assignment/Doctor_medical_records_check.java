@@ -141,7 +141,8 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         JMenuItem mDash = new JMenuItem("Dashboard");
         mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
 
-
+        JMenuItem mAppt = new JMenuItem ("Appointments");
+        mAppt.addActionListener (e -> new Doctor_appointment().setVisible(true));
 
         JMenuItem mReport = new JMenuItem("Medical Report");
         mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
@@ -152,6 +153,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         optionsMenu.add(mDash);
         optionsMenu.add(mReport);
         optionsMenu.add(mRx);
+        optionsMenu.add(mAppt);
 
         btnMore.addActionListener(ev -> optionsMenu.show(btnMore, 0, btnMore.getHeight()));
     }
@@ -509,8 +511,9 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
     private void btnEditPatientInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditPatientInfoActionPerformed
         // TODO add your handling code here:
-        EditPatientInfoDialog dlg = new EditPatientInfoDialog(this, true, currentPatient);
+        EditPatientInfoDialog dlg = new EditPatientInfoDialog(this, true, svc,currentPatient);
         dlg.setVisible(true);
+        dlg.setLocationRelativeTo(this);
         
         if (dlg.isSaved()) {
             currentPatient = dlg.getUpdatedPatient();
