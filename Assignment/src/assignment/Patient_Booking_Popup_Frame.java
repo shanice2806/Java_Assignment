@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
  */
 public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
     
+    private String patientID;
 
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Booking_Popup_Frame.class.getName());
@@ -24,6 +25,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
     public Patient_Booking_Popup_Frame(String doctor, String specialty, String date, String time, String room) {
     initComponents();
 
+    this.patientID = patientID;
     P_Doctor_Label.setText(doctor);
     P_Specialization_Label.setText(specialty);
     P_Date_Label.setText(date);

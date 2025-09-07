@@ -226,7 +226,7 @@ public class page extends javax.swing.JFrame {
                                 } else if (role.equalsIgnoreCase("DOCTOR")) {
                                     myMain = new register(); // your Doctor JFrame
                                 } else if (role.equalsIgnoreCase("PATIENT")) {
-                                    myMain = new register (); // your Patient JFrame
+                                    myMain = new register(); // your Patient JFrame
                                 } else {
                                     JOptionPane.showMessageDialog(this, "Unknown role: " + role);
                                     return;

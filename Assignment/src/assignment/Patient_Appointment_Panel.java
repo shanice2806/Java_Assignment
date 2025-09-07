@@ -4,11 +4,33 @@
  */
 package assignment;
 
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Feliciaa
  */
 public class Patient_Appointment_Panel extends javax.swing.JPanel {
+    
+    public void loadAppointments(String patientID) {
+        DefaultTableModel model = (DefaultTableModel) P_MyAppointment_Table.getModel();
+        model.setRowCount(0); // clear existing rows
+
+        String[][] appointments = File_Handling.read("appointments", 9); // 9 columns per row
+
+        for (String[] row : appointments) {
+            if (row != null && row.length >= 8 && row[1].equals(patientID)) {
+                String appointmentID = row[0];
+                String doctor = row[3];
+                String date = row[4];
+                String time = row[5];
+                String reason = row[7];
+                String status = row[6];
+
+                model.addRow(new Object[] { appointmentID, doctor, date, time, reason, status });
+            }
+        }
+    }
 
     /**
      * Creates new form P_Appointment_Panel
@@ -28,7 +50,7 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        P_MyAppointment_Table = new javax.swing.JTable();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
@@ -37,21 +59,26 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(146, 173, 203));
-        jLabel1.setText("UPCOMING APPOINTMENTS");
+        jLabel1.setText("MY APPOINTMENTS");
 
-        jTable1.setBackground(new java.awt.Color(194, 208, 223));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        P_MyAppointment_Table.setBackground(new java.awt.Color(194, 208, 223));
+        P_MyAppointment_Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Appointment ID", "Doctor", "Date", "Time", "Reason For Visit"
+                "Appointment ID", "Doctor", "Date", "Time", "Reason For Visit", "Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        P_MyAppointment_Table.setColumnSelectionAllowed(true);
+        jScrollPane1.setViewportView(P_MyAppointment_Table);
+        P_MyAppointment_Table.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        if (P_MyAppointment_Table.getColumnModel().getColumnCount() > 0) {
+            P_MyAppointment_Table.getColumnModel().getColumn(4).setPreferredWidth(250);
+        }
 
         jButton1.setBackground(new java.awt.Color(146, 173, 203));
         jButton1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
@@ -85,32 +112,30 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(85, 85, 85)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 725, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(75, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
+                .addContainerGap(46, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jButton2)
                         .addGap(18, 18, 18)
                         .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(69, 69, 69))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(272, 272, 272))
+                        .addGap(69, 69, 69))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(307, 307, 307))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 796, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(43, 43, 43))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -136,11 +161,11 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable P_MyAppointment_Table;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }

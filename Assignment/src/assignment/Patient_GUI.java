@@ -6,18 +6,31 @@ package assignment;
 
 import java.awt.BorderLayout;
 
+
 /**
  *
  * @author Feliciaa
  */
-public class Patient_Dashboard_Frame extends javax.swing.JFrame {
+public class Patient_GUI extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Dashboard_Frame.class.getName());
+    private String userID;
+    private String patientID;
+
+
+
+    public Patient_GUI(String userID) {
+        initComponents();
+        this.userID = userID;
+        this.patientID = File_Handling_Patient.lookupPatientID(userID);
+    }
+
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_GUI.class.getName());
 
     /**
      * Creates new form Patient_Dashboard_Frame
      */
-    public Patient_Dashboard_Frame() {
+    public Patient_GUI() {
         initComponents();
       
     }
@@ -270,7 +283,8 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
 
     private void P_Appointments_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Appointments_ButtonActionPerformed
         Patient_Appointment_Panel appointmentPanel = new Patient_Appointment_Panel(); // Make sure this class exists
-
+        appointmentPanel.loadAppointments(patientID);
+        
         P_Main_Content_Panel.removeAll(); // Clear old content
         P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
         P_Main_Content_Panel.add(appointmentPanel, BorderLayout.CENTER); // Add new panel
@@ -325,7 +339,7 @@ public class Patient_Dashboard_Frame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Patient_Dashboard_Frame().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Patient_GUI().setVisible(true));
     }
    
 

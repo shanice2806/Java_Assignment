@@ -13,6 +13,15 @@ import java.util.HashMap;
  * @author Feliciaa
  */
 public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
+   
+    private String patientID;
+
+    
+    public Patient_Book_Appointment_Frame(String patientID) {
+        initComponents();
+        this.patientID = patientID;
+    }
+
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Book_Appointment_Frame.class.getName());
         private String getMonthNumber(String monthName) {
