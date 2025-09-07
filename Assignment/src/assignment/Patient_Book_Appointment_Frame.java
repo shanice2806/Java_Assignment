@@ -13,11 +13,10 @@ import java.util.HashMap;
  * @author Feliciaa
  */
 public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
-   
     private String patientID;
 
     
-    public Patient_Book_Appointment_Frame(String patientID) {
+        public Patient_Book_Appointment_Frame(String patientID) {
         initComponents();
         this.patientID = patientID;
     }
@@ -170,7 +169,7 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
                     .addComponent(P_Date_Spinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(P_Month_Spinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(P_Cancel_Button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(P_Select_Button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(10, 10, 10))
@@ -353,20 +352,44 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_P_Select_ButtonActionPerformed
 
     private void P_BookAppointment_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_BookAppointment_ButtonActionPerformed
-    int selectedRow = P_AvailableSlots_Table.getSelectedRow();
-    if (selectedRow == -1) {
-        JOptionPane.showMessageDialog(this, "Please select a slot to book.", "Warning", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+         int selectedRow = P_AvailableSlots_Table.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a slot to book.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-    String doctor = P_AvailableSlots_Table.getValueAt(selectedRow, 0).toString();
-    String specialty = P_AvailableSlots_Table.getValueAt(selectedRow, 1).toString();
-    String date = P_AvailableSlots_Table.getValueAt(selectedRow, 2).toString();
-    String time = P_AvailableSlots_Table.getValueAt(selectedRow, 3).toString();
-    String room = P_AvailableSlots_Table.getValueAt(selectedRow, 4).toString();
+        String doctor = P_AvailableSlots_Table.getValueAt(selectedRow, 0).toString();
+        String specialty = P_AvailableSlots_Table.getValueAt(selectedRow, 1).toString();
+        String date = P_AvailableSlots_Table.getValueAt(selectedRow, 2).toString();
+        String time = P_AvailableSlots_Table.getValueAt(selectedRow, 3).toString();
+        String room = P_AvailableSlots_Table.getValueAt(selectedRow, 4).toString();
 
-    Patient_Booking_Popup_Frame popup = new Patient_Booking_Popup_Frame(doctor, specialty, date, time, room);
-    popup.setVisible(true);        // TODO add your handling code here:
+        String[][] schedule = File_Handling.read("doctor_schedule", 8);
+        String slotID = null;
+        for (String[] row : schedule) {
+            if (row != null &&
+                row[2].equals(doctor) &&
+                row[3].equals(specialty) &&
+                row[4].equals(date) &&
+                row[5].equals(time) &&
+                row[7].equals(room)) {
+                slotID = row[0];
+                break;
+            }
+        }
+
+        if (slotID == null) {
+            JOptionPane.showMessageDialog(this, "Slot not found in schedule file.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String patientID = "P001"; // ✅ Replace with real value later
+
+        Patient_Booking_Popup_Frame popup = new Patient_Booking_Popup_Frame(
+            patientID, slotID, doctor, specialty, date, time, room
+        );
+        popup.setLocationRelativeTo(null);
+        popup.setVisible(true);
     }//GEN-LAST:event_P_BookAppointment_ButtonActionPerformed
 
     /**

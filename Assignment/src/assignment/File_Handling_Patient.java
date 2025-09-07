@@ -32,5 +32,46 @@ public class File_Handling_Patient {
         return null;
     }
 
+    //---------------------Generate Appointment ID-----------------
+    public static String generateNextAppointmentID() {
+        String[][] appointments = File_Handling.read("appointments", 9);
+        int max = 0;
+        for (String[] row : appointments) {
+            if (row != null && row.length >= 1 && row[0].startsWith("A")) {
+                try {
+                    int num = Integer.parseInt(row[0].substring(1));
+                    if (num > max) max = num;
+                } catch (NumberFormatException e) {}
+            }
+        }
+        return "A" + String.format("%03d", max + 1);
+    }
+
+    //------------------Create Appointment and Mark Slot as Booked-----------
+    public static void createAppointment(String patientID, String slotID, String doctorName, String date, String time, String purpose) {
+        String appointmentID = generateNextAppointmentID();
+        String timestamp = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(new java.util.Date());
+
+        String[] newAppointment = {
+            appointmentID, patientID, slotID, doctorName, date, time,
+            "Confirmed", purpose, timestamp
+        };
+
+        File_Handling.append("appointments", newAppointment);
+
+        // Update doctor_schedule
+        String[][] schedule = File_Handling.read("doctor_schedule", 8);
+        for (String[] schedule1 : schedule) {
+            if (schedule1 != null && schedule1[0].equals(slotID)) {
+                schedule1[6] = "Booked"; // status column
+                break;
+            }
+        }
+        File_Handling.overwrite("doctor_schedule", schedule);
+    }
+
+    
+
+    
     
 }

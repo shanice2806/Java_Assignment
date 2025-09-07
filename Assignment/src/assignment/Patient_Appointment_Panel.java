@@ -11,26 +11,34 @@ import javax.swing.table.DefaultTableModel;
  * @author Feliciaa
  */
 public class Patient_Appointment_Panel extends javax.swing.JPanel {
+      
+    private String patientID;
     
-    public void loadAppointments(String patientID) {
+      public Patient_Appointment_Panel(String patientID) {
+        this.patientID = patientID;
+        initComponents();
+        loadAppointments(); // auto-load using stored ID
+    }
+    
+     public void loadAppointments() {
         DefaultTableModel model = (DefaultTableModel) P_MyAppointment_Table.getModel();
         model.setRowCount(0); // clear existing rows
 
-        String[][] appointments = File_Handling.read("appointments", 9); // 9 columns per row
+        String[][] appointment = File_Handling.read("appointment.txt", 9); // adjust column count if needed
 
-        for (String[] row : appointments) {
-            if (row != null && row.length >= 8 && row[1].equals(patientID)) {
-                String appointmentID = row[0];
-                String doctor = row[3];
-                String date = row[4];
-                String time = row[5];
-                String reason = row[7];
-                String status = row[6];
+        for (int row = 0; row < appointment.length; row++) {
+            if (appointment[row][0].equals(patientID)) {
+                String doctor = appointment[row][1];
+                String date = appointment[row][2];
+                String time = appointment[row][3];
+                String reason = appointment[row][4];
+                String status = appointment[row][5];
 
-                model.addRow(new Object[] { appointmentID, doctor, date, time, reason, status });
+                model.addRow(new Object[]{appointment[row][0], doctor, date, time, reason, status});
             }
         }
     }
+
 
     /**
      * Creates new form P_Appointment_Panel
@@ -51,7 +59,7 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         P_MyAppointment_Table = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
+        P_BookAppintment_Button = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
 
@@ -80,12 +88,12 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
             P_MyAppointment_Table.getColumnModel().getColumn(4).setPreferredWidth(250);
         }
 
-        jButton1.setBackground(new java.awt.Color(146, 173, 203));
-        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jButton1.setText("Book Appointment");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        P_BookAppintment_Button.setBackground(new java.awt.Color(146, 173, 203));
+        P_BookAppintment_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_BookAppintment_Button.setText("Book Appointment");
+        P_BookAppintment_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                P_BookAppintment_ButtonActionPerformed(evt);
             }
         });
 
@@ -119,7 +127,7 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(P_BookAppintment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(69, 69, 69))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jLabel1)
@@ -138,18 +146,18 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                 .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_BookAppintment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(32, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void P_BookAppintment_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_BookAppintment_ButtonActionPerformed
     Patient_Book_Appointment_Frame bookingFrame = new Patient_Book_Appointment_Frame();
     bookingFrame.setVisible(true);
     bookingFrame.setLocationRelativeTo(null); // Center the frame
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_P_BookAppintment_ButtonActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
@@ -161,8 +169,8 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton P_BookAppintment_Button;
     private javax.swing.JTable P_MyAppointment_Table;
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;

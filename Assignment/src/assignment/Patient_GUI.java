@@ -282,8 +282,8 @@ public class Patient_GUI extends javax.swing.JFrame {
     }//GEN-LAST:event_P_Profile_ButtonActionPerformed
 
     private void P_Appointments_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Appointments_ButtonActionPerformed
-        Patient_Appointment_Panel appointmentPanel = new Patient_Appointment_Panel(); // Make sure this class exists
-        appointmentPanel.loadAppointments(patientID);
+        Patient_Appointment_Panel appointmentPanel = new Patient_Appointment_Panel(patientID); // Make sure this class exists
+        appointmentPanel.loadAppointments();
         
         P_Main_Content_Panel.removeAll(); // Clear old content
         P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
@@ -295,7 +295,7 @@ public class Patient_GUI extends javax.swing.JFrame {
 
     private void P_Medical_Records_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Medical_Records_ButtonActionPerformed
         Patient_Medical_Records_Panel medicalPanel = new Patient_Medical_Records_Panel();
-
+        medicalPanel.loadMedicalRecords(patientID);
         P_Main_Content_Panel.removeAll(); // Clear old content
         P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
         P_Main_Content_Panel.add(medicalPanel, BorderLayout.CENTER); // Add new panel

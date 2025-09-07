@@ -8,3 +8,19 @@ MR007|P007|2025-08-17|Iron-deficiency anemia|Low hemoglobin detected|D001|Start 
 MR008|P008|2025-08-18|Gout flare-up|Swelling in joints, uric acid elevated|D003|Prescribe colchicine, reduce purine intake|Yes|PR013|Uric Acid Test|Rheumatologist|In Progress
 MR009|P002|2025-08-19|Chest pain|EKG normal, possible anxiety|D002|Refer to psychologist, monitor symptoms|Yes|None|EKG|Psychologist| Completed
 MR010|P003|2025-08-20|Diabetic foot check|No ulcers, mild neuropathy|D001|Continue glucose control, foot care education|Yes|PR014|Foot Sensation Test|None|In Progress
+MR011|P001|2025-06-15|Asthma control review|Improved breathing, mild wheezing persists|D001|Continue inhaler, add peak flow monitoring|Yes|PR015|None|None|Completed
+MR012|P001|2025-07-10|Pulmonary function test|FEV1 slightly reduced|D001|Schedule spirometry, review results|Yes|PR016|Spirometry|Pulmonologist|In Progress
+MR013|P002|2025-06-20|Blood pressure follow-up|BP 140/90, slight improvement|D002|Continue medication, reduce salt intake|Yes|PR017|Blood Pressure Monitoring|None|In Progress
+MR014|P002|2025-07-25|Stress evaluation|Patient reports anxiety symptoms|D002|Refer to psychologist, initiate CBT|Yes|None|Psychological Assessment|Psychologist|Under Review
+MR015|P003|2025-06-18|Diabetes medication review|Metformin dosage adjusted|D001|Monitor blood sugar, dietary log|Yes|PR018|Blood Glucose Log|None|Completed
+MR016|P003|2025-07-30|Neuropathy screening|Mild tingling in feet|D001|Foot care education, vitamin B12 test|Yes|PR019|Foot Sensation Test|None|In Progress
+MR017|P004|2025-06-22|Sleep disturbance|Patient reports insomnia|D004|Recommend sleep hygiene, melatonin|No|None|None|Psychologist|In Progress
+MR018|P004|2025-08-01|Follow-up fatigue|Energy levels improved|D004|Continue hydration, monitor stress|No|None|None|None|Completed
+MR019|P005|2025-07-05|Cholesterol recheck|LDL reduced, HDL stable|D004|Continue statins, add exercise|No|PR020|Lipid Panel|None|Completed
+MR020|P005|2025-08-03|Dietary counseling|Patient advised on low-fat diet|D004|Schedule nutritionist consult|Yes|None|None|Nutritionist|In Progress
+MR021|P006|2025-06-28|Migraine follow-up|Headaches less frequent|D002|Continue triptans, add magnesium|Yes|PR021|None|None|Completed
+MR022|P006|2025-07-20|Neurological consult|MRI scheduled for further evaluation|D002|Await imaging results|Yes|None|MRI|Neurologist|Under Review
+MR023|P007|2025-06-30|Anemia recheck|Hemoglobin improved to 11.5|D001|Continue iron, recheck in 2 weeks|Yes|PR022|CBC|None|Completed
+MR024|P007|2025-08-05|Dietary review|Patient advised on iron-rich foods|D001|Add spinach, red meat, legumes|No|None|None|None|In Progress
+MR025|P008|2025-07-08|Gout management|Uric acid reduced, joint pain subsiding|D003|Continue colchicine, monitor diet|Yes|PR023|Uric Acid Test|None|Completed
+MR026|P008|2025-08-06|Rheumatology consult|Joint stiffness improving|D003|Schedule follow-up in 1 month|Yes|None|Joint Mobility Test|Rheumatologist|In Progress
