@@ -20,7 +20,7 @@ import java.awt.event.*;
 public class Doctor_medical_records_check extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_medical_records_check.class.getName());
-    private final Doctor svc = new Doctor("data", "D001");
+    private final Doctor svc;
     private Doctor.Patient currentPatient;
     private Doctor.Prescription currentRx;
     private Doctor.MedicalRecord currentRecord;
@@ -73,7 +73,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         lblStatusPrescriptions.setText("-");
         return;
     }
-    lblMedicine.setText(nz(rx.medicine));
+    lblMedicine.setText(nz(rx.medicineName));
     lblDosage.setText(nz(rx.dosage));
     lblFrequency.setText(nz(rx.frequency));
     lblQuantity.setText(nz(rx.quantity));
@@ -82,6 +82,10 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 }
 
     private String nz(String s){ return (s==null||s.isEmpty()) ? "-" : s; }
+    public String getBaseFolder() {
+    return baseFolder;
+}
+
 
 
     
@@ -89,10 +93,48 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     /**
      * Creates new form Doctor_medical_records_check
      */
-    public Doctor_medical_records_check() {
+    public Doctor_medical_records_check(String doctorId) {
+        this.svc = new Doctor("assignment.Data", doctorId);
+        
+        System.out.println("[DEBUG] P001 exists: " + (svc.findPatient("P001") != null));
+
         initComponents();
         setLocationRelativeTo(null);
+        btnSearch.addActionListener(e -> doSearch());
+        txtSearchPatient.addActionListener(e -> doSearch());
+
         initOptionsPopup();
+    }
+    private void doSearch() {
+        String q = txtSearchPatient.getText().trim();
+    if (q.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Enter a Patient ID ");
+        return;
+    }
+     Doctor.Patient p = svc.findPatient(q);
+
+    if (p != null) {
+        fillMedicalRecord(svc.latestMedicalRecord(p.id));
+        fillPrescription(svc.latestPrescription(p.id));
+    } else {
+        fillMedicalRecord(null);
+        fillPrescription(null);
+        JOptionPane.showMessageDialog(this, "Patient not found.");
+    
+    }
+
+    // populate the three panels
+    fillPatientInfo(p);
+    fillMedicalRecord(svc.latestMedicalRecord(p.id));
+    fillPrescription(svc.latestPrescription(p.id));
+
+
+
+
+
+}
+    public Doctor_medical_records_check(){
+        this("D000");
     }
     private JPopupMenu optionsMenu;
     private void initOptionsPopup(){
@@ -101,8 +143,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         JMenuItem mDash = new JMenuItem("Dashboard");
         mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
 
-        JMenuItem mRecords = new JMenuItem("Medical Records");
-        mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));
+
 
         JMenuItem mReport = new JMenuItem("Medical Report");
         mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
@@ -111,7 +152,6 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         mRx.addActionListener(e -> new Doctor_med_prescribe().setVisible(true));
 
         optionsMenu.add(mDash);
-        optionsMenu.add(mRecords);
         optionsMenu.add(mReport);
         optionsMenu.add(mRx);
 
@@ -182,6 +222,11 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         btnMore.setText("More");
 
         txtSearchPatient.setText("Search Patient");
+        txtSearchPatient.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtSearchPatientActionPerformed(evt);
+            }
+        });
 
         btnSearch.setText("Search");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -460,18 +505,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-        String key = txtSearchPatient.getText().trim();
-    if (key.isEmpty()) { JOptionPane.showMessageDialog(this,"Enter patient id or name"); return; }
-
-    currentPatient = svc.findPatient(key);
-    if (currentPatient == null) { JOptionPane.showMessageDialog(this,"Patient not found"); return; }
-
-    currentRecord = svc.findMedicalRecord(currentPatient.id);
-    currentRx     = svc.findPrescription(currentPatient.id);
-
-    fillPatientInfo(currentPatient);
-    fillMedicalRecord(currentRecord);
-    fillPrescription(currentRx);
+    doSearch();
         
     }//GEN-LAST:event_btnSearchActionPerformed
 
@@ -490,6 +524,11 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         // TODO add your handling code here:
         JOptionPane.showMessageDialog(this, " Edit Patient Records");
     }//GEN-LAST:event_btnEditRecordsActionPerformed
+
+    private void txtSearchPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchPatientActionPerformed
+        // TODO add your handling code here:
+        doSearch();
+    }//GEN-LAST:event_txtSearchPatientActionPerformed
 
     /**
      * @param args the command line arguments
