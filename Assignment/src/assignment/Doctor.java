@@ -310,7 +310,16 @@ public class Doctor {
         }
         return LocalDate.MIN;
     }
-    
+    public void updateAppointmentStatus (String apptId, String newStatus) {
+        boolean changed = false;
+        for (Appointment a : appts) {
+            if (a.id.equals(apptId)) {
+                a.status = newStatus;
+                changed = true;
+                break;
+            }
+        }
+    }
 }
 
 
