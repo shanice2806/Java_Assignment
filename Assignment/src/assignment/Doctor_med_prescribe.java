@@ -137,7 +137,7 @@ private Doctor.Prescription gatherRxFromForm() {
 
     rx.patientId    = currentPatient.id;
     rx.doctorId     = svc.getDoctorId();   // adjust if your Doctor class stores differently
-    rx.medicine     = String.valueOf(cmbMedName.getSelectedItem());
+    rx.medicineName     = String.valueOf(cmbMedName.getSelectedItem());
     rx.dosage       = String.valueOf(cmbDosage.getSelectedItem());
     rx.frequency    = String.valueOf(cmbFrequency.getSelectedItem());
     rx.instructions = String.valueOf(cmbInstructions.getSelectedItem());
