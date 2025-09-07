@@ -63,7 +63,7 @@ public class Doctor_dashboard extends JFrame {
     }
 
     // ===== build a simple UI so it always runs (replace with NetBeans layout if you have one)
-    private void initComponents() {
+    private void initComponentsSimple() {
         lblDoctorHeader = new JLabel("Dr. - ");
         lblDate = new JLabel();
         lblNextPatient = new JLabel("-");
@@ -161,7 +161,7 @@ public class Doctor_dashboard extends JFrame {
             .collect(Collectors.toList());
 
         if (lines.isEmpty()) lines = List.of("No pending approvals.");
-        txtPendingApproval.setText(String.join("\n", lines));
+        JTextPendingApproval.setText(String.join("\n", lines));
     }
 
     /* =============== RIGHT CARD =============== */
@@ -187,7 +187,7 @@ public class Doctor_dashboard extends JFrame {
             }
         }
         if (lines.isEmpty()) lines = List.of("All stocks healthy.");
-        txtStock.setText(String.join("\n", lines));
+        JTextStock.setText(String.join("\n", lines));
     }
 
     private static int parseInt(String s) {
