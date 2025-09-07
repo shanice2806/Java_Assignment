@@ -20,7 +20,7 @@ import javax.swing.JOptionPane;
 public class Doctor_med_prescribe extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_med_prescribe.class.getName());
-    private final Doctor svc = new Doctor("data", "D001");
+    private final Doctor svc = new Doctor("data");
     private Doctor.Patient currentPatient;
     private Doctor.Prescription currentRx;
     
