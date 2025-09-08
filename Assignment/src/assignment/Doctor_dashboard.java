@@ -54,6 +54,7 @@ public Doctor_dashboard() {
         id = "D000"; // fallback (or show message & return if you prefer)
     }
     id = id.trim();
+    Doctor.clearSessionOnStartup();
 
     // 2) Resolve doctor name & specialization from file(s)
     Map<String,String> row = findUserByDoctorId(id);
@@ -695,7 +696,10 @@ private static int safeInt(String s, int def) {
 
     private void btnAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAppointmentsActionPerformed
         // TODO add your handling code here:
-        new Doctor_appointment().setVisible(true);
+        // from Dashboard "Appointments" button:
+new Doctor_appointment(this.doctorId).setVisible(true);
+dispose();
+
     }//GEN-LAST:event_btnAppointmentsActionPerformed
 
     /**
