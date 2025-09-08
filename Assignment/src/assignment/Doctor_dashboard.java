@@ -512,8 +512,7 @@ public class Doctor_dashboard extends JFrame {
     }//GEN-LAST:event_btnFindPatientActionPerformed
 
     private void btnPrescribeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescribeActionPerformed
-        // TODO add your handling code here:
-        new Doctor_med_prescribe("D000").setVisible(true);
+
     }//GEN-LAST:event_btnPrescribeActionPerformed
 
     private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
