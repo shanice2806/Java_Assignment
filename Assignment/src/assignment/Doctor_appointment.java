@@ -27,11 +27,16 @@ public class Doctor_appointment extends javax.swing.JFrame {
     private String specialization;
     private String doctorName;
     private DefaultTableModel apptModel;
+    private static final String DELIM = "\\|";
     private java.util.List<Doctor.Appointment> current = java.util.Collections.emptyList();
-    private final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/mm/yyyy");
-    private final DateTimeFormatter HM  = DateTimeFormatter.ofPattern("HH:mm");
-    private static final java.time.format.DateTimeFormatter DATE_OPT =
-        java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;
+    // at the top of Doctor_appointment
+    private static final java.time.format.DateTimeFormatter DMY       =
+        java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"); // for dates in table
+    private static final java.time.format.DateTimeFormatter HM        =
+        java.time.format.DateTimeFormatter.ofPattern("HH:mm");     // for times in table
+    private static final java.time.format.DateTimeFormatter DATE_OPT  =
+        java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;         // for combo items (yyyy-MM-dd)
+
 
     /**
      * Creates new form Doctor_appointment
@@ -49,6 +54,8 @@ public class Doctor_appointment extends javax.swing.JFrame {
         initDateCombos();
         reloadAppointments(null, null);
         initOptionsPopup(); // for btnOptions
+        System.out.println("[DEBUG] Appointments for doctorId=" + doctorId);
+
     }
     private void initTable() {
         apptModel = new DefaultTableModel(new Object[]{"Appt ID","Patient","Date","Time","Status"}, 0) {
@@ -56,47 +63,51 @@ public class Doctor_appointment extends javax.swing.JFrame {
         };
         tblAppts.setModel(apptModel);
     }
-    private void reloadAppointments(LocalDate from, LocalDate to) {
-        apptModel.setRowCount(0);
-        List<Doctor.Appointment> list = svc.listAppointments(from, to);
-        for (Doctor.Appointment a : list) {
-            String patientName = svc.patientName(a.patientId);
-            apptModel.addRow(new Object[]{
-                a.id,
-                patientName,
-                a.dateTime.toLocalDate().format(DMY),
-                a.dateTime.toLocalTime().format(HM),
-                a.status
-            });
-        }
+    private void reloadAppointments(java.time.LocalDate from, java.time.LocalDate to) {
+    apptModel.setRowCount(0);
+
+    java.util.List<Doctor.Appointment> list = svc.listAppointments(from, to);
+    for (Doctor.Appointment a : list) {
+        // split the LocalDateTime safely
+        java.time.LocalDate d = (a.dateTime == null) ? null : a.dateTime.toLocalDate();
+        java.time.LocalTime t = (a.dateTime == null) ? null : a.dateTime.toLocalTime();
+
+        String dateStr = (d == null) ? "-" : d.format(DMY);   // <-- DATE FORMATTER on LocalDate
+        String timeStr = (t == null) ? "-" : t.format(HM);    // <-- TIME FORMATTER on LocalTime
+
+        String patientName = svc.getPatientName(a.patientId);
+
+        apptModel.addRow(new Object[]{
+                a.id, patientName, dateStr, timeStr, a.status
+        });
     }
+}
+
     
     private void initDateCombos() {
-        cmbFrom.removeAllItems();
-        cmbTo.removeAllItems();
-        
-        cmbFrom.addItem("All");
-        cmbTo.addItem("All");
-        
-        var dates = svc.distinctAppointmentDates();
-        System.out.println("[DEBUG] dates = " + svc.distinctAppointmentDates());
+    cmbFrom.removeAllItems();
+    cmbTo.removeAllItems();
+    cmbFrom.addItem("All");
+    cmbTo.addItem("All");
 
-        
-        for (java.time.LocalDate d : svc.distinctAppointmentDates()) {
-            String s = d.format(DATE_OPT);
-            cmbFrom.addItem(s);
-            cmbTo.addItem(s);
-        }
+    for (java.time.LocalDate d : svc.distinctAppointmentDates()) {
+        String s = d.format(DATE_OPT);    // yyyy-MM-dd
+        cmbFrom.addItem(s);
+        cmbTo.addItem(s);
     }
+}
 
-    private java.time.LocalDate parseComboDate(javax.swing.JComboBox<String> combo) {
+// unchanged; parse with the same DATE_OPT used above
+private java.time.LocalDate parseComboDate(javax.swing.JComboBox<String> combo) {
     Object sel = combo.getSelectedItem();
     if (sel == null) return null;
     String s = sel.toString();
-    if ("All".equalsIgnoreCase(s)) return null;     // treat 'All' as no limit
+    if ("All".equalsIgnoreCase(s)) return null;
     try { return java.time.LocalDate.parse(s, DATE_OPT); }
     catch (Exception ignore) { return null; }
 }
+    
+
 
     private void refreshTable() {
     if (apptModel == null) return;                          // safety
@@ -132,7 +143,7 @@ private static String nz(String s) {
         optionsMenu = new JPopupMenu();
 
         JMenuItem mDash = new JMenuItem("Dashboard");
-        mDash.addActionListener(e -> { new Doctor_dashboard("D000", "Demo Doctor", "General").setVisible(true); dispose(); });
+        mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
 
         JMenuItem mRecords = new JMenuItem("Medical Records");
         mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));
@@ -170,7 +181,7 @@ private static String nz(String s) {
         btnSearch = new javax.swing.JButton();
         btnConfirm = new javax.swing.JButton();
         btnComplete = new javax.swing.JButton();
-        btnPatient = new javax.swing.JButton();
+        btnCancel = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblAppts = new javax.swing.JTable();
 
@@ -251,10 +262,10 @@ private static String nz(String s) {
             }
         });
 
-        btnPatient.setText("Patient");
-        btnPatient.addActionListener(new java.awt.event.ActionListener() {
+        btnCancel.setText("Cancel");
+        btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPatientActionPerformed(evt);
+                btnCancelActionPerformed(evt);
             }
         });
 
@@ -306,7 +317,7 @@ private static String nz(String s) {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnComplete, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(130, 130, 130)
-                .addComponent(btnPatient, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(156, 156, 156))
         );
         jPanel1Layout.setVerticalGroup(
@@ -331,7 +342,7 @@ private static String nz(String s) {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnConfirm, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
                     .addComponent(btnComplete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnPatient, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(39, 39, 39))
         );
 
@@ -373,27 +384,64 @@ private static String nz(String s) {
 
     private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
         // TODO add your handling code here:
-        int row = tblAppts.getSelectedRow();
-        if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
-        String apptId = apptModel.getValueAt(row, 0).toString(); // hidden ID
-        svc.updateAppointmentStatus(apptId, "CONFIRMED");
-        btnSearchActionPerformed(null);
+        // Confirm button
+    int row = tblAppts.getSelectedRow();
+if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
+
+String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
+boolean ok = Doctor.updateAppointmentStatus(apptId, "CONFIRMED");  // or COMPLETED / CANCELLED
+if (!ok) {
+    JOptionPane.showMessageDialog(this, "Could not update status.");
+    return;
+}
+
+svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
+btnSearchActionPerformed(null);           // <<< refresh the table
+
+
+
     }//GEN-LAST:event_btnConfirmActionPerformed
 
     private void btnCompleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteActionPerformed
         // TODO add your handling code here:
-        int row = tblAppts.getSelectedRow();
-        if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
-        String apptId = apptModel.getValueAt(row, 0).toString();
-        svc.updateAppointmentStatus(apptId, "COMPLETED");
-        btnSearchActionPerformed(null);
+        // Complete button (same pattern)
+    int row = tblAppts.getSelectedRow();
+if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
+
+String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
+boolean ok = Doctor.updateAppointmentStatus(apptId, "COMPLETED");  // or COMPLETED / CANCELLED
+if (!ok) {
+    JOptionPane.showMessageDialog(this, "Could not update status.");
+    return;
+}
+
+svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
+btnSearchActionPerformed(null);           // <<< refresh the table
+           // your existing refresh
+
+
+
     }//GEN-LAST:event_btnCompleteActionPerformed
 
-    private void btnPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPatientActionPerformed
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         // TODO add your handling code here:
         int row = tblAppts.getSelectedRow();
-        if (row < 0) { JOptionPane.showMessageDialog(this,"Select an appointment."); return; }
-    }//GEN-LAST:event_btnPatientActionPerformed
+if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
+
+String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
+boolean ok = Doctor.updateAppointmentStatus(apptId, "CANCELLED");  // or COMPLETED / CANCELLED
+if (!ok) {
+    JOptionPane.showMessageDialog(this, "Could not update status.");
+    return;
+}
+
+svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
+btnSearchActionPerformed(null);           // <<< refresh the table
+           // your existing refresh
+
+
+
+    }//GEN-LAST:event_btnCancelActionPerformed
 
     /**
      * @param args the command line arguments
@@ -421,11 +469,11 @@ private static String nz(String s) {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCancel;
     private javax.swing.JButton btnComplete;
     private javax.swing.JButton btnConfirm;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnOptions;
-    private javax.swing.JButton btnPatient;
     private javax.swing.JButton btnSearch;
     private javax.swing.JComboBox<String> cmbFrom;
     private javax.swing.JComboBox<String> cmbTo;
