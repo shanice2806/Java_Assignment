@@ -690,6 +690,7 @@ public Prescription findPrescription( String patientId) {
             nz(r.instructions), nz(r.dispenseStatus), nz(r.therapyStatus)
         );
     }
+    
 
     private String nextPreId() {
         int max = 0;
@@ -901,6 +902,161 @@ private java.time.LocalDateTime parseApptDateTime(java.util.Map<String,String> r
     if (ld != null) return java.time.LocalDateTime.of(ld, lt != null ? lt : java.time.LocalTime.MIDNIGHT);
     return null;
 }
+public static final class ReportRow{
+    public String patientId, name, gender, region, diagnosis, date;
+}
+// Doctor.java (or File_Handling_Doctor.java — pick ONE place)
+private static String guessRegion(String address) {
+    if (address == null) return "";
+    String s = address.trim();
+    if (s.isEmpty()) return "";
+    // take the part after the last comma (or | if you want to support both)
+    int idx = Math.max(s.lastIndexOf(','), s.lastIndexOf('|'));
+    return (idx >= 0 && idx + 1 < s.length())
+            ? s.substring(idx + 1).trim()
+            : s;
+}
+
+public java.util.List<ReportRow> buildReportRows() {
+    if (record.isEmpty()) loadMedicalRecords();
+    if (patient.isEmpty()) loadPatients();
+
+    java.util.List<ReportRow> out = new java.util.ArrayList<>();
+    for (var mr : record) { // mr: your MedicalRecord model
+        ReportRow r = new ReportRow();
+        r.patientId = mr.patientId;
+        var p = patient.get(mr.patientId);
+
+        r.name   = (p == null ? getPatientName(mr.patientId) : p.name);
+        r.gender = (p == null ? "" : (p.gender == null ? "" : p.gender));
+        r.region = patientRegion(mr.patientId); 
+        r.diagnosis = (mr.diagnosis == null ? "" : mr.diagnosis);
+        r.date = (mr.date == null ? "" : mr.date.toString()); // adapt if your model holds a String already
+
+        out.add(r);
+    }
+    return out;
+}
+public java.util.SortedSet<String> distinctGenders() {
+    java.util.TreeSet<String> s = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    for (var r : buildReportRows()) if (!r.gender.isBlank()) s.add(r.gender);
+    return s;
+}
+public java.util.SortedSet<String> distinctDiseases() {
+    java.util.SortedSet<String> out =
+        new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    try {
+        for (java.util.Map<String,String> r :
+                store.readFileAsTable(FN_MEDICAL_RECORD, DELIM)) {
+            String d = val(r, "Diagnosis", "diagnosis");
+            if (d != null && !d.isBlank()) out.add(d.trim());
+        }
+    } catch (Exception ignored) {}
+    return out;
+}
+
+// Distinct regions (derived from patients' address/region)
+public java.util.SortedSet<String> distinctRegions() {
+    java.util.SortedSet<String> out =
+        new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    try {
+        for (java.util.Map<String,String> r :
+                store.readFileAsTable(FN_PATIENT, DELIM)) {
+            String pid = val(r, "PatientID", "patientID", "pid", "ID");
+            if (pid == null || pid.isBlank()) continue;
+            String reg = patientRegion(pid);        // your existing helper
+            if (reg != null && !reg.isBlank()) out.add(reg);
+        }
+    } catch (Exception ignored) {}
+    return out;
+}
+public java.util.List<ReportRow> filterReport(String disease, String gender, String region) {
+    boolean allD = disease == null || disease.equalsIgnoreCase("All");
+    boolean allG = gender  == null || gender.equalsIgnoreCase("All");
+    boolean allR = region  == null || region.equalsIgnoreCase("All");
+
+    java.util.List<ReportRow> out = new java.util.ArrayList<>();
+    for (var r : buildReportRows()) {
+        if (!allD && !r.diagnosis.equalsIgnoreCase(disease)) continue;
+        if (!allG && !r.gender.equalsIgnoreCase(gender))       continue;
+        if (!allR && !r.region.equalsIgnoreCase(region))       continue;
+        out.add(r);
+    }
+    return out;
+}
+// Normalize a free-form address/region, keep last comma part if present
+private static String normalizeRegion(String s) {
+    if (s == null) return "";
+    s = s.trim();
+    int idx = s.lastIndexOf(',');
+    if (idx >= 0 && idx + 1 < s.length()) s = s.substring(idx + 1).trim();
+    return s;
+}
+
+/** Return a patient's region/state/city from the patients file, regardless of column name. */
+public String patientRegion(String patientId) {
+    try {
+        // Read as table so we can fetch by header names the file actually has
+        for (java.util.Map<String,String> r : store.readFileAsTable(FN_PATIENT, DELIM)) {
+            String pid = val(r, "PatientID", "patientID", "pid", "ID");
+            if (!eq(pid, patientId)) continue;
+
+            // Try common header names in your data; keep the first non-blank
+            String raw = val(r,
+                    "Region", "region",
+                    "State", "state",
+                    "City",  "city",
+                    "Address", "address", "AddressLine", "location", "Location");
+
+            return normalizeRegion(raw);
+        }
+    } catch (Exception ignored) {}
+    return "";
+}
+private ReportRow makeRow(MedicalRecord mr) {
+    ReportRow r = new ReportRow();
+    r.patientId = mr.patientId;
+    r.name      = getPatientName(mr.patientId);
+    r.gender = patientGender(r.patientId);
+    var p       = findPatientRow(mr.patientId);     // your helper that reads patient row
+    String addr = val(p, "Address", "address");     // use your actual field/key
+    r.region    = guessRegion(addr);
+    r.diagnosis = mr.diagnosis;
+    r.date      = (mr.date == null) ? "" : mr.date.toString();
+    return r;
+}
+// in Doctor.java
+public String patientGender(String pid) {
+    var p = patient.get(pid);     // your existing Map<String, Patient> patient
+    return (p == null) ? "" : p.gender;   // use the actual field name in Patient
+}
+
+
+
+private static String guessRegionFromAddress(String address) {
+    if (address == null) return "";
+    String a = address.trim();
+    if (a.isEmpty()) return "";
+    String[] parts = a.split("[,|]");
+    return parts[parts.length - 1].trim();
+}
+// keep your match(...) helper as-is
+private boolean match(String filter, String value) {
+    if (filter == null || filter.equalsIgnoreCase("All")) return true;
+    return value != null && value.equalsIgnoreCase(filter);
+}
+// locate the patient row by id in the patients file
+private java.util.Map<String,String> findPatientRow(String patientId) {
+    try {
+        for (java.util.Map<String,String> r : store.readFileAsTable(FN_PATIENT, DELIM)) {
+            String pid = val(r, "PatientID", "patientID", "pid", "ID");
+            if (pid != null && pid.equalsIgnoreCase(patientId)) return r;
+        }
+    } catch (Exception ignored) {}
+    return null;
+}
+
+
 }
 
 
