@@ -126,7 +126,7 @@ public Doctor_dashboard() {
 }
 
     // Try multiple key spellings safely
-private static String pick(Map<String,String> row, String... keys) {
+    private static String pick(Map<String,String> row, String... keys) {
     for (String k : keys) {
         String v = row.get(k);
         if (v != null && !v.isBlank()) return v.trim();
@@ -135,13 +135,13 @@ private static String pick(Map<String,String> row, String... keys) {
 }
 
 // Load a table by filename (same DELIM you already use)
-private List<Map<String,String>> readTable(String file) {
+    private List<Map<String,String>> readTable(String file) {
     try { return fhd.readFileAsTable(file, DELIM); }
     catch (Exception e) { return java.util.Collections.emptyList(); }
 }
 
 // Find a user row by doctor id with tolerant keys
-private Map<String,String> findUserByDoctorId(String id) {
+    private Map<String,String> findUserByDoctorId(String id) {
     // try common locations/names – keep the one you actually have
     for (String fname : List.of("user", "users", "doctor")) {
         List<Map<String,String>> rows = readTable(fname);
@@ -157,7 +157,7 @@ private Map<String,String> findUserByDoctorId(String id) {
 
     /* =============== LEFT CARD =============== */
     // Show (doctorId, doctorName, specialization) on the header label
-private void refreshDoctorHeader() {
+    private void refreshDoctorHeader() {
     String id   = (doctorId == null || doctorId.isBlank()) ? "-" : doctorId.trim();
     String name = (doctorName == null || doctorName.isBlank()) ? "-" : doctorName.trim();
     String spec = (specialization == null || specialization.isBlank()) ? "-" : specialization.trim();
@@ -168,7 +168,7 @@ private void refreshDoctorHeader() {
 }
 
     // Put this next to your other methods in Doctor_dashboard.java
-private void loadNextAppointment() {
+    private void loadNextAppointment() {
     List<String> lines = fhd.readFile("appointments");
 
     DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -233,7 +233,7 @@ private void loadNextAppointment() {
     /* =============== MIDDLE CARD =============== */
     // Middle card: show how many appointments are pending for this doctor
 // ===== Middle card: Pending approvals count/list =====
-private void loadPendingApprovals() {
+    private void loadPendingApprovals() {
     // appointments.txt (no header):
     // ApptID|PatientID|ScheduleID|DoctorName|AppointmentDate|Time|Status|ReasonForVisit[|CreatedAt]
     List<String> apptLines = fhd.readFile("appointments");
@@ -310,14 +310,14 @@ private void loadPendingApprovals() {
 }
 
 // small helpers
-private static String safe(String[] a, int i) { return (a != null && i >= 0 && i < a.length) ? a[i].trim() : ""; }
+    private static String safe(String[] a, int i) { return (a != null && i >= 0 && i < a.length) ? a[i].trim() : ""; }
 
 
 
 
     /* =============== RIGHT CARD =============== */
     // Stock card: list meds with reorderLevel < threshold (from supplies.txt)
-private void loadLowReorderSupplies(int threshold) {
+    private void loadLowReorderSupplies(int threshold) {
     List<String> result = new ArrayList<>();
 
     for (String raw : fhd.readFile("supplies")) {
@@ -348,7 +348,7 @@ private void loadLowReorderSupplies(int threshold) {
     }
 }
 
-private static int safeInt(String s, int def) {
+    private static int safeInt(String s, int def) {
     try { return Integer.parseInt(s.trim()); } catch (Exception e) { return def; }
 }
 
@@ -697,8 +697,8 @@ private static int safeInt(String s, int def) {
     private void btnAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAppointmentsActionPerformed
         // TODO add your handling code here:
         // from Dashboard "Appointments" button:
-new Doctor_appointment(this.doctorId).setVisible(true);
-dispose();
+        new Doctor_appointment(this.doctorId).setVisible(true);
+        dispose();
 
     }//GEN-LAST:event_btnAppointmentsActionPerformed
 
