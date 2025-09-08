@@ -73,6 +73,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setForeground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setBackground(new java.awt.Color(146, 173, 203));
@@ -96,6 +97,8 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addGap(40, 40, 40))
         );
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel2.setText("Doctor: ");
@@ -124,6 +127,7 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
         P_Room_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_Room_Label.setText("jLabel7");
 
+        P_Time_Label.setBackground(new java.awt.Color(255, 255, 255));
         P_Time_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_Time_Label.setText("jLabel7");
 

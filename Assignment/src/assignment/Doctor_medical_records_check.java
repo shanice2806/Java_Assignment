@@ -184,7 +184,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         mAppt.addActionListener (e -> new Doctor_appointment().setVisible(true));
 
         JMenuItem mReport = new JMenuItem("Medical Report");
-        mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
+        mReport.addActionListener(e -> new Doctor_generate_med_report(doctorId).setVisible(true));
 
         JMenuItem mRx = new JMenuItem("Prescribe Medicine");
         mRx.addActionListener(e -> openPrescribe());

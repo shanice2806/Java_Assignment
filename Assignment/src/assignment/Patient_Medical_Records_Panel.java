@@ -19,7 +19,7 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
     public void loadMedicalRecords(String patientID) {
         DefaultTableModel model = (DefaultTableModel) P_MedicalRecords_Table.getModel();
         model.setRowCount(0); // clear existing rows
-
+        
         String[][] records = File_Handling.read("medical_records", 12);
 
         for (String[] row : records) {
@@ -50,6 +50,8 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
      */
     public Patient_Medical_Records_Panel(Patient patient) {
         initComponents();
+        this.patientID = patient.getPatientID(); 
+        
         String[] columns = { "Record ID", "Date", "Diagnosis", "Follow-up Required", "Record Status" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         P_MedicalRecords_Table.setModel(model);
@@ -75,41 +77,17 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel2 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         P_MedicalRecords_Table = new javax.swing.JTable();
         P_ViewPrescription_Button = new javax.swing.JButton();
         P_BookAppointment_Button = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setBackground(java.awt.SystemColor.menu);
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-
-        jLabel1.setBackground(new java.awt.Color(146, 173, 203));
-        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(146, 173, 203));
-        jLabel1.setText("MEDICAL RECORDS");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addContainerGap())
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel1))
-        );
-
         P_MedicalRecords_Table.setAutoCreateRowSorter(true);
         P_MedicalRecords_Table.setBackground(new java.awt.Color(194, 208, 223));
-        P_MedicalRecords_Table.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        P_MedicalRecords_Table.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_MedicalRecords_Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -124,7 +102,7 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(P_MedicalRecords_Table);
 
         P_ViewPrescription_Button.setBackground(new java.awt.Color(146, 173, 203));
-        P_ViewPrescription_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        P_ViewPrescription_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_ViewPrescription_Button.setText("View Prescription");
         P_ViewPrescription_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         P_ViewPrescription_Button.addActionListener(new java.awt.event.ActionListener() {
@@ -134,7 +112,7 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
         });
 
         P_BookAppointment_Button.setBackground(new java.awt.Color(146, 173, 203));
-        P_BookAppointment_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        P_BookAppointment_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_BookAppointment_Button.setText("Book Appointment");
         P_BookAppointment_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         P_BookAppointment_Button.addActionListener(new java.awt.event.ActionListener() {
@@ -143,42 +121,50 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
             }
         });
 
+        jLabel1.setBackground(new java.awt.Color(146, 173, 203));
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(146, 173, 203));
+        jLabel1.setText("MEDICAL RECORDS");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(67, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(342, 342, 342))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(P_BookAppointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(P_ViewPrescription_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(82, 82, 82))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 742, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(66, 66, 66))))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(P_BookAppointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(P_ViewPrescription_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(264, 264, 264))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(46, 46, 46)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 784, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 45, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(12, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(P_ViewPrescription_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(P_BookAppointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(P_BookAppointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_ViewPrescription_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void P_ViewPrescription_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_ViewPrescription_ButtonActionPerformed
-        // TODO add your handling code here:
+     Patient_View_Prescription_Frame frame = new Patient_View_Prescription_Frame(this.patientID);
+        frame.setVisible(true);
     }//GEN-LAST:event_P_ViewPrescription_ButtonActionPerformed
 
     private void P_BookAppointment_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_BookAppointment_ButtonActionPerformed
@@ -195,7 +181,6 @@ public class Patient_Medical_Records_Panel extends javax.swing.JPanel {
     private javax.swing.JTable P_MedicalRecords_Table;
     private javax.swing.JButton P_ViewPrescription_Button;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

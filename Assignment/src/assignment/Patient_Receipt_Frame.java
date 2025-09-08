@@ -28,6 +28,7 @@ public class Patient_Receipt_Frame extends javax.swing.JFrame {
         this.patientID = patientID;
         this.billID = billID;
         loadReceipt(patientID, billID);
+        this.setLocationRelativeTo(null);
     }
  
     private void loadReceipt(String patientID, String billID) {

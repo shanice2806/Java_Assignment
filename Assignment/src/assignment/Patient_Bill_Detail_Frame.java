@@ -28,6 +28,7 @@ public class Patient_Bill_Detail_Frame extends javax.swing.JFrame {
         this.patientID = patientID;
         this.billID = billID;
         loadBillDetails(patientID, billID);
+        this.setLocationRelativeTo(null);
     }
         private void loadBillDetails(String patientID, String billID) {
         // Read billing data
