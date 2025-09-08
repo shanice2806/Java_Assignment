@@ -68,6 +68,7 @@ public class register extends javax.swing.JFrame {
         tfDOB = new javax.swing.JTextField();
         cbBT = new javax.swing.JComboBox<>();
         cbG = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -238,6 +239,9 @@ public class register extends javax.swing.JFrame {
         cbG.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "M", "F", "Other" }));
         jPanel1.add(cbG, new org.netbeans.lib.awtextra.AbsoluteConstraints(541, 269, -1, -1));
 
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/fa7c6c46961b5e4b6bec46c541210737.jpg"))); // NOI18N
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 610));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -365,6 +369,7 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
