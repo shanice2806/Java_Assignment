@@ -28,6 +28,7 @@ public Guest_hospital_services_overview() {
     this.setLocationRelativeTo(null);
     loadServicesViaHelper();
     wireEvents();  
+    
 
 }
 
@@ -51,6 +52,7 @@ public Guest_hospital_services_overview() {
         txtServiceDetail = new javax.swing.JTextArea();
         jButton3 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
+        btnRefresh = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -83,13 +85,13 @@ public Guest_hospital_services_overview() {
         tblServices.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         tblServices.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Doctor Name", "Speciality", "Days", "Time", "Status", "Room"
             }
         ));
         jScrollPane1.setViewportView(tblServices);
@@ -99,6 +101,8 @@ public Guest_hospital_services_overview() {
         txtServiceDetail.setColumns(20);
         txtServiceDetail.setFont(new java.awt.Font("Times New Roman", 0, 20)); // NOI18N
         txtServiceDetail.setRows(5);
+        txtServiceDetail.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtServiceDetail.setEnabled(false);
         jScrollPane3.setViewportView(txtServiceDetail);
 
         jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 408, 300, 180));
@@ -117,8 +121,17 @@ public Guest_hospital_services_overview() {
         jLabel2.setText("APU Hospital ");
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 50, -1, -1));
 
+        btnRefresh.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        btnRefresh.setText("Refresh");
+        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefreshActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnRefresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 420, -1, -1));
+
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/d7693e0f3455324867ea8563f9b767ef (1).jpg"))); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 600));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 600));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -146,6 +159,25 @@ public Guest_hospital_services_overview() {
     private void txtSearchServiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchServiceActionPerformed
     doSearch();        // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchServiceActionPerformed
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        txtSearchService.setText("");
+
+    // 2) Clear any active filters
+    if (sorter != null) {
+        sorter.setRowFilter(null);
+    }
+
+    // 3) Reload data from file and reset details box
+    loadServicesViaHelper();     // this already resets txtServiceDetail
+
+    // 4) Clear any selection
+    tblServices.clearSelection();
+
+    // (Optional) bring caret to top of detail box just in case
+    txtServiceDetail.setCaretPosition(0);
+    // TODO add your handling code here:
+    }//GEN-LAST:event_btnRefreshActionPerformed
     private void loadServicesViaHelper() {
             try {
             // Example: doctor file format = ID|Name|Specialty|Days|Time|Room|Phone
@@ -236,6 +268,7 @@ public Guest_hospital_services_overview() {
         return v == null ? "" : v.toString();
     }
     private String nullToEmpty(String s){ return (s == null) ? "" : s; }
+    
     /**
      * @param args the command line arguments
      */
@@ -262,6 +295,7 @@ public Guest_hospital_services_overview() {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnSearchService;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
@@ -275,7 +309,4 @@ public Guest_hospital_services_overview() {
     private javax.swing.JTextArea txtServiceDetail;
     // End of variables declaration//GEN-END:variables
     private TableRowSorter<javax.swing.table.TableModel>sorter;
-
-
-
 }

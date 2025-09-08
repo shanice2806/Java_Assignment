@@ -60,7 +60,7 @@ public class Guest_visitor_information extends javax.swing.JFrame {
                 {null, null}
             },
             new String [] {
-                "Title 1", "Title 2"
+                "Category", "Details"
             }
         ));
         jScrollPane1.setViewportView(tblVisitorInfo);

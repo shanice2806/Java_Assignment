@@ -9,11 +9,13 @@ package assignment;
  * @author Feliciaa
  */
 public class Patient_Profile_Panel extends javax.swing.JPanel {
+    private Patient patient;
 
     /**
      * Creates new form Patient_Profile_Panel
      */
-    public Patient_Profile_Panel() {
+    public Patient_Profile_Panel(Patient patient) {
+        this.patient = patient;
         initComponents();
     }
 

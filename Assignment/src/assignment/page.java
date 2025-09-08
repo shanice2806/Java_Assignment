@@ -225,7 +225,7 @@ public class page extends javax.swing.JFrame {
                                 if (role.equalsIgnoreCase("ADMIN")) {
                                     myMain = new Admin_GUI(name);
                                 } else if (role.equalsIgnoreCase("DOCTOR")) {
-                                    myMain = new Doctor_dashboard(); // your Doctor JFrame
+                                    myMain = new register(); // your Doctor JFrame
                                 } else if (role.equalsIgnoreCase("PATIENT")) {
                                     myMain = new Patient_GUI(ID); // your Patient JFrame
                                 } else {

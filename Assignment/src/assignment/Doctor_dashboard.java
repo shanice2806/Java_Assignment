@@ -31,25 +31,27 @@ public class Doctor_dashboard extends JFrame {
 
     // ===== injected at login =====
     private final String doctorId;
-    private final String doctorName;
-    private final String specialization;
+    private String doctorName;
+    private String specialization;
 
     // ===== file handler =====
-    private final File_Handling_Doctor fhd = new File_Handling_Doctor("data");
+    private final File_Handling_Doctor fhd = new File_Handling_Doctor(Doctor.DEFAULT_BASE);
     private static final String DELIM = "\\|";
 
 
 
     // ---- no-arg ctor for testing / NetBeans main ----
     public Doctor_dashboard() {
-        this("D000", "Demo Doctor", "General");
+        this("D000");
     }
 
     // ---- real ctor used by Login ----
-    public Doctor_dashboard(String doctorId, String doctorName, String specialization) {
+    public Doctor_dashboard(String doctorId) {
         this.doctorId = doctorId;
-        this.doctorName = doctorName;
-        this.specialization = specialization;
+        Map<String,String> d = fhd.findDoctor(doctorId);
+        this.doctorName     = d.getOrDefault("doctorName", "");
+        this.specialization = d.getOrDefault("speciality", "");
+        
 
         initComponents(); // build UI first
         try {
@@ -61,7 +63,7 @@ public class Doctor_dashboard extends JFrame {
     }
 
     // ===== build a simple UI so it always runs (replace with NetBeans layout if you have one)
-    private void initComponents() {
+    private void initComponentsSimple() {
         lblDoctorHeader = new JLabel("Dr. - ");
         lblDate = new JLabel();
         lblNextPatient = new JLabel("-");
@@ -97,23 +99,15 @@ public class Doctor_dashboard extends JFrame {
 
     // ===== run after UI exists
     private void afterInit() {
-        lblDoctorHeader.setText("Dr. " + doctorName + " - " + specialization);
-        lblDate.setText(LocalDate.now().toString());
+         String name = (doctorName == null || doctorName.isBlank()) ? "-" : doctorName;
+    String spec = (specialization == null || specialization.isBlank()) ? "-" : specialization;
+
+    lblDoctorHeader.setText("Dr. " + name + " - " + spec);
+    lblDate.setText(java.time.LocalDate.now().toString());
 
         loadNextAppointment();
         loadPendingApprovals();
         loadLowStock();
-
-        // optional wiring
-        btnAppointments.addActionListener(e -> {
-            // new AppointmentsFrame(doctorId).setVisible(true);
-        });
-        btnPrescribe.addActionListener(e -> {
-            // new Doctor_med_prescribe(doctorId).setVisible(true);
-        });
-        btnReports.addActionListener(e -> {
-            // new ReportsFrame(doctorId).setVisible(true);
-        });
     }
 
     /* =============== LEFT CARD =============== */
@@ -167,7 +161,7 @@ public class Doctor_dashboard extends JFrame {
             .collect(Collectors.toList());
 
         if (lines.isEmpty()) lines = List.of("No pending approvals.");
-        txtPendingApproval.setText(String.join("\n", lines));
+        JTextPendingApproval.setText(String.join("\n", lines));
     }
 
     /* =============== RIGHT CARD =============== */
@@ -193,7 +187,7 @@ public class Doctor_dashboard extends JFrame {
             }
         }
         if (lines.isEmpty()) lines = List.of("All stocks healthy.");
-        txtStock.setText(String.join("\n", lines));
+        JTextStock.setText(String.join("\n", lines));
     }
 
     private static int parseInt(String s) {
@@ -533,7 +527,7 @@ public class Doctor_dashboard extends JFrame {
      */
     public static void main(String args[]) {
     java.awt.EventQueue.invokeLater(() -> {
-        new Doctor_dashboard("D000", "Demo Doctor", "General").setVisible(true);
+        new Doctor_dashboard("D000").setVisible(true);
     });
 }
 

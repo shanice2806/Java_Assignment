@@ -11,28 +11,34 @@ import javax.swing.JOptionPane;
 public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
     
     private String patientID;
+    private String slotID;
+    private String doctor;
+    private String specialty;
+    private String date;
+    private String time;
+    private String room;
 
-    
+   
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Booking_Popup_Frame.class.getName());
+ 
+   public Patient_Booking_Popup_Frame(String patientID, String slotID, String doctor, String specialty, String date, String time, String room) {
+        this.patientID = patientID;
+        System.out.println("DEBUG: patientID received = " + patientID);
+        this.slotID = slotID;
+        this.doctor = doctor;
+        this.specialty = specialty;
+        this.date = date;
+        this.time = time;
+        this.room = room;
 
-    /**
-     * Creates new form Patient_Booking_Popup_Frame
-     */
-    public Patient_Booking_Popup_Frame() {
-        initComponents();
+        initComponents(); //  sets up the GUI
+
+        P_Doctor_Label.setText(doctor); 
+        P_Specialization_Label.setText(specialty);
+        P_Date_Label.setText(date);
+        P_Time_Label.setText(time);
+        P_Room_Label.setText(room);
     }
-    
-    public Patient_Booking_Popup_Frame(String doctor, String specialty, String date, String time, String room) {
-    initComponents();
-
-    this.patientID = patientID;
-    P_Doctor_Label.setText(doctor);
-    P_Specialization_Label.setText(specialty);
-    P_Date_Label.setText(date);
-    P_Time_Label.setText(time);
-    P_Room_Label.setText(room);
-}
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -60,8 +66,8 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         P_Reason_TextArea = new javax.swing.JTextArea();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        P_Cancel_Button = new javax.swing.JButton();
+        P_Confirm_Button = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -203,12 +209,17 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                 .addContainerGap(9, Short.MAX_VALUE))
         );
 
-        jButton1.setText("CANCEL");
-
-        jButton2.setText("CONFIRM");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        P_Cancel_Button.setText("CANCEL");
+        P_Cancel_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                P_Cancel_ButtonActionPerformed(evt);
+            }
+        });
+
+        P_Confirm_Button.setText("CONFIRM");
+        P_Confirm_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Confirm_ButtonActionPerformed(evt);
             }
         });
 
@@ -228,9 +239,9 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                             .addGap(95, 95, 95)))
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(P_Cancel_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(P_Confirm_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -244,8 +255,8 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(P_Cancel_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_Confirm_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(133, Short.MAX_VALUE))
         );
 
@@ -263,56 +274,58 @@ public class Patient_Booking_Popup_Frame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-    String reason = P_Reason_TextArea.getText().trim();
-    if (reason.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Please enter a reason for visit.", "Warning", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+    private void P_Confirm_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Confirm_ButtonActionPerformed
+        String purpose = P_Reason_TextArea.getText().trim();
+          if (purpose.isEmpty()) {
+              JOptionPane.showMessageDialog(this, "Please enter a reason for visit.", "Warning", JOptionPane.WARNING_MESSAGE);
+              return;
+          }
 
-    // You can replace patientID with a real value or pass it in later
-    String[] booking = { "P001", P_Doctor_Label.getText(), P_Specialization_Label.getText(), P_Date_Label.getText(), P_Time_Label.getText(), P_Room_Label.getText(), reason };
-    File_Handling.append("patient_appointments", booking);
+          File_Handling_Patient.createAppointment(
+              patientID, slotID, doctor, date, time, purpose
+          );
 
-    JOptionPane.showMessageDialog(this, "Appointment booked successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-    this.dispose();
+          JOptionPane.showMessageDialog(this, "Appointment booked successfully!");
+          this.dispose();
+    
+
+    
+
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_P_Confirm_ButtonActionPerformed
+
+    private void P_Cancel_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Cancel_ButtonActionPerformed
+        this.dispose(); // closes the current frame
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_Cancel_ButtonActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Patient_Booking_Popup_Frame().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            new Patient_Booking_Popup_Frame(
+                "P001", "S051", "Dr. Lee", "Cardiology", "2025-10-10", "10:00", "Room 101"
+            ).setVisible(true);
+        });
     }
 
+      
+
+        
+     
+
+   
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton P_Cancel_Button;
+    private javax.swing.JButton P_Confirm_Button;
     private javax.swing.JLabel P_Date_Label;
     private javax.swing.JLabel P_Doctor_Label;
     private javax.swing.JTextArea P_Reason_TextArea;
     private javax.swing.JLabel P_Room_Label;
     private javax.swing.JLabel P_Specialization_Label;
     private javax.swing.JLabel P_Time_Label;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

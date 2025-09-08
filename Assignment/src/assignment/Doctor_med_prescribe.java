@@ -20,7 +20,7 @@ import javax.swing.JOptionPane;
 public class Doctor_med_prescribe extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_med_prescribe.class.getName());
-    private final Doctor svc = new Doctor("data", "D001");
+    private final Doctor svc = new Doctor("data");
     private Doctor.Patient currentPatient;
     private Doctor.Prescription currentRx;
     
@@ -130,10 +130,10 @@ private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
 }
 
     // --- Helper: collect all prescription details from form ---
-private Doctor.Prescription gatherRxFromForm() {
+private Doctor.Prescription collectPrescriptionData() {
     if (currentPatient == null) return null;
 
-    Doctor.Prescription rx = new Doctor.Prescription(currentPatient.id);
+    Doctor.Prescription rx = new Doctor.Prescription();
 
     rx.patientId    = currentPatient.id;
     rx.doctorId     = svc.getDoctorId();   // adjust if your Doctor class stores differently
@@ -417,7 +417,10 @@ private Doctor.Prescription gatherRxFromForm() {
         return;
     }
 
-    java.util.List<Doctor.Patient> matches = svc.searchPatients(key); // service method below
+    Doctor.Patient p = svc.findPatient(key);
+java.util.List<Doctor.Patient> matches =
+        (p == null) ? java.util.Collections.emptyList() : java.util.List.of(p);
+
 
     if (matches.isEmpty()) {
         clearPatientPanel();
@@ -459,7 +462,7 @@ private Doctor.Prescription gatherRxFromForm() {
         // TODO add your handling code here:
         if (!validateBeforeSave()) return;
 
-    Doctor.Prescription rx = gatherRxFromForm();
+    Doctor.Prescription rx = collectPrescriptionData();
     if (rx == null) return;
 
     try {
@@ -478,11 +481,11 @@ private Doctor.Prescription gatherRxFromForm() {
 
     if (!validateBeforeSave()) return;
 
-    Doctor.Prescription rx = gatherRxFromForm();
+    Doctor.Prescription rx = collectPrescriptionData();
     if (rx == null) return;
 
     try {
-        svc.addPrescription(rx);   // always append
+        svc.saveOrUpdatePrescription(rx);   // always append
         currentRx = rx;
         JOptionPane.showMessageDialog(this, "Prescription added.");
     } catch (Exception ex) {
