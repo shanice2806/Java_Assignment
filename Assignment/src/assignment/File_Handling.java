@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -23,6 +24,10 @@ import javax.swing.table.DefaultTableModel;
  * @author SHANICEWONG
  */
 public final class File_Handling {
+
+    public static List<String[]> readPipeFile(String assignmentDataprogram, int i) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
     private File_Handling() {}
 
 // Get file directly from src/assignment/Data

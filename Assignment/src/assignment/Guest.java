@@ -20,6 +20,11 @@ public class Guest {
         }
     }
 
-    
+    // === Translator fields ===
+        private javax.swing.JComboBox<String> cboLang;
+
+        private enum Lang { EN, MLY, ZH }
+        private Lang currentLang = Lang.EN;
+
 }
 
