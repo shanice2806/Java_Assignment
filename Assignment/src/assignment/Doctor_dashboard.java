@@ -691,7 +691,7 @@ private static int safeInt(String s, int def) {
 
     private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
         // TODO add your handling code here:
-        new Doctor_generate_med_report().setVisible(true);
+        new Doctor_generate_med_report(doctorId).setVisible(true);
     }//GEN-LAST:event_btnReportsActionPerformed
 
     private void btnAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAppointmentsActionPerformed
