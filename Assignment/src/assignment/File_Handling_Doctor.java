@@ -191,6 +191,24 @@ public void debugProbe(String fileName) {
         e.printStackTrace();
     }
 }
+// Very small heuristic: take the last comma-separated chunk of the address as the region
+public static String guessRegion(String address) {
+    if (address == null) return "";
+    String a = address.trim();
+    if (a.isEmpty()) return "";
+
+    // Split by comma or pipe if you sometimes use '|' in your files
+    String[] parts = a.split("[,|]");
+    String last = parts[parts.length - 1].trim();
+
+    // Optional normalization
+    if (last.equalsIgnoreCase("Kuala Lumpur")) return "Kuala Lumpur";
+    if (last.equalsIgnoreCase("Selangor"))      return "Selangor";
+    // add more normalizations if you need them
+
+    return last;
+}
+
 }
 
 
