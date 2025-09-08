@@ -149,7 +149,7 @@ private static String nz(String s) {
         mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));
 
         JMenuItem mReport = new JMenuItem("Medical Report");
-        mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
+        mReport.addActionListener(e -> new Doctor_generate_med_report(doctorId).setVisible(true));
 
 
 
