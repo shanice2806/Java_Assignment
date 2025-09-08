@@ -11,16 +11,14 @@ package assignment;
 public class Doctor_generate_med_report extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_generate_med_report.class.getName());
-    private final String doctorId;
-    private final String Doctor svc;
+
+    
     /**
      * Creates new form Doctor_generate_med_report
      */
     public Doctor_generate_med_report() {
-        this("D000");}
-    public Doctor_generate_med_report(String doctorId){
-        this.doctorId = doctorId;
-        this.svc = new Doctor(Doctor.DEFAULT_BASE, doctorId);
+
+        
         initComponents();
     }
 
