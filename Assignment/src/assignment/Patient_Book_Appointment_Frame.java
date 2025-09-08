@@ -65,12 +65,10 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
         P_Date_Spinner = new javax.swing.JSpinner();
         P_Cancel_Button = new javax.swing.JButton();
         P_Select_Button = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
-        P_HomePage_Button = new javax.swing.JButton();
-        P_Backpage_Button = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         P_AvailableSlots_Table = new javax.swing.JTable();
         P_BookAppointment_Button = new javax.swing.JButton();
+        P_Back_Button = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -146,7 +144,7 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(P_Month_Spinner, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(P_Specialization_ComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(504, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, P_BookSelection_PanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(P_Cancel_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -173,41 +171,6 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
                 .addGap(10, 10, 10))
         );
 
-        P_HomePage_Button.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        P_HomePage_Button.setText(" 🏠");
-        P_HomePage_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        P_HomePage_Button.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                P_HomePage_ButtonActionPerformed(evt);
-            }
-        });
-
-        P_Backpage_Button.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        P_Backpage_Button.setText("➜]");
-        P_Backpage_Button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        P_Backpage_Button.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                P_Backpage_ButtonActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(P_HomePage_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(P_Backpage_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(P_HomePage_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(P_Backpage_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
         P_AvailableSlots_Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -229,37 +192,47 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
             }
         });
 
+        P_Back_Button.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        P_Back_Button.setText("BACK");
+        P_Back_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Back_ButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(27, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(35, 35, 35)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 854, Short.MAX_VALUE)
-                            .addComponent(P_BookAppointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(P_BookSelection_Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(54, 54, 54))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jScrollPane1)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addComponent(P_Back_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(32, 32, 32)
+                            .addComponent(P_BookAppointment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(P_BookSelection_Panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(312, 312, 312))))
+                        .addGap(258, 258, 258)))
+                .addContainerGap(46, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(22, 22, 22)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(P_BookSelection_Panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(P_BookAppointment_Button)
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(P_BookAppointment_Button)
+                    .addComponent(P_Back_Button))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -281,14 +254,6 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void P_HomePage_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_HomePage_ButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_P_HomePage_ButtonActionPerformed
-
-    private void P_Backpage_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Backpage_ButtonActionPerformed
-
-    }//GEN-LAST:event_P_Backpage_ButtonActionPerformed
 
     private void P_Specialization_ComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Specialization_ComboBoxActionPerformed
         // TODO add your handling code here:
@@ -389,6 +354,11 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
         popup.setVisible(true);
     }//GEN-LAST:event_P_BookAppointment_ButtonActionPerformed
 
+    private void P_Back_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Back_ButtonActionPerformed
+        this.dispose();
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_Back_ButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -396,12 +366,11 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable P_AvailableSlots_Table;
-    private javax.swing.JButton P_Backpage_Button;
+    private javax.swing.JButton P_Back_Button;
     private javax.swing.JButton P_BookAppointment_Button;
     private javax.swing.JPanel P_BookSelection_Panel;
     private javax.swing.JButton P_Cancel_Button;
     private javax.swing.JSpinner P_Date_Spinner;
-    private javax.swing.JButton P_HomePage_Button;
     private javax.swing.JSpinner P_Month_Spinner;
     private javax.swing.JButton P_Select_Button;
     private javax.swing.JComboBox<String> P_Specialization_ComboBox;
@@ -410,7 +379,6 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }
