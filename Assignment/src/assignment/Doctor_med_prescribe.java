@@ -59,7 +59,7 @@ public class Doctor_med_prescribe extends javax.swing.JFrame {
 
     private JPopupMenu optionsMenu;
 
-private void initOptionsPopup() {
+    private void initOptionsPopup() {
     optionsMenu = new JPopupMenu();
 
     JMenuItem mBack = new JMenuItem("Back to Medical Records");
@@ -71,7 +71,7 @@ private void initOptionsPopup() {
 }
 
     // Doctor_med_prescribe.java
-private void populateCombos() {
+    private void populateCombos() {
     // Medicine: from supplies
     cmbMedName.removeAllItems();
     for (String nm : svc.listMedicineNames()) {
@@ -147,7 +147,7 @@ private void populateCombos() {
     return null;
 }
     // Doctor_med_prescribe.java
-private boolean validateBeforeSave() {
+    private boolean validateBeforeSave() {
     if (currentPatient == null) {
         javax.swing.JOptionPane.showMessageDialog(this, "Find a patient first.");
         return false;
@@ -159,13 +159,13 @@ private boolean validateBeforeSave() {
     return true;
 }
 
-private void refreshOwner() {
+    private void refreshOwner() {
     if (owner != null && currentPatient != null) {
         // a small helper you add to the records screen (see below)
         owner.reloadForPatient(currentPatient.id);
     }
 }
-private void closeToOwner() {
+    private void closeToOwner() {
     if (owner != null) {
         if (currentPatient != null) {
             owner.reloadForPatient(currentPatient.id);  // you already have this method
@@ -177,13 +177,13 @@ private void closeToOwner() {
 
 // call closeToOwner() from your Cancel and Save handlers after writing the file
 
-private void afterSaveOrAdd() {
+    private void afterSaveOrAdd() {
     if (owner != null && currentPatient != null) {
         owner.reloadForPatient(currentPatient.id);
     }
 }
 
-private void openMedicalRecords() {
+    private void openMedicalRecords() {
     try {
         // use the same Doctor instance/ID you’re already using in this window
         String docId = svc.getDoctorId();
@@ -264,7 +264,7 @@ private void openMedicalRecords() {
 
 
     // --- Helper: collect all prescription details from form ---
-private Doctor.Prescription collectPrescriptionData() {
+    private Doctor.Prescription collectPrescriptionData() {
     if (currentPatient == null) return null;
 
     Doctor.Prescription rx = new Doctor.Prescription();
