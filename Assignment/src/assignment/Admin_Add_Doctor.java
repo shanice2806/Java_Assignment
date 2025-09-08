@@ -250,7 +250,8 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
     String sp = File_Handling.standard(tfSP.getText());
     String ln = File_Handling.standard(tfLN.getText());
     
-     if (did.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||dateJoin.isEmpty()||sp.isEmpty()||ln.isEmpty()) {
+     if (did.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()||
+             conNum.isEmpty()||email.isEmpty()||dateJoin.isEmpty()||sp.isEmpty()||ln.isEmpty()) {
         JOptionPane.showMessageDialog(this, "All fields are required.");
         return;
     }
@@ -259,13 +260,10 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
     JOptionPane.showMessageDialog(this, "User ID already exists.");
     return;
 }
-    
      if (Admin.IDexist("doctor",8 , 0, did, true)) {
     JOptionPane.showMessageDialog(this, "Doctor ID already exists.");
     return;
-}
-
-        
+}   
     File_Handling.append("user", new String[]{ uid, name, pwd, "DOCTOR" });
 
     // 5) Append to admin.txt (choose a simple schema: userID|full name|password)
@@ -274,10 +272,6 @@ public class Admin_Add_Doctor extends javax.swing.JFrame {
     JOptionPane.showMessageDialog(this, "Doctor registered successfully!");
     
     Admin.clearField(tfDID,tfUID,tfP,tfFN,tfCN,tfE,tfDJ,tfSP,tfLN);
-
-            // if file is empty, create one empty row of 8 columns
-
-
         // TODO add your handling code here:
     }//GEN-LAST:event_btnRegisterActionPerformed
 

@@ -21,6 +21,7 @@ public class Admin_Manage_Inventory_GUI extends javax.swing.JFrame {
         initComponents();
         loadExpiryStatusTable();
     }
+    
 private static java.time.LocalDate d(String s) {
     try { return java.time.LocalDate.parse(Admin.t(s)); } catch (Exception e) { return null; }
 }
@@ -34,8 +35,6 @@ private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate 
 
 private void loadExpiryStatusTable() {
     String[][] inv = File_Handling.read("inventory", 7);
-
-
     String[][] sup = File_Handling.read("supplies", 8);
 
     java.util.Map<String, String> nameByItem = new java.util.HashMap<>();

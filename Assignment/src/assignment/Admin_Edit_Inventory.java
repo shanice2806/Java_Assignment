@@ -206,7 +206,6 @@ private void setInvLabels(String[] r) {
         return;
     }
 
- 
     String newLoc = Admin.t(tfL.getText()).replace("|", "/");
     if (newLoc.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Location cannot be empty.");
@@ -214,7 +213,6 @@ private void setInvLabels(String[] r) {
         return;
     }
 
- 
     String[] row = invTable[invIndex];
     if (row == null) row = new String[7];
     if (row.length < 7) row = java.util.Arrays.copyOf(row, 7);
@@ -222,7 +220,6 @@ private void setInvLabels(String[] r) {
     row[6] = newLoc;               
     invTable[invIndex] = row;       
 
- 
     File_Handling.overwrite("inventory", invTable);
 
      JOptionPane.showMessageDialog(
@@ -235,7 +232,6 @@ private void setInvLabels(String[] r) {
     lblED.setText("");
     lblQ.setText("");
     lblU.setText("");
-    
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEditActionPerformed
 

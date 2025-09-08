@@ -425,8 +425,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
         return; 
     }
     
-    
-    //
         String itemId = Admin.t(preow[1]);
     int needed;
     try { needed = Integer.parseInt(Admin.t(preow[9])); }
@@ -503,8 +501,6 @@ public class Admin_Dispense extends javax.swing.JFrame {
     File_Handling.overwrite("prescription", pre);
 
      JOptionPane.showMessageDialog(this, "Dispensed " + needed + " of " + itemId + " (oldest batches first).");
-
-
             // TODO add your handling code here:
     }//GEN-LAST:event_btnDispenseActionPerformed
 
