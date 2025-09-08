@@ -177,7 +177,8 @@ public class Admin_Add_Nurse extends javax.swing.JFrame {
     String dateJoin = File_Handling.standard(tfDJ.getText());
     String ln = File_Handling.standard(tfLN.getText());
     
-     if (nid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||dateJoin.isEmpty()||ln.isEmpty()) {
+     if (nid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()||
+             conNum.isEmpty()||email.isEmpty()||dateJoin.isEmpty()||ln.isEmpty()) {
         JOptionPane.showMessageDialog(this, "All fields are required.");
         return;
     }
@@ -193,8 +194,6 @@ public class Admin_Add_Nurse extends javax.swing.JFrame {
 }
 
     File_Handling.append("user", new String[]{ uid, name, pwd, "NURSE" });
-
-    // 5) Append to admin.txt (choose a simple schema: userID|full name|password)
     File_Handling.append("nurse", new String[]{ nid,uid, name, conNum, email, ln, dateJoin });
         
     JOptionPane.showMessageDialog(this, "Nurse registered successfully!");

@@ -405,7 +405,11 @@ public class Admin_Add_Patient extends javax.swing.JFrame {
     String emergencyConNum= File_Handling.standard(tfECN.getText());
 
     //No Empty Field
-    if (pid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||nationality.isEmpty()||ic.isEmpty()||dob.isEmpty()||gender.isEmpty()||insurance.isEmpty()||blood.isEmpty()||chronic.isEmpty()||insurance.isEmpty()||address.isEmpty()||allergy.isEmpty()||emergencyConNum.isEmpty()) {
+    if (pid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()||
+            conNum.isEmpty()||email.isEmpty()||nationality.isEmpty()||
+            ic.isEmpty()||dob.isEmpty()||gender.isEmpty()||insurance.isEmpty()||
+            blood.isEmpty()||chronic.isEmpty()||insurance.isEmpty()||address.isEmpty()||
+            allergy.isEmpty()||emergencyConNum.isEmpty()) {
         JOptionPane.showMessageDialog(this, "All fields are required.");
         return;
     }
@@ -423,7 +427,8 @@ public class Admin_Add_Patient extends javax.swing.JFrame {
     //Append  
     File_Handling.append("user", new String[]{ uid, name, pwd, "PATIENT" });
 
-    File_Handling.append("patient", new String[]{ pid,uid,name,nationality,ic,dob,gender,conNum, email,address,emergencyConNum,chronic,allergy,insurance,blood });
+    File_Handling.append("patient", new String[]{ pid,uid,name,nationality,ic,dob,gender,conNum, email,
+        address,emergencyConNum,chronic,allergy,insurance,blood });
         
     JOptionPane.showMessageDialog(this, "Patient registered successfully!");
 

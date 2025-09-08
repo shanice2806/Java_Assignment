@@ -4,19 +4,61 @@
  */
 package assignment;
 
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Feliciaa
  */
 public class Patient_Reschedule_Appointment_Frame extends javax.swing.JFrame {
     
+    private String patientID;
+    private String appointmentID;
+
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Patient_Reschedule_Appointment_Frame.class.getName());
 
     /**
      * Creates new form Patient_Reschedule_Appointment_Frame
      */
-    public Patient_Reschedule_Appointment_Frame() {
+    public Patient_Reschedule_Appointment_Frame(String patientID, String appointmentID) {
+        this.patientID = patientID;
+        this.appointmentID = appointmentID;
         initComponents();
+        loadCurrentAppointment();
+    }
+
+    private void loadCurrentAppointment() {
+        String[][] appointments = File_Handling.read("appointments", 9);
+
+        for (String[] app : appointments) {
+            if (app[0].equals(appointmentID)) { // Match appointmentID
+                P_AppoinmentID_Label.setText(app[0]);
+                P_Doctor_Label.setText(app[3]);
+                P_Date_Label.setText(app[4]);
+                P_Time_Label.setText(app[5]);
+                break;
+            }
+        }
+    }
+
+    private int getMonthNumber(String monthAbbr) {
+        switch (monthAbbr.toUpperCase()) {
+            case "JAN": return 1;
+            case "FEB": return 2;
+            case "MAR": return 3;
+            case "APR": return 4;
+            case "MAY": return 5;
+            case "JUN": return 6;
+            case "JUL": return 7;
+            case "AUG": return 8;
+            case "SEP": return 9;
+            case "OCT": return 10;
+            case "NOV": return 11;
+            case "DEC": return 12;
+            default: return 0; // "( ANY )" or invalid
+        }
     }
 
     /**
@@ -28,61 +70,273 @@ public class Patient_Reschedule_Appointment_Frame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jComboBox1 = new javax.swing.JComboBox<>();
         jPanel1 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        jButton4 = new javax.swing.JButton();
-        btnLogOut = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        P_AppoinmentID_Label = new javax.swing.JLabel();
+        P_Doctor_Label = new javax.swing.JLabel();
+        P_Date_Label = new javax.swing.JLabel();
+        P_Time_Label = new javax.swing.JLabel();
+        P_BookSelection_Panel = new javax.swing.JPanel();
+        P_Specialization_ComboBox = new javax.swing.JComboBox<>();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        P_Month_Spinner = new javax.swing.JSpinner();
+        P_Date_Spinner = new javax.swing.JSpinner();
+        P_Select_Button = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        P_AvailableSlots_Table = new javax.swing.JTable();
+        P_Confirm_Button = new javax.swing.JButton();
+        P_Cancel_Button = new javax.swing.JButton();
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
-        jButton4.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        jButton4.setText(" 🏠");
-        jButton4.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
-            }
-        });
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnLogOut.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        btnLogOut.setText("➜]");
-        btnLogOut.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnLogOut.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnLogOutActionPerformed(evt);
-            }
-        });
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(146, 173, 203));
+        jLabel1.setText("Reschedule Appointment");
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(792, Short.MAX_VALUE)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel2.setText("Current Appointment:");
+
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel3.setText("Doctor:");
+
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel4.setText("Date:");
+
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel5.setText("Time:");
+
+        jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel6.setText("Appointment ID:");
+
+        P_AppoinmentID_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_AppoinmentID_Label.setText("Label");
+
+        P_Doctor_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Doctor_Label.setText("Label");
+
+        P_Date_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Date_Label.setText("Label");
+
+        P_Time_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Time_Label.setText("Label");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(76, 76, 76)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(P_Doctor_Label, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_AppoinmentID_Label, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(204, 204, 204)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(P_Date_Label, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_Time_Label, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(182, 182, 182))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(570, 570, 570))
         );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(P_Date_Label))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(P_Time_Label))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel6)
+                            .addComponent(P_AppoinmentID_Label))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(P_Doctor_Label))
+                        .addGap(51, 51, 51))))
         );
+
+        P_Specialization_ComboBox.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        P_Specialization_ComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "( Select )", "Pulmonology", "Cardiology", "Endocrinology", "General Medicine", "Nutrition" }));
+        P_Specialization_ComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Specialization_ComboBoxActionPerformed(evt);
+            }
+        });
+
+        jLabel13.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel13.setText("Specialization:");
+
+        jLabel14.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        jLabel14.setText("Date:");
+
+        P_Month_Spinner.setModel(new javax.swing.SpinnerListModel(new String[] {"( Select )", "SEP", "OCT", "NOV", "DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", " ( ANY )"}));
+
+        P_Date_Spinner.setModel(new javax.swing.SpinnerNumberModel(0, null, 31, 1));
+
+        P_Select_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Select_Button.setText("SELECT");
+        P_Select_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Select_ButtonActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout P_BookSelection_PanelLayout = new javax.swing.GroupLayout(P_BookSelection_Panel);
+        P_BookSelection_Panel.setLayout(P_BookSelection_PanelLayout);
+        P_BookSelection_PanelLayout.setHorizontalGroup(
+            P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(P_BookSelection_PanelLayout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addGroup(P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel13)
+                    .addComponent(jLabel14))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(P_BookSelection_PanelLayout.createSequentialGroup()
+                        .addComponent(P_Date_Spinner)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(P_Month_Spinner, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(P_Specialization_ComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, P_BookSelection_PanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(P_Select_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(24, 24, 24))
+        );
+        P_BookSelection_PanelLayout.setVerticalGroup(
+            P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, P_BookSelection_PanelLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel13)
+                    .addComponent(P_Specialization_ComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(P_BookSelection_PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel14)
+                    .addComponent(P_Date_Spinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_Month_Spinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(P_Select_Button, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        P_AvailableSlots_Table.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_AvailableSlots_Table.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Doctor", "Specialization", "Date", "Time", "Room"
+            }
+        ));
+        jScrollPane1.setViewportView(P_AvailableSlots_Table);
+
+        P_Confirm_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Confirm_Button.setText("CONFIRM RESCHEDULE");
+        P_Confirm_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Confirm_ButtonActionPerformed(evt);
+            }
+        });
+
+        P_Cancel_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Cancel_Button.setText("CANCEL");
+        P_Cancel_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_Cancel_ButtonActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(74, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 773, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(P_BookSelection_Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 773, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(255, 255, 255))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(P_Cancel_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(P_Confirm_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(53, 53, 53))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 568, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(P_BookSelection_Panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(P_Confirm_Button, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
+                    .addComponent(P_Cancel_Button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -99,43 +353,128 @@ public class Patient_Reschedule_Appointment_Frame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void P_Specialization_ComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Specialization_ComboBoxActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_P_Specialization_ComboBoxActionPerformed
 
-    private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
-     
-    }//GEN-LAST:event_btnLogOutActionPerformed
+    private void P_Select_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Select_ButtonActionPerformed
+
+        String selectedSpecialty = P_Specialization_ComboBox.getSelectedItem().toString();
+        String selectedDay = P_Date_Spinner.getValue().toString();
+        String selectedMonth = P_Month_Spinner.getValue().toString();
+
+        if (selectedSpecialty.equals("(Select)")) {
+            JOptionPane.showMessageDialog(this, "Please select a specialization.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String[][] allSlots = File_Handling.read("doctor_schedule", 8);
+        String[] headers = { "Doctor", "Specialization", "Date", "Time", "Room" };
+        int[] colsToShow = { 2, 3, 4, 5, 7 };
+
+        DefaultTableModel model = new DefaultTableModel(headers, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+        for (String[] row : allSlots) {
+            if (row == null || row.length < 8) continue;
+            if (!row[3].equalsIgnoreCase(selectedSpecialty)) continue;
+            if (!row[6].equalsIgnoreCase("Available")) continue;
+
+            // ✅ Only filter by date if month is NOT "Any"
+            if (!selectedMonth.equalsIgnoreCase("( ANY )")) {
+                String selectedDate = "2025-" + getMonthNumber(selectedMonth) + "-" + String.format("%02d", Integer.parseInt(selectedDay));
+                if (!row[4].equals(selectedDate)) continue;
+            }
+
+            Object[] display = new Object[colsToShow.length];
+            for (int i = 0; i < colsToShow.length; i++) {
+                int idx = colsToShow[i];
+                display[i] = (idx >= 0 && idx < row.length) ? row[idx] : "";
+            }
+            model.addRow(display);
+        }
+
+        P_AvailableSlots_Table.setModel(model);
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_P_Select_ButtonActionPerformed
+
+    private void P_Confirm_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Confirm_ButtonActionPerformed
+      int selectedRow = P_AvailableSlots_Table.getSelectedRow();
+            if (selectedRow == -1) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "Please select a new slot to reschedule.");
+                return;
+            }
+
+            // Get chosen slot
+            String newDoctor = P_AvailableSlots_Table.getValueAt(selectedRow, 0).toString();
+            String newSpecialization = P_AvailableSlots_Table.getValueAt(selectedRow, 1).toString();
+            String newDate = P_AvailableSlots_Table.getValueAt(selectedRow, 2).toString();
+            String newTime = P_AvailableSlots_Table.getValueAt(selectedRow, 3).toString();
+            String newRoom = P_AvailableSlots_Table.getValueAt(selectedRow, 4).toString();
+
+            // Read all appointments
+            String[][] appointments = File_Handling.read("appointments", 9);
+
+            // Update the correct one
+            for (String[] app : appointments) {
+                if (app[0].equals(appointmentID)) {
+                    app[3] = newDoctor;
+                    app[2] = newSpecialization;
+                    app[4] = newDate;
+                    app[5] = newTime;
+                    app[8] = newRoom;
+                    app[6] = "Rescheduled"; // optional status
+                    break;
+                }
+            }
+
+            // Save back to file
+            File_Handling.overwrite("appointments", appointments);
+
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Appointment rescheduled successfully!");
+            this.dispose(); // close window    
+        // TODO add your handling code here:
+    }//GEN-LAST:event_P_Confirm_ButtonActionPerformed
+
+    private void P_Cancel_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Cancel_ButtonActionPerformed
+         this.dispose();
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_Cancel_ButtonActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Patient_Reschedule_Appointment_Frame().setVisible(true));
-    }
+   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnLogOut;
-    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel P_AppoinmentID_Label;
+    private javax.swing.JTable P_AvailableSlots_Table;
+    private javax.swing.JPanel P_BookSelection_Panel;
+    private javax.swing.JButton P_Cancel_Button;
+    private javax.swing.JButton P_Confirm_Button;
+    private javax.swing.JLabel P_Date_Label;
+    private javax.swing.JSpinner P_Date_Spinner;
+    private javax.swing.JLabel P_Doctor_Label;
+    private javax.swing.JSpinner P_Month_Spinner;
+    private javax.swing.JButton P_Select_Button;
+    private javax.swing.JComboBox<String> P_Specialization_ComboBox;
+    private javax.swing.JLabel P_Time_Label;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

@@ -32,6 +32,8 @@ public class Admin_GUI extends javax.swing.JFrame {
         loadExpiredItem();
         loadLowStock();
     }
+     
+     
      //LOAD PRESCRIPTION TABLE
     private void loadPendingPre() {
 
@@ -65,17 +67,19 @@ public class Admin_GUI extends javax.swing.JFrame {
      private static final int COL_PRE_ID = 0; 
      
      
-     //LOAD EXPIRY TABLE
+     
+    
+     //TO LOAD EXPIRY TABLE
      private static java.time.LocalDate d(String s) {
     try { return java.time.LocalDate.parse(Admin.t(s)); } catch (Exception e) { return null; }
 }
 
-private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
-    if (exp == null) return "Unknown";
-    if (!exp.isAfter(today)) return "Expired"; // today >= exp
-    long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
-    return (days <= 30) ? "Expiring Soon" : "Safe to Use";
-}
+    private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate today) {
+        if (exp == null) return "Unknown";
+        if (!exp.isAfter(today)) return "Expired"; // today >= exp
+        long days = java.time.temporal.ChronoUnit.DAYS.between(today, exp);
+        return (days <= 30) ? "Expiring Soon" : "Safe to Use";
+    }
 
      private void loadExpiredItem() {
  
@@ -120,6 +124,62 @@ private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate 
     tblED.setModel(model);
 }
 
+     
+//LOAD LOW STOCK TABLE
+    private static int toInt(String s) {
+    try { return Integer.parseInt(Admin.t(s)); } catch (Exception e) { return 0; }
+}
+private void loadLowStock() {
+
+    String[][] inv = File_Handling.read("inventory", 7);
+
+
+    String[][] sup = File_Handling.read("supplies", 8);
+
+
+    java.util.Map<String, Integer> qtyByItem = new java.util.LinkedHashMap<>();
+    for (String[] r : inv) {
+        if (r == null || r.length < 4) continue;
+        String id = Admin.t(r[0]);
+        int q = toInt(r[3]);
+        if (id.isEmpty() || q <= 0) continue;
+        qtyByItem.put(id, qtyByItem.getOrDefault(id, 0) + q);
+    }
+
+
+    java.util.Map<String, String>  nameByItem = new java.util.HashMap<>();
+    java.util.Map<String, Integer> rlByItem   = new java.util.HashMap<>();
+    java.util.LinkedHashSet<String> allIds    = new java.util.LinkedHashSet<>(qtyByItem.keySet());
+
+    for (String[] r : sup) {
+        if (r == null || r.length < 8) continue;
+        String id = Admin.t(r[0]);
+        if (id.isEmpty()) continue;
+        nameByItem.put(id, Admin.t(r[1]));
+        rlByItem.put(id, toInt(r[7]));
+        allIds.add(id);
+    }
+
+
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[]{"Item ID","Name","Quantity","Status"}, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+
+    for (String id : allIds) {
+        int qty   = qtyByItem.getOrDefault(id, 0);
+        String nm = nameByItem.getOrDefault(id, "N/A");
+        int rl    = rlByItem.getOrDefault(id, 0);
+
+        // Keep ONLY Low On Stock rows
+        if (qty > rl) continue;
+
+        model.addRow(new Object[]{ id, nm, qty, "Low On Stock" });
+    }
+ 
+    tblQuantity.setModel(model);
+}
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -485,61 +545,7 @@ private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate 
     }//GEN-LAST:event_selection2ActionPerformed
 
     
-    //LOAD LOW STOCK TABLE
-    private static int toInt(String s) {
-    try { return Integer.parseInt(Admin.t(s)); } catch (Exception e) { return 0; }
-}
-private void loadLowStock() {
 
-    String[][] inv = File_Handling.read("inventory", 7);
-
-
-    String[][] sup = File_Handling.read("supplies", 8);
-
-
-    java.util.Map<String, Integer> qtyByItem = new java.util.LinkedHashMap<>();
-    for (String[] r : inv) {
-        if (r == null || r.length < 4) continue;
-        String id = Admin.t(r[0]);
-        int q = toInt(r[3]);
-        if (id.isEmpty() || q <= 0) continue;
-        qtyByItem.put(id, qtyByItem.getOrDefault(id, 0) + q);
-    }
-
-
-    java.util.Map<String, String>  nameByItem = new java.util.HashMap<>();
-    java.util.Map<String, Integer> rlByItem   = new java.util.HashMap<>();
-    java.util.LinkedHashSet<String> allIds    = new java.util.LinkedHashSet<>(qtyByItem.keySet());
-
-    for (String[] r : sup) {
-        if (r == null || r.length < 8) continue;
-        String id = Admin.t(r[0]);
-        if (id.isEmpty()) continue;
-        nameByItem.put(id, Admin.t(r[1]));
-        rlByItem.put(id, toInt(r[7]));
-        allIds.add(id);
-    }
-
-
-    javax.swing.table.DefaultTableModel model =
-        new javax.swing.table.DefaultTableModel(
-            new Object[]{"Item ID","Name","Quantity","Status"}, 0) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-        };
-
-    for (String id : allIds) {
-        int qty   = qtyByItem.getOrDefault(id, 0);
-        String nm = nameByItem.getOrDefault(id, "N/A");
-        int rl    = rlByItem.getOrDefault(id, 0);
-
-        // Keep ONLY Low On Stock rows
-        if (qty > rl) continue;
-
-        model.addRow(new Object[]{ id, nm, qty, "Low On Stock" });
-    }
- 
-    tblQuantity.setModel(model);
-}
 
     /**
      * @param args the command line arguments

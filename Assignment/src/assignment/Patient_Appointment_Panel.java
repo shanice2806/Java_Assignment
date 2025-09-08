@@ -4,6 +4,7 @@
  */
 package assignment;
 
+import assignment.Patient_Book_Appointment_Frame;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -11,26 +12,33 @@ import javax.swing.table.DefaultTableModel;
  * @author Feliciaa
  */
 public class Patient_Appointment_Panel extends javax.swing.JPanel {
+      
+    private String patientID;
     
-    public void loadAppointments(String patientID) {
+      public Patient_Appointment_Panel(String patientID) {
+        this.patientID = patientID;
+        initComponents();
+        loadAppointments(); // auto-load using stored ID
+    }
+    
+     void loadAppointments() {
         DefaultTableModel model = (DefaultTableModel) P_MyAppointment_Table.getModel();
         model.setRowCount(0); // clear existing rows
 
-        String[][] appointments = File_Handling.read("appointments", 9); // 9 columns per row
-
-        for (String[] row : appointments) {
-            if (row != null && row.length >= 8 && row[1].equals(patientID)) {
-                String appointmentID = row[0];
-                String doctor = row[3];
-                String date = row[4];
-                String time = row[5];
-                String reason = row[7];
-                String status = row[6];
-
-                model.addRow(new Object[] { appointmentID, doctor, date, time, reason, status });
+        String[][] appointment = File_Handling.read("appointments", 9); // adjust column count if needed
+        for (String[] appointment1 : appointment) {
+            if (appointment1[1].equals(patientID)) {
+                String appointmentID = appointment1[0];
+                String doctor = appointment1[3];
+                String date = appointment1[4];
+                String time = appointment1[5];
+                String status = appointment1[6];
+                String reason = appointment1[7];
+                model.addRow(new Object[]{appointmentID, doctor, date, time, reason, status});
             }
-        }
+        }   
     }
+
 
     /**
      * Creates new form P_Appointment_Panel
@@ -51,9 +59,9 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         P_MyAppointment_Table = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        P_BookAppintment_Button = new javax.swing.JButton();
+        P_CancelAppointment_Label = new javax.swing.JButton();
+        P_Reschedule_Button = new javax.swing.JButton();
 
         setBackground(java.awt.SystemColor.menu);
 
@@ -80,30 +88,30 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
             P_MyAppointment_Table.getColumnModel().getColumn(4).setPreferredWidth(250);
         }
 
-        jButton1.setBackground(new java.awt.Color(146, 173, 203));
-        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jButton1.setText("Book Appointment");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        P_BookAppintment_Button.setBackground(new java.awt.Color(146, 173, 203));
+        P_BookAppintment_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_BookAppintment_Button.setText("Book Appointment");
+        P_BookAppintment_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                P_BookAppintment_ButtonActionPerformed(evt);
             }
         });
 
-        jButton2.setBackground(new java.awt.Color(146, 173, 203));
-        jButton2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jButton2.setText("Cancel Appointment");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        P_CancelAppointment_Label.setBackground(new java.awt.Color(146, 173, 203));
+        P_CancelAppointment_Label.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_CancelAppointment_Label.setText("Cancel Appointment");
+        P_CancelAppointment_Label.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                P_CancelAppointment_LabelActionPerformed(evt);
             }
         });
 
-        jButton3.setBackground(new java.awt.Color(146, 173, 203));
-        jButton3.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jButton3.setText("Reschedule");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        P_Reschedule_Button.setBackground(new java.awt.Color(146, 173, 203));
+        P_Reschedule_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        P_Reschedule_Button.setText("Reschedule");
+        P_Reschedule_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                P_Reschedule_ButtonActionPerformed(evt);
             }
         });
 
@@ -115,11 +123,11 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                 .addContainerGap(46, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jButton2)
+                        .addComponent(P_CancelAppointment_Label)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(P_Reschedule_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(P_BookAppintment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(69, 69, 69))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jLabel1)
@@ -137,34 +145,67 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(P_Reschedule_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_BookAppintment_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(P_CancelAppointment_Label, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(32, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-    Patient_Book_Appointment_Frame bookingFrame = new Patient_Book_Appointment_Frame();
+    private void P_BookAppintment_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_BookAppintment_ButtonActionPerformed
+    Patient_Book_Appointment_Frame bookingFrame = new Patient_Book_Appointment_Frame(this.patientID);
     bookingFrame.setVisible(true);
     bookingFrame.setLocationRelativeTo(null); // Center the frame
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_P_BookAppintment_ButtonActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void P_CancelAppointment_LabelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_CancelAppointment_LabelActionPerformed
+         int selectedRow = P_MyAppointment_Table.getSelectedRow(); 
+            if (selectedRow == -1) {
+                // No row selected
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please select an appointment first!",
+                    "Warning",
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            // Get the selected appointment ID (assuming it's in column 0)
+            String appointmentID = P_MyAppointment_Table.getValueAt(selectedRow, 0).toString();
+            String patientID = this.patientID; 
+            // Open the cancel appointment frame
+            java.awt.EventQueue.invokeLater(() -> {
+                new Patient_Cancel_Appointment_Frame(patientID, appointmentID).setVisible(true);
+            });
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_CancelAppointment_LabelActionPerformed
+
+    private void P_Reschedule_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Reschedule_ButtonActionPerformed
+        int selectedRow = P_MyAppointment_Table.getSelectedRow();
+            if (selectedRow == -1) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "Please select an appointment to reschedule.");
+                return;
+            }
+
+            // Get the appointment ID from the table
+            String appointmentID = (String) P_MyAppointment_Table.getValueAt(selectedRow, 0);
+
+            // Open a reschedule frame (similar to booking frame)
+            Patient_Reschedule_Appointment_Frame rescheduleFrame = 
+                    new Patient_Reschedule_Appointment_Frame(this.patientID, appointmentID);
+            rescheduleFrame.setVisible(true);
+            rescheduleFrame.setLocationRelativeTo(null);
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_Reschedule_ButtonActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton P_BookAppintment_Button;
+    private javax.swing.JButton P_CancelAppointment_Label;
     private javax.swing.JTable P_MyAppointment_Table;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton P_Reschedule_Button;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables

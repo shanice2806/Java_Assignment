@@ -83,12 +83,9 @@ private static String expiryStatus(java.time.LocalDate exp, java.time.LocalDate 
 }
 
 private void loadExpiryStatusTable() {
-
     String[][] inv = File_Handling.read("inventory", 7);
-
     String[][] sup = File_Handling.read("supplies", 8);
 
-    // map itemID -> name (for display)
     java.util.Map<String, String> nameByItem = new java.util.HashMap<>();
     for (String[] r : sup) {
         if (r == null || r.length < 2) continue;

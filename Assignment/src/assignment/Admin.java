@@ -72,13 +72,13 @@ public final class Admin {
         for (JTextComponent f : fields) if (f != null) f.setText("");
     }
     
-    //Keep Existing Value unless got Input
+    //KeepeExisting value unless got input
     public static String editOrKeep(String current, JTextComponent field) {
         if (field == null) return current;
         String v = field.getText();
         if (v == null) return current;
-        v = v.replaceFirst("^\\s+", "");   // left-trim only
-        v = v.replace("|", "/");           // don't break pipe-separated files
+        v = v.replaceFirst("^\\s+", "");
+        v = v.replace("|", "/");
         return v.isEmpty() ? current : v;
     }
     
@@ -136,11 +136,9 @@ public static boolean deleteRoleRow(String roleFile, int roleCols, int userIdInd
 // Trim null to "", compare case-insensitively everywhere
 public static String t(String s) { return (s == null) ? "" : s.trim(); }
 
-/** Find the first row whose key column equals key (ignore case). Returns -1 if not found.
-     * @param table
-     * @param keyCol
-     * @param key
-     * @return  */
+
+
+//Find the first row whose key column equals key.
 public static int findIndex(String[][] table, int keyCol, String key) {
     String k = t(key);
     for (int i = 0; i < table.length; i++) {
@@ -152,7 +150,7 @@ public static int findIndex(String[][] table, int keyCol, String key) {
     return -1;
 }
 
-/** If row is shorter than expected, pad it (so you can index safely). */
+//If row is shorter than expected
 public static String[] pad(String[] row, int expected) {
     if (row == null) return new String[expected];
     return (row.length < expected) ? java.util.Arrays.copyOf(row, expected) : row;
