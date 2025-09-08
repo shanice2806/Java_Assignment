@@ -77,10 +77,10 @@ public class Doctor {
     private final String doctorId;
     private final String baseFolder;
 
-    private final Map<String,Patient> patients = new LinkedHashMap<>();
-    private final List<Appointment> appts = new ArrayList<>();
-    private final List<MedicalRecord> records = new ArrayList<>();
-    private final List<Prescription> prescriptions = new ArrayList<>();
+    private final Map<String,Patient> patient = new LinkedHashMap<>();
+    private final List<Appointment> appt = new ArrayList<>();
+    private final List<MedicalRecord> record = new ArrayList<>();
+    private final List<Prescription> prescription = new ArrayList<>();
     private final Map<String,String> itemNameById = new HashMap<>(); // supplies map
     
 
@@ -93,6 +93,12 @@ public class Doctor {
         this.baseFolder = baseFolder;
         this.doctorId = doctorId;
         this.store = new File_Handling_Doctor(baseFolder);
+        System.out.println("Base = " + store.getBaseFolder());
+        store.debugProbe(Doctor.FN_PATIENT);
+        System.out.println("[DEBUG] reading patients...");
+        System.out.println("[DEBUG] loaded patients: " + patient.size());
+        System.out.println("[DEBUG] patient ids: " + patient.keySet());        // should print ".../src/assignment/Data/supplies exists? true"
+        debugDumpFirstLines();
         loadAll();
     }
 
@@ -105,7 +111,7 @@ public class Doctor {
         loadAppointments();
         loadMedicalRecords();
         loadPrescriptions();
-        appts.sort(Comparator.comparing(a -> a.dateTime));
+        appt.sort(Comparator.comparing(a -> a.dateTime));
     }
 
     private void loadSupplies() {
@@ -117,106 +123,217 @@ public class Doctor {
     }
 
     private void loadPatients() {
-        for (Map<String,String> r : store.readFileAsTable(FN_PATIENT, DELIM)) {
-            String id = val(r,"patientID","PatientID");
-            if (id.isBlank()) continue;
-            patients.put(id, new Patient(
-                id,
-                val(r,"fullName","name","FullName"),
-                val(r,"gender","Gender"),
-                val(r,"DOB","dob"),
-                val(r,"contact_no","contact","Contact"),
-                val(r,"chronicConditions","conditions","ChronicConditions"),
-                val(r,"allergies","Allergies")
-            ));
-        }
+    // Try header-aware first
+    for (Map<String,String> r : store.readFileAsTable(FN_PATIENT, DELIM)) {
+        String id   = val(r, "patientID", "id");
+        String name = val(r, "fullName", "name");
+        String gen  = val(r, "gender");
+        String dob  = val(r, "DOB", "dob");
+        String tel  = val(r, "contact_no", "contact");
+        String cond = val(r, "chronicConditions", "conditions");
+        String alg  = val(r, "allergies", "allergy");
+        if (!id.isBlank()) patient.put(id, new Patient(id, name, gen, dob, tel, cond, alg));
     }
+    if (!patient.isEmpty()) return; // parsed with header
+
+    // ---- No-header fallback (fixed positions) ----
+    java.util.List<String> lines = store.readFile(FN_PATIENT);
+    for (String line : lines) {
+        if (isHeaderLine(line, "patientid","fullname","gender")) continue;
+        String[] a = line.split("\\|", -1);
+        String id   = tok(a, 0);
+        String name = tok(a, 2);
+        String dob  = tok(a, 5);
+        String gen  = tok(a, 6);
+        String tel  = tok(a, 7);
+        String cond = tok(a, 11);
+        String alg  = tok(a, 12);
+        if (!id.isBlank()) patient.put(id, new Patient(id, name, gen, dob, tel, cond, alg));
+    }
+}
+
+
 
     private void loadAppointments() {
-        DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        DateTimeFormatter tf = DateTimeFormatter.ofPattern("HH:mm");
-        for (Map<String,String> r : store.readFileAsTable(FN_APPOINTMENT, DELIM)) {
-            String did = val(r,"DoctorID","doctorID");
-            if (!doctorId.equalsIgnoreCase(did)) continue;           // only this doctor’s
-            try {
-                LocalDate d = LocalDate.parse(val(r,"AppointmentDate"), df);
-                LocalTime t = LocalTime.parse(val(r,"Time"), tf);
-                appts.add(new Appointment(
-                    val(r,"AppointmentID"),
-                    val(r,"PatientID","patientID"),
+    DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    DateTimeFormatter tf = DateTimeFormatter.ofPattern("HH:mm");
+
+    // Try header-aware first
+    for (Map<String,String> r : store.readFileAsTable(FN_APPOINTMENT, DELIM)) {
+        String did = val(r, "DoctorID","doctorID");
+        if (!doctorId.equalsIgnoreCase(did)) continue; // only this doctor's
+        if (!allDoctors() && !doctorId.equalsIgnoreCase(did)) continue;
+        try {
+            LocalDate d = LocalDate.parse(val(r,"AppointmentDate","date"), df);
+            LocalTime t = LocalTime.parse(val(r,"Time","time"), tf);
+            appt.add(new Appointment(
+                    val(r,"AppointmentID","apptId"),
+                    val(r,"patientID","PatientID"),
                     did,
-                    LocalDateTime.of(d,t),
-                    val(r,"Status"),
-                    val(r,"ReasonForVisit","reason")
-                ));
-            } catch (Exception ignore) { /* skip malformed rows */ }
-        }
+                    LocalDateTime.of(d, t),
+                    val(r,"Status","status"),
+                    val(r,"ReasonForVisit","reason")));
+        } catch (Exception ignored) {}
     }
+    if (!appt.isEmpty()) return;
+
+    // ---- No-header fallback (fixed positions) ----
+    java.util.List<String> lines = store.readFile(FN_APPOINTMENT);
+    for (String line : lines) {
+        if (isHeaderLine(line, "appointment")) continue;
+        String[] a = line.split("\\|", -1);
+        String apptId = tok(a, 0);
+        String pid    = tok(a, 1);
+        String did    = sniffDoctorId(a); // try to find D***
+        String date   = tok(a, 4);
+        String time   = tok(a, 5);
+        String status = tok(a, 6);
+        String reason = tok(a, 7);
+        if (!doctorId.isBlank() && !doctorId.equalsIgnoreCase(did)) continue;
+        try {
+            LocalDate d = LocalDate.parse(date, df);
+            LocalTime t = LocalTime.parse(time, tf);
+            appt.add(new Appointment(apptId, pid, did, LocalDateTime.of(d, t), status, reason));
+        } catch (Exception ignored) {}
+    }
+}
+
 
     private void loadMedicalRecords() {
-        DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        for (Map<String,String> r : store.readFileAsTable(FN_MEDICAL_RECORD, DELIM)) {
-            String did = val(r,"DoctorID","doctorID");
-            if (!doctorId.equalsIgnoreCase(did)) continue;
-            LocalDate d = parseDate(val(r,"Date","date"), df);
-            records.add(new MedicalRecord(
-                val(r,"RecordID","recordId","id"),
-                val(r,"PatientID","patientID"),
-                d,
-                val(r,"Diagnosis"),
-                val(r,"DoctorNote","note"),
-                did,
-                val(r,"TreatmentPlan","treatmentPlan"),
-                val(r,"Follow-up Required","followUpRequired","FollowUpRequired"),
-                val(r,"LabTestRequired","labTestRequired"),
-                val(r,"ReferralNeeded","referralNeeded"),
-                val(r,"RecordStatus","status")
-            ));
+    // Detect header or fallback
+    java.util.List<String> raw = store.readFile(FN_MEDICAL_RECORD);
+    if (raw.isEmpty()) return;
+
+    boolean hasHeader = raw.get(0).toLowerCase().contains("patient") ||
+                        raw.get(0).toLowerCase().contains("doctor");
+
+    java.util.List<java.util.Map<String,String>> rows;
+    if (hasHeader) {
+        rows = store.readFileAsTable(FN_MEDICAL_RECORD, DELIM);
+    } else {
+        rows = new java.util.ArrayList<>();
+        for (String ln : raw) {
+            if (ln == null || ln.isBlank()) continue;
+            String[] a = ln.split("\\|", -1);
+            if (a.length < 11) continue; // recordId..recordStatus (11+ cols)
+            java.util.Map<String,String> r = new java.util.LinkedHashMap<>();
+            r.put("recordID",          a[0]);
+            r.put("patientID",         a[1]);
+            r.put("date",              a[2]);
+            r.put("diagnosis",         a[3]);
+            r.put("doctorNote",        a[4]);
+            r.put("doctorID",          a[5]);
+            r.put("treatmentPlan",     a[6]);
+            r.put("followUpRequired",  a[7]);
+            r.put("labTestsRequired",  a[8]);
+            r.put("referralNeeded",    a[9]);
+            r.put("recordStatus",     (a.length>10 ? a[10] : ""));
+            rows.add(r);
         }
-        records.sort(Comparator.comparing(r -> r.date, Comparator.nullsLast(Comparator.naturalOrder())));
     }
 
+    DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    for (java.util.Map<String,String> r : rows) {
+        String did = val(r, "doctorID", "DoctorID");
+        //if (!doctorId.equalsIgnoreCase(did)) continue;    // keep only this doctor’s
+
+        LocalDate d = parseDate(val(r, "date", "Date"), df);
+        record.add(new MedicalRecord(
+                val(r, "recordID","RecordID"),
+                val(r, "patientID","PatientID"),
+                d,
+                val(r, "diagnosis","Diagnosis"),
+                val(r, "doctorNote","DoctorNote"),
+                did,
+                val(r, "treatmentPlan","TreatmentPlan"),
+                val(r, "followUpRequired","FollowUpRequired"),
+                val(r, "labTestsRequired","LabTestsRequired"),
+                val(r, "referralNeeded","ReferralNeeded"),
+                val(r, "recordStatus","RecordStatus")
+        ));
+    }
+    record.sort(java.util.Comparator.comparing(r -> r.date,
+            java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())));
+}
+
+
+
     private void loadPrescriptions() {
-        for (Map<String,String> r : store.readFileAsTable(FN_PRESCRIPTION, DELIM)) {
-            String did = val(r,"doctorID","DoctorID");
-            if (!doctorId.equalsIgnoreCase(did)) continue;
-            Prescription rx = new Prescription();
-            rx.preId = val(r,"preID","PreID");
-            rx.itemId = val(r,"itemID","ItemID");
-            rx.medicineName = itemNameById.getOrDefault(rx.itemId, rx.itemId);
-            rx.patientId = val(r,"patientID","PatientID");
-            rx.doctorId = did;
-            rx.preDate = val(r,"preDate","PreDate","Date");
-            rx.startDate = val(r,"startDate");
-            rx.endDate = val(r,"endDate");
-            rx.frequency = val(r,"frequency");
-            rx.dosage = val(r,"dosage");
-            rx.quantity = val(r,"quantity");
-            rx.instructions = val(r,"instructions");
-            rx.dispenseStatus = val(r,"dispenseStatus","DispenseStatus");
-            rx.therapyStatus = val(r,"therapyStatus","TherapyStatus");
-            prescriptions.add(rx);
+    java.util.List<String> raw = store.readFile(FN_PRESCRIPTION);
+    if (raw.isEmpty()) return;
+
+    boolean hasHeader = raw.get(0).toLowerCase().contains("patient") ||
+                        raw.get(0).toLowerCase().contains("doctor");
+
+    java.util.List<java.util.Map<String,String>> rows;
+    if (hasHeader) {
+        rows = store.readFileAsTable(FN_PRESCRIPTION, DELIM);
+    } else {
+        rows = new java.util.ArrayList<>();
+        for (String ln : raw) {
+            if (ln == null || ln.isBlank()) continue;
+            String[] a = ln.split("\\|", -1);
+            if (a.length < 13) continue; // preId..therapyStatus
+            java.util.Map<String,String> r = new java.util.LinkedHashMap<>();
+            r.put("preID",          a[0]);
+            r.put("itemID",         a[1]);
+            r.put("patientID",      a[2]);
+            r.put("doctorID",       a[3]);
+            r.put("preDate",        a[4]);
+            r.put("startDate",      a[5]);
+            r.put("endDate",        a[6]);
+            r.put("frequency",      a[7]);
+            r.put("dosage",         a[8]);
+            r.put("quantity",       a[9]);
+            r.put("instructions",   a[10]);
+            r.put("dispenseStatus", a[11]);
+            r.put("therapyStatus",  a[12]);
+            rows.add(r);
         }
     }
+
+    for (java.util.Map<String,String> r : rows) {
+        String did = val(r,"doctorID","DoctorID");
+        //if (!doctorId.equalsIgnoreCase(did)) continue;
+
+        Prescription rx = new Prescription();
+        rx.preId          = val(r,"preID","PreID");
+        rx.itemId         = val(r,"itemID","ItemID");
+        rx.patientId      = val(r,"patientID","PatientID");
+        rx.doctorId       = did;
+        rx.preDate        = val(r,"preDate","PreDate");
+        rx.startDate      = val(r,"startDate","StartDate");
+        rx.endDate        = val(r,"endDate","EndDate");
+        rx.frequency      = val(r,"frequency","Frequency");
+        rx.dosage         = val(r,"dosage","Dosage");
+        rx.quantity       = val(r,"quantity","Quantity");
+        rx.instructions   = val(r,"instructions","Instructions");
+        rx.dispenseStatus = val(r,"dispenseStatus","DispenseStatus");
+        rx.therapyStatus  = val(r,"therapyStatus","TherapyStatus");
+        prescription.add(rx);
+    }
+}
+
+
 
     /* ---------- Queries (used by frames) ---------- */
 
     public Optional<Appointment> nextAppointmentFrom(LocalDate from) {
         LocalDateTime start = from == null ? LocalDateTime.now() : from.atStartOfDay();
-        return appts.stream()
+        return appt.stream()
             .filter(a -> !"Cancelled".equalsIgnoreCase(a.status))
             .filter(a -> !a.dateTime.isBefore(start))
             .min(Comparator.comparing(a -> a.dateTime));
     }
 
     public long pendingApprovalsCount() {
-        return prescriptions.stream()
+        return prescription.stream()
             .filter(p -> "PENDING".equalsIgnoreCase(p.dispenseStatus))
             .count();
     }
 
     public List<Appointment> listAppointments(LocalDate from, LocalDate to) {
-        return appts.stream()
+        return appt.stream()
             .filter(a -> from==null || !a.dateTime.toLocalDate().isBefore(from))
             .filter(a -> to==null   || !a.dateTime.toLocalDate().isAfter(to))
             .sorted(Comparator.comparing(a -> a.dateTime))
@@ -224,21 +341,43 @@ public class Doctor {
     }
 
     public List<LocalDate> distinctAppointmentDates() {
-        return appts.stream().map(a -> a.dateTime.toLocalDate()).distinct().sorted().collect(Collectors.toList());
+        return appt.stream().map(a -> a.dateTime.toLocalDate()).distinct().sorted().collect(Collectors.toList());
     }
 
     public Patient findPatient(String key) {
         if (key == null) return null;
-        for (Patient p : patients.values()) {
-            if (p.id.equalsIgnoreCase(key) || safe(p.name).equalsIgnoreCase(key)) return p;
-        }
-        return null;
+    key = key.trim();
+    if (key.isEmpty()) return null;
+
+    // Fast path: if you store patients by id in the map, use it.
+    Patient byId = patient.get(key);
+    if (byId != null) return byId;
+
+    // Fallback: search by name
+    for (Patient p : patient.values()) {
+        if (safe(p.name).equalsIgnoreCase(key)) return p;
     }
+    return null;
+    }
+    // ===== Records =====
+public MedicalRecord findRecord( String patientId) {
+    if (patientId == null || patientId.isBlank()) return null;
+    return latestMedicalRecord(patientId);
+
+}
+
+// ===== Prescriptions =====
+public Prescription findPrescription( String patientId) {
+    if (patientId == null || patientId.isBlank()) return null;
+    return latestPrescription(patientId);
+
+}
+
     public void updatePatient(Patient p) {
     if (p == null || p.id == null || p.id.isEmpty()) return;
 
     // update in-memory cache
-    patients.put(p.id, p);
+    patient.put(p.id, p);
 
     // write back to disk
     savePatientToFile(p);
@@ -246,7 +385,10 @@ public class Doctor {
     private void savePatientToFile(Patient p) {
     try {
         java.util.List<String> lines = store.readFile(FN_PATIENT);
-        if (lines == null || lines.isEmpty()) return;
+        if (lines == null || lines.isEmpty()) {
+            lines = new ArrayList<>();
+    lines.add("patientID|fullName|gender|DOB|contact_no|chronicConditions|allergies");
+        }
 
         String header = lines.get(0);
         String[] cols = header.split("\\|", -1);
@@ -290,21 +432,21 @@ public class Doctor {
 
 
     public MedicalRecord latestMedicalRecord(String patientId) {
-        return records.stream()
+        return record.stream()
             .filter(r -> patientId.equalsIgnoreCase(r.patientId))
             .max(Comparator.comparing(r -> r.date, Comparator.nullsFirst(Comparator.naturalOrder())))
             .orElse(null);
     }
 
     public Prescription latestPrescription(String patientId) {
-        return prescriptions.stream()
+        return prescription.stream()
             .filter(r -> patientId.equalsIgnoreCase(r.patientId))
             .max(Comparator.comparing(r -> parseDateSafe(r.preDate)))
             .orElse(null);
     }
 
     public String patientName(String patientId) {
-        Patient p = patients.get(patientId);
+        Patient p = patient.get(patientId);
         return p == null ? patientId : p.name;
     }
 
@@ -312,17 +454,17 @@ public class Doctor {
 
     public void saveOrUpdatePrescription(Prescription rx) {
         // upsert by (patientId, itemId)
-        for (int i=0; i<prescriptions.size(); i++) {
-            Prescription p = prescriptions.get(i);
+        for (int i=0; i<prescription.size(); i++) {
+            Prescription p = prescription.get(i);
             if (eq(p.patientId, rx.patientId) && eq(p.itemId, rx.itemId)) {
-                prescriptions.set(i, rx);
+                prescription.set(i, rx);
                 persistPrescriptions();
                 return;
             }
         }
         // new
         if (isEmpty(rx.preId)) rx.preId = nextPreId();
-        prescriptions.add(rx);
+        prescription.add(rx);
         persistPrescriptions();
     }
 
@@ -331,8 +473,8 @@ public class Doctor {
         // header
         lines.add("preID|itemID|patientID|doctorID|preDate|startDate|endDate|frequency|dosage|quantity|instructions|dispenseStatus|therapyStatus");
         // rows
-        for (Prescription r : prescriptions) lines.add(rxToLine(r));
-        store.writeFile("prescription.txt", lines);
+        for (Prescription r : prescription) lines.add(rxToLine(r));
+        store.writeFile(FN_PRESCRIPTION, lines);
     }
     private void saveAppointmentStatusToFile(String apptId, String newStatus) {
     try {
@@ -371,7 +513,7 @@ public class Doctor {
 
     private String nextPreId() {
         int max = 0;
-        for (Prescription p : prescriptions) {
+        for (Prescription p : prescription) {
             String n = p.preId == null ? "" : p.preId.replaceAll("\\D+", "");
             try { max = Math.max(max, Integer.parseInt(n)); } catch (Exception ignore) {}
         }
@@ -382,10 +524,20 @@ public class Doctor {
     private static String val(Map<String,String> m, String... keys) {
         for (String k : keys) {
             String v = m.get(k);
-            if (v != null && !v.isEmpty()) return v.trim();
+            if (v != null ) return v;
         }
         return "";
     }
+    private static String get(String[] row, String[] header, String... keys) {
+    for (String k : keys) {
+        for (int i = 0; i < header.length; i++) {
+            if (k.equalsIgnoreCase(header[i])) {
+                return i < row.length ? row[i] : "";
+            }
+        }
+    }
+    return "";
+}
     private static String nz(String s){ return s==null? "" : s; }
     private static String safe(String s){ return s==null? "" : s; }
     private static boolean eq(String a,String b){ return nz(a).equalsIgnoreCase(nz(b)); }
@@ -405,7 +557,7 @@ public class Doctor {
     }
     public void updateAppointmentStatus (String apptId, String newStatus) {
         boolean changed = false;
-        for (Appointment a : appts) {
+        for (Appointment a : appt) {
             if (a.id.equals(apptId)) {
                 a.status = newStatus;
                 changed = true;
@@ -414,6 +566,55 @@ public class Doctor {
         }
         if (changed) saveAppointmentStatusToFile(apptId, newStatus);
     }
+    private void debugDumpFirstLines() {
+    String[] fns = { FN_PATIENT, FN_APPOINTMENT, FN_MEDICAL_RECORD, FN_PRESCRIPTION, FN_SUPPLIES };
+    for (String fn : fns) {
+        java.util.List<String> lines = store.readFile(fn);
+        System.out.println("[DEBUG] " + fn + " lines=" + lines.size());
+        if (!lines.isEmpty()) System.out.println("[DEBUG] " + fn + " header=" + lines.get(0));
+    }
+}
+    // ===== no-header helpers =====
+private static String tok(String[] a, int i) {
+    return (a != null && i >= 0 && i < a.length) ? a[i].trim() : "";
+}
+private static boolean looksLikeHeader(java.util.List<java.util.Map<String,String>> rows, String mustHaveKey) {
+    return !rows.isEmpty() && rows.get(0).containsKey(mustHaveKey);
+}
+private static boolean isHeaderLine(String line, String... hints) {
+    String x = line == null ? "" : line.toLowerCase();
+    for (String h : hints) if (x.contains(h.toLowerCase())) return true;
+    return false;
+}
+private static String sniffDoctorId(String[] a) {
+    for (String s : a) {
+        if (s != null && s.matches("D\\d+")) return s.trim();
+    }
+    return "";
+}
+private boolean allDoctors() {
+    return "D000".equalsIgnoreCase(doctorId) || isEmpty(doctorId);
+}
+// Latest medical record for a patient (by date)
+public MedicalRecord findLatestRecordForPatient(String patientId) {
+    return record.stream()
+        .filter(r -> eq(r.patientId, patientId))
+        .max(Comparator.comparing(r -> r.date,
+               Comparator.nullsLast(Comparator.naturalOrder())))
+        .orElse(null);
+}
+
+// Latest prescription for a patient (by preDate)
+public Prescription findLatestPrescriptionForPatient(String patientId) {
+    return prescription.stream()
+        .filter(rx -> eq(rx.patientId, patientId))
+        .max(Comparator.comparing(rx -> parseDateSafe(rx.preDate)))
+        .orElse(null);
+}
+
+
+
+
 }
 
 
