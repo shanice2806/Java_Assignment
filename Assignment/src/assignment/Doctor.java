@@ -369,10 +369,6 @@ private boolean eq(String a, String b) { return a == null ? b == null : a.equals
             .count();
     }
 
-    public List<LocalDate> distinctAppointmentDates() {
-        return appt.stream().map(a -> a.dateTime.toLocalDate()).distinct().sorted().collect(Collectors.toList());
-    }
-
     public Patient findPatient(String key) {
         if (key == null) return null;
     key = key.trim();
@@ -702,6 +698,23 @@ public java.util.List<java.time.LocalDate> listAppointmentDates() {
 private static boolean isBlank(String s) {
     return s == null || s.trim().isEmpty();
 }
+// inside Doctor.java
+public String getPatientName(String patientId) {
+    if (patientId == null || patientId.isBlank()) return "-";
+    return store.getPatientName(patientId);   // 'store' is your File_Handling_Doctor
+}
+// In Doctor.java
+public java.util.List<java.time.LocalDate> distinctAppointmentDates() {
+    if (appt.isEmpty()) loadAppointments();
+    return appt.stream()
+            .map(a -> a.dateTime == null ? null : a.dateTime.toLocalDate())
+            .filter(java.util.Objects::nonNull)
+            .distinct()
+            .sorted()
+            .collect(java.util.stream.Collectors.toList());
+}
+
+
 
 
 }
