@@ -86,6 +86,35 @@ public class Doctor_appointment extends javax.swing.JFrame {
         if (s.equalsIgnoreCase("All")) return null;
         return LocalDate.parse(s, DMY);
     }
+    private void refreshTable() {
+    if (model == null) return;                          // safety
+    if (current == null) current = java.util.List.of(); // never null
+
+    apptModel.setRowCount(0);
+
+    for (Doctor.Appointment a : current) {
+        String date = (a.dateTime == null)
+                ? "-"
+                : a.dateTime.toLocalDate().format(DMY);          // e.g., dd/MM/yyyy
+
+        String time = (a.dateTime == null)
+                ? "-"
+                : a.dateTime.toLocalTime().format(dateTime);     // e.g., HH:mm
+
+        apptModel.addRow(new Object[]{
+                a.id,
+                svc.getPatientName(a.patientId),
+                date,
+                time,
+                nz(a.status)                                       // "-" if null/blank
+        });
+    }
+}
+
+private static String nz(String s) {
+    return (s == null || s.isBlank()) ? "-" : s;
+}
+
     private JPopupMenu optionsMenu;
     private void initOptionsPopup(){
         optionsMenu = new JPopupMenu();
