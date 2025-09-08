@@ -73,6 +73,7 @@ public Guest_hospital_services_overview() {
         });
         jPanel1.add(txtSearchService, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 100, 114, -1));
 
+        btnSearchService.setBackground(new java.awt.Color(146, 173, 203));
         btnSearchService.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnSearchService.setText("Search");
         btnSearchService.addActionListener(new java.awt.event.ActionListener() {
@@ -121,6 +122,7 @@ public Guest_hospital_services_overview() {
         jLabel2.setText("APU Hospital ");
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 50, -1, -1));
 
+        btnRefresh.setBackground(new java.awt.Color(146, 173, 203));
         btnRefresh.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(new java.awt.event.ActionListener() {

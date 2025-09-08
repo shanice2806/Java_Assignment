@@ -4,16 +4,12 @@
  */
 package assignment;
 
-import java.awt.GridLayout;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -33,6 +29,18 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         loadProgramsViaHelper();   
         buildCaches();
+        
+                tblPrograms.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting()) return;
+            int row = tblPrograms.getSelectedRow();
+            if (row >= 0) {
+                String progId = String.valueOf(tblPrograms.getValueAt(row, 0));
+                String desc = descByName.getOrDefault(progId, "");
+                txtDescription.setText(desc);
+            } else {
+                txtDescription.setText("");
+            }
+        });
     }
 
     /**
@@ -79,6 +87,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         });
         jPanel1.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 190, 110, -1));
 
+        btnSearch.setBackground(new java.awt.Color(146, 173, 203));
         btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -115,6 +124,7 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
         });
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, -1, -1));
 
+        jButton1.setBackground(new java.awt.Color(146, 173, 203));
         jButton1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jButton1.setText("Register");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -159,64 +169,20 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-    int row = tblPrograms.getSelectedRow();
-    if (row < 0) {
-        JOptionPane.showMessageDialog(this, "Please select a program first.");
-        return;
-    }
 
-    // Get program details from the selected row
-    String progId   = File_Handling.standard(tblPrograms.getValueAt(row, 0).toString());
-    String progName = File_Handling.standard(tblPrograms.getValueAt(row, 1).toString());
+        int ok = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to register?(Register for only one person at a time.)",
+            "Confirm Registration",
+            JOptionPane.YES_NO_OPTION
+        );
+        if (ok != JOptionPane.YES_OPTION) ;
+        
+        Guest.openOnCommand(this,new register_healthcare_programs());
+        
+                
 
-    // Build input fields for guest info
-    JTextField tfName    = new JTextField();
-    JTextField tfContact = new JTextField();
-    JTextField tfEmail   = new JTextField();
-    JTextField tfic   = new JTextField();
-    
 
-    JPanel panel = new JPanel(new GridLayout(0, 1, 6, 6 ));
-    panel.add(new JLabel("Guest Name:"));
-    panel.add(tfName);
-    panel.add(new JLabel("Contact Number:"));
-    panel.add(tfContact);
-    panel.add(new JLabel("Email :"));
-    panel.add(tfEmail);
-    panel.add(new JLabel("IC number:"));
-    panel.add(tfic);
-    
-    // Show dialog
-    int result = JOptionPane.showConfirmDialog(
-            this, panel, "Guest Registration",
-            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-
-    if (result != JOptionPane.OK_OPTION) return;
-
-    // Read and sanitize values
-    String guest   = File_Handling.standard(tfName.getText());
-    String contact = File_Handling.standard(tfContact.getText());
-    String email   = File_Handling.standard(tfEmail.getText());
-
-    if (guest.isEmpty() || contact.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Name and Contact are required.");
-        return;
-    }
-
-    // Save record with File_Handling.append
-    try {
-        File_Handling.append("Guest",
-                new String[]{ progId, progName, guest, contact, email});
-    } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this, "Failed to save registration: " + ex.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
-        return;
-    }
-
-    JOptionPane.showMessageDialog(this,
-            "Guest registered successfully!\n\nProgram: " + progName +
-            "\nGuest: " + guest + "\nContact: " + contact,
-            "Success", JOptionPane.INFORMATION_MESSAGE);
 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -292,6 +258,15 @@ private void doSearch() {
 
     tblPrograms.setModel(model);
     txtDescription.setText("");
+    
+    tblPrograms.setRowHeight(30);
+    tblPrograms.getColumnModel().getColumn(0).setPreferredWidth(80);     
+    tblPrograms.getColumnModel().getColumn(1).setPreferredWidth(300);   
+    tblPrograms.getColumnModel().getColumn(2).setPreferredWidth(120);  
+    tblPrograms.getColumnModel().getColumn(3).setPreferredWidth(80);   
+    tblPrograms.getColumnModel().getColumn(4).setPreferredWidth(180);  
+    tblPrograms.getColumnModel().getColumn(5).setPreferredWidth(80);   
+    tblPrograms.getColumnModel().getColumn(6).setPreferredWidth(80);
 
 }
 
@@ -347,4 +322,6 @@ private void doSearch() {
 
     // Map Program Name -> Description (for quick display on row click)
     private final Map<String, String> descByName = new HashMap<>();
-}
+
+    }
+
