@@ -169,21 +169,21 @@ public class Guest_healthcare_programs extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    int row = tblPrograms.getSelectedRow();
+    if (row < 0) {
+        JOptionPane.showMessageDialog(this, "Please select a program first.");
+        return;
+    }
 
-        int ok = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to register?(Register for only one person at a time.)",
-            "Confirm Registration",
-            JOptionPane.YES_NO_OPTION
-        );
-        if (ok != JOptionPane.YES_OPTION) ;
-        
-        Guest.openOnCommand(this,new register_healthcare_programs());
-        
-                
+    int ok = JOptionPane.showConfirmDialog(
+        this,
+        "Are you sure you want to register? (Register for only one person at a time.)",
+        "Confirm Registration",
+        JOptionPane.YES_NO_OPTION
+    );
+    if (ok != JOptionPane.YES_OPTION) return;
 
-
-
+    Guest.openOnCommand(this, new register_healthcare_programs());
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
     private void loadProgramsViaHelper() {
@@ -234,7 +234,7 @@ private void doSearch() {
     ) {
         @Override public boolean isCellEditable(int r, int c) { return false; }
         @Override public Class<?> getColumnClass(int columnIndex) {
-            // columns 5 and 6 (0-based) are Capacity and Registered
+ 
             return (columnIndex >= 5) ? Integer.class : String.class;
         }
     };
@@ -281,7 +281,7 @@ private void doSearch() {
                     String line = sc.nextLine().trim();
                     if (line.isEmpty() || line.startsWith("#")) continue;
                     String[] p = line.split("\\|");
-                    if (p.length < 8) continue; // expect 8 fields
+                    if (p.length < 8) continue; 
                     for (int i = 0; i < p.length; i++) p[i] = p[i].trim();
                     out.add(p);
                 }

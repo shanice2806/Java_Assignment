@@ -219,7 +219,7 @@ public class guest_browse extends javax.swing.JFrame {
 
         jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download__1_-removebg-preview (1).png"))); // NOI18N
 
-        cboLang.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "EN", "MLY", "ZH" }));
+        cboLang.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "EN", "MLY" }));
         cboLang.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cboLangActionPerformed(evt);
@@ -245,9 +245,9 @@ public class guest_browse extends javax.swing.JFrame {
                         .addComponent(jLabel13)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cboLang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(35, 35, 35))
+                .addGap(47, 47, 47))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -343,7 +343,6 @@ public class guest_browse extends javax.swing.JFrame {
         String choice = (String) jComboBox1.getSelectedItem();
         if (choice == null || choice.startsWith("--")) return; // ignore placeholders
 
-        // Localized confirm
         String msg = switch (currentLang) {
             case EN  -> "Open \"" + choice + "\" ?";
             case MLY -> "Buka \"" + choice + "\" ?";
@@ -356,7 +355,7 @@ public class guest_browse extends javax.swing.JFrame {
         if (Yes != JOptionPane.YES_OPTION) return;
 
         javax.swing.JFrame myMain;
-        // Handle translated labels too
+
         switch (choice) {
             // EN
             case "A Doctor"            -> myMain = new Guest_hospital_services_overview();
@@ -398,23 +397,23 @@ public class guest_browse extends javax.swing.JFrame {
     Object sel = cboLang.getSelectedItem();
         if (sel == null) return;
         String s = sel.toString().trim().toUpperCase();
-        if (s.startsWith("EN"))               setLanguage(Lang.EN);
+        if (s.startsWith("EN"))               
+            setLanguage(Lang.EN);
         else if (s.startsWith("MLY") || s.startsWith("BM")) setLanguage(Lang.MLY);
 
     
     // TODO add your handling code here:
     }//GEN-LAST:event_cboLangActionPerformed
     private void setLanguage(Lang lang) {       
-currentLang = lang;
-        updatingLang = true; // prevent feature-combo events during relabel/model changes
+        currentLang = lang;
+        updatingLang = true; 
         try {
             switch (lang) {
                 case EN  -> applyEnglish();
                 case MLY -> applyMalay();
             }
-            // (Optional) don't auto-trigger anything:
-            // jComboBox1.setSelectedIndex(-1);
-        } finally {
+
+            } finally {
             updatingLang = false;
         }
     }

@@ -278,7 +278,9 @@ public class register extends javax.swing.JFrame {
         String allergy = File_Handling.standard(tfA.getText());
         String emergencyConNum= File_Handling.standard(tfECN.getText());
 
-        if (pid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||nationality.isEmpty()||ic.isEmpty()||dob.isEmpty()||gender.isEmpty()||insurance.isEmpty()||blood.isEmpty()||chronic.isEmpty()||address.isEmpty()||allergy.isEmpty()||emergencyConNum.isEmpty()) {
+        if (pid.isEmpty() || uid.isEmpty() ||name.isEmpty() || pwd.isEmpty()|| conNum.isEmpty()||email.isEmpty()||nationality.isEmpty()
+            ||ic.isEmpty()||dob.isEmpty()||gender.isEmpty()||insurance.isEmpty()||blood.isEmpty()||chronic.isEmpty()||address.isEmpty()
+            ||allergy.isEmpty()||emergencyConNum.isEmpty()) {
             JOptionPane.showMessageDialog(this, "All fields are required.");
             return;
         }
@@ -301,7 +303,7 @@ public class register extends javax.swing.JFrame {
 
         Admin.clearField(tfPID,tfUID,tfP,tfFN,tfCN,tfE,tfCC,tfA,tfAdd,tfECN,tfN,tfDOB,tfIC,tfIP);
         cbBT.setSelectedIndex(0);  
-        cbBT.setSelectedIndex(0);
+        cbG.setSelectedIndex(0);
         
         
 

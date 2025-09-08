@@ -351,9 +351,9 @@
                           </Group>
                           <EmptySpace pref="47" max="32767" attributes="0"/>
                           <Component id="jButton1" min="-2" pref="164" max="-2" attributes="0"/>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Component id="cboLang" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="47" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -461,10 +461,9 @@
                 <Component class="javax.swing.JComboBox" name="cboLang">
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="3">
+                      <StringArray count="2">
                         <StringItem index="0" value="EN"/>
                         <StringItem index="1" value="MLY"/>
-                        <StringItem index="2" value="ZH"/>
                       </StringArray>
                     </Property>
                   </Properties>
