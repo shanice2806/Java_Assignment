@@ -98,7 +98,7 @@ public class Doctor_appointment extends javax.swing.JFrame {
 }
 
 // unchanged; parse with the same DATE_OPT used above
-private java.time.LocalDate parseComboDate(javax.swing.JComboBox<String> combo) {
+    private java.time.LocalDate parseComboDate(javax.swing.JComboBox<String> combo) {
     Object sel = combo.getSelectedItem();
     if (sel == null) return null;
     String s = sel.toString();
@@ -134,7 +134,7 @@ private java.time.LocalDate parseComboDate(javax.swing.JComboBox<String> combo) 
     }
 }
 
-private static String nz(String s) {
+    private static String nz(String s) {
     return (s == null || s.isBlank()) ? "-" : s;
 }
 
@@ -385,18 +385,18 @@ private static String nz(String s) {
     private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
         // TODO add your handling code here:
         // Confirm button
-    int row = tblAppts.getSelectedRow();
-if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
+        int row = tblAppts.getSelectedRow();
+        if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
 
-String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
-boolean ok = Doctor.updateAppointmentStatus(apptId, "CONFIRMED");  // or COMPLETED / CANCELLED
-if (!ok) {
-    JOptionPane.showMessageDialog(this, "Could not update status.");
-    return;
+        String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
+        boolean ok = Doctor.updateAppointmentStatus(apptId, "CONFIRMED");  // or COMPLETED / CANCELLED
+        if (!ok) {
+        JOptionPane.showMessageDialog(this, "Could not update status.");
+        return;
 }
 
-svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
-btnSearchActionPerformed(null);           // <<< refresh the table
+        svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
+        btnSearchActionPerformed(null);           // <<< refresh the table
 
 
 
@@ -405,18 +405,18 @@ btnSearchActionPerformed(null);           // <<< refresh the table
     private void btnCompleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteActionPerformed
         // TODO add your handling code here:
         // Complete button (same pattern)
-    int row = tblAppts.getSelectedRow();
-if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
+        int row = tblAppts.getSelectedRow();
+        if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
 
-String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
-boolean ok = Doctor.updateAppointmentStatus(apptId, "COMPLETED");  // or COMPLETED / CANCELLED
-if (!ok) {
-    JOptionPane.showMessageDialog(this, "Could not update status.");
-    return;
+        String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
+        boolean ok = Doctor.updateAppointmentStatus(apptId, "COMPLETED");  // or COMPLETED / CANCELLED
+        if (!ok) {
+        JOptionPane.showMessageDialog(this, "Could not update status.");
+        return;
 }
 
-svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
-btnSearchActionPerformed(null);           // <<< refresh the table
+        svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
+        btnSearchActionPerformed(null);           // <<< refresh the table
            // your existing refresh
 
 
@@ -426,17 +426,17 @@ btnSearchActionPerformed(null);           // <<< refresh the table
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         // TODO add your handling code here:
         int row = tblAppts.getSelectedRow();
-if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
+        if (row < 0) { JOptionPane.showMessageDialog(this, "Select an appointment."); return; }
 
-String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
-boolean ok = Doctor.updateAppointmentStatus(apptId, "CANCELLED");  // or COMPLETED / CANCELLED
-if (!ok) {
-    JOptionPane.showMessageDialog(this, "Could not update status.");
-    return;
+        String apptId = apptModel.getValueAt(row, 0).toString(); // hidden/first col = ID
+        boolean ok = Doctor.updateAppointmentStatus(apptId, "CANCELLED");  // or COMPLETED / CANCELLED
+        if (!ok) {
+        JOptionPane.showMessageDialog(this, "Could not update status.");
+        return;
 }
 
-svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
-btnSearchActionPerformed(null);           // <<< refresh the table
+        svc.applySessionOverlayToMemory(apptId);  // <<< update the in-memory row
+        btnSearchActionPerformed(null);           // <<< refresh the table
            // your existing refresh
 
 
