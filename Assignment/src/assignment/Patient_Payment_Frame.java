@@ -29,17 +29,17 @@ public class Patient_Payment_Frame extends javax.swing.JFrame {
     
     private void loadBillDetails() {
         // Read billing.txt
-        String[][] bills = File_Handling.read("billing.txt", 10); // 10 columns
+        String[][] bills = File_Handling.read("billing", 13); // 13 columns
         for (String[] row : bills) {
             if (row[0].equals(billID) && row[1].equals(patientID)) {
-                P_BillId_Label.setText(row[0]);
-                P_Doctor_Label.setText(row[2]);
-                P_Description_Label.setText(row[3]);
-                P_Service_Label.setText(row[5]);
-                P_IssueDate_Label.setText(row[6]);
-                P_DueDate_Label.setText(row[7]);
-                P_Insurance_Label.setText(row[8]);
-                P_Amount_Label.setText(row[9]);
+                P_BillId_Label.setText(row[0]);          // Bill ID
+                P_Doctor_Label.setText(row[10]);         // DoctorID
+                P_Description_Label.setText(row[11]);    // Description
+                P_Service_Label.setText(row[2]);         // Service Type
+                P_IssueDate_Label.setText(row[5]);       // Issue Date
+                P_DueDate_Label.setText(row[6]);         // Due Date
+                P_Insurance_Label.setText(row[9]);       // Insurance
+                P_Amount_Label.setText(row[3]);          // Amount
                 return;
             }
         }
@@ -359,7 +359,7 @@ public class Patient_Payment_Frame extends javax.swing.JFrame {
             }
 
             // 1. Update billing.txt using File_Handling
-            String[][] bills = File_Handling.read("billing", 5); // assuming 5 columns: BillID|PatientID|...|Status
+            String[][] bills = File_Handling.read("billing", 13); 
             boolean updated = false;
             for (int i = 0; i < bills.length; i++) {
                 if (bills[i][0].equals(billID) && bills[i][1].equals(patientID)) {
@@ -383,7 +383,7 @@ public class Patient_Payment_Frame extends javax.swing.JFrame {
             String receiptNo = billID; // use BillID as receipt
 
             String[] record = {paymentID, patientID, billID, amount, datePaid, paymentMethod, receiptNo};
-            File_Handling.append("payment_record.txt", record);
+            File_Handling.append("payment_record", record);
 
             JOptionPane.showMessageDialog(this, "Payment successful!");
             this.dispose();

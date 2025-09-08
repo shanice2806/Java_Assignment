@@ -6,6 +6,7 @@ package assignment;
 
 import java.awt.Color;
 import java.awt.Component;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -131,6 +132,11 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
 
         P_PayBill_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_PayBill_Button.setText("Pay Bill");
+        P_PayBill_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                P_PayBill_ButtonActionPerformed(evt);
+            }
+        });
 
         P_ViewPayRecord_Button.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_ViewPayRecord_Button.setText("View Payment Record");
@@ -186,8 +192,20 @@ public class Patient_Payments_Panel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void P_ViewPayRecord_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_ViewPayRecord_ButtonActionPerformed
-        // TODO add your handling code here:
+        // Open Patient_AllBills_Frame
+        Patient_AllBills_Frame frame = new Patient_AllBills_Frame(patientID);
+        frame.setVisible(true);
+// TODO add your handling code here:
     }//GEN-LAST:event_P_ViewPayRecord_ButtonActionPerformed
+
+    private void P_PayBill_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_PayBill_ButtonActionPerformed
+       JOptionPane.showMessageDialog(this,
+            "Please select the bill you want to pay from the list first.",
+            "Select Bill",
+            JOptionPane.INFORMATION_MESSAGE); 
+
+// TODO add your handling code here:
+    }//GEN-LAST:event_P_PayBill_ButtonActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
