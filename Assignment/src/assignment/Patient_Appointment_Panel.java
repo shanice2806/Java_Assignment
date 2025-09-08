@@ -70,6 +70,7 @@ public class Patient_Appointment_Panel extends javax.swing.JPanel {
         jLabel1.setText("MY APPOINTMENTS");
 
         P_MyAppointment_Table.setBackground(new java.awt.Color(194, 208, 223));
+        P_MyAppointment_Table.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         P_MyAppointment_Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},

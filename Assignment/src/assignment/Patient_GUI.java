@@ -28,6 +28,16 @@ public class Patient_GUI extends javax.swing.JFrame {
      public Patient getPatient() {
         return this.patient;
     }
+     
+    // Generic method to switch content
+    private void switchMainContentPanel(javax.swing.JPanel panel) {
+        P_Main_Content_Panel.removeAll();               // Clear old content
+        P_Main_Content_Panel.setLayout(new BorderLayout());  
+        P_Main_Content_Panel.add(panel, BorderLayout.CENTER);  // Add new panel
+        P_Main_Content_Panel.revalidate();             // Refresh layout
+        P_Main_Content_Panel.repaint();                // Redraw
+        panel.setPreferredSize(P_Main_Content_Panel.getSize());
+    }
 
     /**
      * Creates new form Patient_Dashboard_Frame
@@ -270,45 +280,21 @@ public class Patient_GUI extends javax.swing.JFrame {
     }//GEN-LAST:event_P_Log_Out_ButtonActionPerformed
 
     private void P_Profile_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Profile_ButtonActionPerformed
-   Patient_Profile_Panel profilePanel = new Patient_Profile_Panel(this.patient); // Make sure this class exists
-
-    P_Main_Content_Panel.removeAll(); // Clear old content
-    P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
-    P_Main_Content_Panel.add(profilePanel, BorderLayout.CENTER); // Add new panel
-    P_Main_Content_Panel.revalidate(); // Refresh layout
-    P_Main_Content_Panel.repaint();    // Redraw
+        switchMainContentPanel(new Patient_Profile_Panel(this.patient));
     }//GEN-LAST:event_P_Profile_ButtonActionPerformed
 
     private void P_Appointments_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Appointments_ButtonActionPerformed
-        Patient_Appointment_Panel appointmentPanel = new Patient_Appointment_Panel(this.patient.getPatientID()); // Make sure this class exists
-        
-        P_Main_Content_Panel.removeAll(); // Clear old content
-        P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
-        P_Main_Content_Panel.add(appointmentPanel, BorderLayout.CENTER); // Add new panel
-        P_Main_Content_Panel.revalidate(); // Refresh layout
-        P_Main_Content_Panel.repaint();    // Redraw
-
+        switchMainContentPanel(new Patient_Appointment_Panel(this.patient.getPatientID()));
     }//GEN-LAST:event_P_Appointments_ButtonActionPerformed
 
     private void P_Medical_Records_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Medical_Records_ButtonActionPerformed
         Patient_Medical_Records_Panel medicalPanel = new Patient_Medical_Records_Panel(this.patient);
         medicalPanel.loadMedicalRecords(this.patient.getPatientID());
-        P_Main_Content_Panel.removeAll(); // Clear old content
-        P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
-        P_Main_Content_Panel.add(medicalPanel, BorderLayout.CENTER); // Add new panel
-        P_Main_Content_Panel.revalidate(); // Refresh layout
-        P_Main_Content_Panel.repaint();    // Redraw
-
+        switchMainContentPanel(medicalPanel);
     }//GEN-LAST:event_P_Medical_Records_ButtonActionPerformed
 
     private void P_Payments_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_P_Payments_ButtonActionPerformed
-        Patient_Payments_Panel paymentsPanel = new Patient_Payments_Panel(this.patient); 
-
-        P_Main_Content_Panel.removeAll(); // Clear old content
-        P_Main_Content_Panel.setLayout(new BorderLayout()); // Ensure layout is set
-        P_Main_Content_Panel.add(paymentsPanel, BorderLayout.CENTER); // Add new panel
-        P_Main_Content_Panel.revalidate(); // Refresh layout
-        P_Main_Content_Panel.repaint(); // Redraw
+        switchMainContentPanel(new Patient_Payments_Panel(this.patient));
     }//GEN-LAST:event_P_Payments_ButtonActionPerformed
     
     /**

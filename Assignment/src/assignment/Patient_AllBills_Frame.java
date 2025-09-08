@@ -24,6 +24,7 @@ public class Patient_AllBills_Frame extends javax.swing.JFrame {
         this.patientID = patientID;
         initComponents();
         loadAllBills();
+        this.setLocationRelativeTo(null);
     }
     
      private void loadAllBills() {

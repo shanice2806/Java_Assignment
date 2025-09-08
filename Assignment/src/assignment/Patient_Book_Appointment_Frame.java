@@ -74,6 +74,8 @@ public class Patient_Book_Appointment_Frame extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+
         jLabel1.setBackground(new java.awt.Color(146, 173, 203));
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(146, 173, 203));
