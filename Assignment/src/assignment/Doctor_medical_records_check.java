@@ -197,7 +197,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         btnMore.addActionListener(ev -> optionsMenu.show(btnMore, 0, btnMore.getHeight()));
     }
 
-public void reloadForPatient(String patientId) {
+    public void reloadForPatient(String patientId) {
     Doctor.Patient p = svc.findPatient(patientId);
     
     if (p==null){
