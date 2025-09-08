@@ -289,7 +289,6 @@ public class Admin_Edit_Doctor extends javax.swing.JFrame {
             ? Admin.editOrKeep(ur[2], tfP) 
             : Admin.t(tfP.getText());
 
-    // From patient.txt
     dr[2]  = newFullName;                            
     dr[4]  = Admin.editOrKeep(dr[4],  tfCN);    
     dr[5]  = Admin.editOrKeep(dr[5],  tfE);      

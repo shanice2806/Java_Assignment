@@ -258,7 +258,7 @@ public class Admin_Add_Healthcare_Program extends javax.swing.JFrame {
         javax.swing.JOptionPane.showMessageDialog(this, "Capacity must be a positive number.");
         return;
     }  
-     String[][] data = File_Handling.read("program", 8); // programID|title|desc|date|time|venue|capacity|available
+     String[][] data = File_Handling.read("program", 8);
     for (String[] row : data) {
         if (row != null && row.length > 0 &&
             row[0] != null && row[0].trim().equalsIgnoreCase(id)) {
@@ -272,7 +272,7 @@ public class Admin_Add_Healthcare_Program extends javax.swing.JFrame {
         id, title, desc, date, time, venue,
         String.valueOf(capacity), String.valueOf(capacity)
     };
-    File_Handling.append("program", newRow);   // writes to src/assignment/Data/program
+    File_Handling.append("program", newRow);  
 
     JOptionPane.showMessageDialog(this, "Program added successfully!");
 

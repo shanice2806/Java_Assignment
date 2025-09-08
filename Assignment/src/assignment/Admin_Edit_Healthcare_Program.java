@@ -301,7 +301,6 @@ String id = (tfID.getText() == null) ? "" : tfID.getText().trim();
     tfC.setText(r[6]);
 
     JOptionPane.showMessageDialog(this, "Program found. You can edit the fields now.");
-// TODO add your handling code here:
     }//GEN-LAST:event_btnEnterActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
