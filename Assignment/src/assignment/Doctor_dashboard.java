@@ -31,6 +31,7 @@ public class Doctor_dashboard extends JFrame {
 
     // ===== injected at login =====
     private final String doctorId;
+    private final Doctor svc;
     private String doctorName;
     private String specialization;
 
@@ -42,15 +43,16 @@ public class Doctor_dashboard extends JFrame {
 
     // ---- no-arg ctor for testing / NetBeans main ----
     public Doctor_dashboard() {
-        this("D000");
+        this("D000", "Demo Doctor", "General");
     }
 
     // ---- real ctor used by Login ----
-    public Doctor_dashboard(String doctorId) {
+    public Doctor_dashboard(String doctorId, String name, String specialization) {
+        this.svc = new Doctor(Doctor.DEFAULT_BASE, doctorId);
         this.doctorId = doctorId;
-        Map<String,String> d = fhd.findDoctor(doctorId);
-        this.doctorName     = d.getOrDefault("doctorName", "");
-        this.specialization = d.getOrDefault("speciality", "");
+        this.doctorName = doctorName;
+        this.specialization = specialization;
+
         
 
         initComponents(); // build UI first
@@ -504,7 +506,7 @@ public class Doctor_dashboard extends JFrame {
 
     private void btnFindPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFindPatientActionPerformed
         // TODO add your handling code here:
-        new Doctor_medical_records_check().setVisible(true);
+        new Doctor_medical_records_check(svc.getDoctorId()).setVisible(true);
     }//GEN-LAST:event_btnFindPatientActionPerformed
 
     private void btnPrescribeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescribeActionPerformed
@@ -527,7 +529,7 @@ public class Doctor_dashboard extends JFrame {
      */
     public static void main(String args[]) {
     java.awt.EventQueue.invokeLater(() -> {
-        new Doctor_dashboard("D000").setVisible(true);
+        new Doctor_dashboard("D000", "Demo Doctor", "General").setVisible(true);
     });
 }
 
