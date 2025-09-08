@@ -18,12 +18,22 @@ public class Doctor {
     private static final String FN_PRESCRIPTION   = "prescription";
     private static final String FN_SUPPLIES       = "supplies";
     private static final String FN_INVENTORY      = "inventory";
+    // Appointments date/time formats
+    private static final java.time.format.DateTimeFormatter APPT_DATE =
+        java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;        // yyyy-MM-dd
+    private static final java.time.format.DateTimeFormatter APPT_TIME =
+        java.time.format.DateTimeFormatter.ofPattern("HH:mm");    // 09:00
+    private static final java.time.format.DateTimeFormatter APPT_DT_ISO =
+        java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME;   // 2025-08-20T09:00
+    private static final java.time.format.DateTimeFormatter APPT_DT_SPACE =
+        java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"); // 2025-08-20 09:00
+
 
 
     
     public static class Appointment {
         public  String id, patientId, doctorId, status, reason;
-        public  LocalDateTime dateTime;
+        public  java.time.LocalDateTime dateTime;
         public Appointment(String id, String patientId, String doctorId,
                            LocalDateTime dt, String status, String reason) {
             this.id=id; this.patientId=patientId; this.doctorId=doctorId;
@@ -155,48 +165,75 @@ public class Doctor {
 
 
     private void loadAppointments() {
+    appt.clear();
+
     DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     DateTimeFormatter tf = DateTimeFormatter.ofPattern("HH:mm");
 
-    // Try header-aware first
-    for (Map<String,String> r : store.readFileAsTable(FN_APPOINTMENT, DELIM)) {
-        String did = val(r, "DoctorID","doctorID");
-        if (!doctorId.equalsIgnoreCase(did)) continue; // only this doctor's
-        if (!allDoctors() && !doctorId.equalsIgnoreCase(did)) continue;
-        try {
-            LocalDate d = LocalDate.parse(val(r,"AppointmentDate","date"), df);
-            LocalTime t = LocalTime.parse(val(r,"Time","time"), tf);
-            appt.add(new Appointment(
-                    val(r,"AppointmentID","apptId"),
-                    val(r,"patientID","PatientID"),
-                    did,
-                    LocalDateTime.of(d, t),
-                    val(r,"Status","status"),
-                    val(r,"ReasonForVisit","reason")));
-        } catch (Exception ignored) {}
-    }
-    if (!appt.isEmpty()) return;
+    // ---------- Header-aware read ----------
+    try {
+        for (Map<String,String> r : store.readFileAsTable(FN_APPOINTMENT, DELIM)) {
+            String did = val(r, "DoctorID", "doctorID", "doctorId", "docId");
+            if (!allDoctors() && !eq(did, doctorId)) continue;
 
-    // ---- No-header fallback (fixed positions) ----
+            java.time.LocalDate d = null;
+            java.time.LocalTime t = null;
+            try { d = java.time.LocalDate.parse(val(r,"AppointmentDate","date","Date"), df); } catch (Exception ignored) {}
+            try { t = java.time.LocalTime.parse(val(r,"Time","time","Time"), tf); }            catch (Exception ignored) {}
+            if (d == null) continue;
+            if (t == null) t = java.time.LocalTime.MIDNIGHT;
+
+            appt.add(new Appointment(
+                    val(r, "AppointmentID", "apptID", "id"),
+                    val(r, "patientID", "PatientID", "pid"),
+                    did,
+                    java.time.LocalDateTime.of(d, t),
+                    val(r, "Status", "status", "apptStatus"),
+                    val(r, "ReasonForVisit", "reason", "Reason")
+            ));
+        }
+    } catch (Exception ignored) {}
+
+    if (!appt.isEmpty()) {
+        appt.sort(java.util.Comparator.comparing(a -> a.dateTime, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())));
+        return;
+    }
+
+    // ---------- No-header fallback (fixed positions) ----------
     java.util.List<String> lines = store.readFile(FN_APPOINTMENT);
     for (String line : lines) {
         if (isHeaderLine(line, "appointment")) continue;
+
         String[] a = line.split("\\|", -1);
         String apptId = tok(a, 0);
         String pid    = tok(a, 1);
-        String did    = sniffDoctorId(a); // try to find D***
-        String date   = tok(a, 4);
+        String date   = tok(a, 2);
+        String did    = sniffDoctorId(a);      // keep your helper; or tok(a, 3) if fixed
         String time   = tok(a, 5);
         String status = tok(a, 6);
         String reason = tok(a, 7);
-        if (!doctorId.isBlank() && !doctorId.equalsIgnoreCase(did)) continue;
+
+        if (!allDoctors() && !eq(did, doctorId)) continue;
+
         try {
-            LocalDate d = LocalDate.parse(date, df);
-            LocalTime t = LocalTime.parse(time, tf);
-            appt.add(new Appointment(apptId, pid, did, LocalDateTime.of(d, t), status, reason));
-        } catch (Exception ignored) {}
+            java.time.LocalDate d = java.time.LocalDate.parse(date, df);
+            java.time.LocalTime t = (time == null || time.isBlank())
+                    ? java.time.LocalTime.MIDNIGHT
+                    : java.time.LocalTime.parse(time, tf);
+
+            appt.add(new Appointment(apptId, pid, did, java.time.LocalDateTime.of(d, t), status, reason));
+        } catch (Exception ignored) { /* skip bad rows safely */ }
     }
+
+    appt.sort(java.util.Comparator.comparing(a -> a.dateTime, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())));
 }
+
+// Helper so the checks read nicely everywhere
+private boolean allDoctors() {
+    return doctorId == null || doctorId.isBlank() || "ALL".equalsIgnoreCase(doctorId);
+}
+private boolean eq(String a, String b) { return a == null ? b == null : a.equalsIgnoreCase(b); }
+
 
 
     private void loadMedicalRecords() {
@@ -330,18 +367,6 @@ public class Doctor {
         return prescription.stream()
             .filter(p -> "PENDING".equalsIgnoreCase(p.dispenseStatus))
             .count();
-    }
-
-    public List<Appointment> listAppointments(LocalDate from, LocalDate to) {
-        return appt.stream()
-            .filter(a -> from==null || !a.dateTime.toLocalDate().isBefore(from))
-            .filter(a -> to==null   || !a.dateTime.toLocalDate().isAfter(to))
-            .sorted(Comparator.comparing(a -> a.dateTime))
-            .collect(Collectors.toList());
-    }
-
-    public List<LocalDate> distinctAppointmentDates() {
-        return appt.stream().map(a -> a.dateTime.toLocalDate()).distinct().sorted().collect(Collectors.toList());
     }
 
     public Patient findPatient(String key) {
@@ -540,7 +565,6 @@ public Prescription findPrescription( String patientId) {
 }
     private static String nz(String s){ return s==null? "" : s; }
     private static String safe(String s){ return s==null? "" : s; }
-    private static boolean eq(String a,String b){ return nz(a).equalsIgnoreCase(nz(b)); }
     private static LocalDate parseDate(String s, DateTimeFormatter f){
         try { return (s==null||s.isBlank()) ? null : LocalDate.parse(s.trim(), f); }
         catch(Exception e){ return null; }
@@ -592,9 +616,7 @@ private static String sniffDoctorId(String[] a) {
     }
     return "";
 }
-private boolean allDoctors() {
-    return "D000".equalsIgnoreCase(doctorId) || isEmpty(doctorId);
-}
+
 // Latest medical record for a patient (by date)
 public MedicalRecord findLatestRecordForPatient(String patientId) {
     return record.stream()
@@ -611,11 +633,99 @@ public Prescription findLatestPrescriptionForPatient(String patientId) {
         .max(Comparator.comparing(rx -> parseDateSafe(rx.preDate)))
         .orElse(null);
 }
+// in Doctor.java
+public java.util.List<Patient> listPatients() {
+    // Patient is the nested class Doctor.Patient
+    return new java.util.ArrayList<>(patient.values());
+}
+// Doctor.java
+public java.util.List<String> listMedicineNames() {
+    return itemNameById.values().stream()
+            .sorted(String.CASE_INSENSITIVE_ORDER)
+            .toList();
+}
+
+public String findItemIdByName(String name) {
+    for (var e : itemNameById.entrySet()) {
+        if (e.getValue().equalsIgnoreCase(name)) return e.getKey();
+    }
+    return ""; // not found
+}
+private java.time.LocalDateTime parseApptDateTime(java.util.Map<String,String> r) {
+    String dt = val(r, "dateTime", "datetime", "appointmentDateTime");
+    if (!isBlank(dt)) {
+        try { return java.time.LocalDateTime.parse(dt, APPT_DT_ISO); } catch (Exception ignore) {}
+        try { return java.time.LocalDateTime.parse(dt, APPT_DT_SPACE); } catch (Exception ignore) {}
+    }
+
+    String d = val(r, "date", "apptDate", "appointmentDate");
+    String t = val(r, "time", "apptTime", "slot");
+    java.time.LocalDate ld = null;
+    java.time.LocalTime lt = null;
+    try { if (!isBlank(d)) ld = java.time.LocalDate.parse(d, APPT_DATE); } catch (Exception ignore) {}
+    try { if (!isBlank(t)) lt = java.time.LocalTime.parse(t, APPT_TIME); } catch (Exception ignore) {}
+
+    if (ld != null) return java.time.LocalDateTime.of(ld, lt != null ? lt : java.time.LocalTime.MIDNIGHT);
+    return null;
+}
+public java.util.List<Appointment> listAppointments() {
+    if (appt.isEmpty()) loadAppointments();
+    return new java.util.ArrayList<>(appt);
+}
+
+public java.util.List<Appointment> listAppointments(
+        java.time.LocalDate from, java.time.LocalDate to) {
+    if (appt.isEmpty()) loadAppointments();
+    return appt.stream()
+        .filter(a -> a.dateTime != null)
+        .filter(a -> from == null || !a.dateTime.toLocalDate().isBefore(from))
+        .filter(a -> to   == null || !a.dateTime.toLocalDate().isAfter(to))
+        .sorted(java.util.Comparator.comparing(a -> a.dateTime))
+        .toList();
+}
+
+/** Unique appointment dates for combo boxes. */
+public java.util.List<java.time.LocalDate> listAppointmentDates() {
+    if (appt.isEmpty()) loadAppointments();
+    return appt.stream()
+        .map(a -> a.dateTime == null ? null : a.dateTime.toLocalDate())
+        .filter(d -> d != null)
+        .distinct()
+        .sorted()
+        .toList();
+}
+// anywhere in the class (e.g., near other helpers like safe()/val())
+private static boolean isBlank(String s) {
+    return s == null || s.trim().isEmpty();
+}
+// inside Doctor.java
+public String getPatientName(String patientId) {
+    if (patientId == null || patientId.isBlank()) return "-";
+    return store.getPatientName(patientId);   // 'store' is your File_Handling_Doctor
+}
+// In Doctor.java
+public java.util.List<java.time.LocalDate> distinctAppointmentDates() {
+    if (appt.isEmpty()) loadAppointments();
+    return appt.stream()
+            .map(a -> a.dateTime == null ? null : a.dateTime.toLocalDate())
+            .filter(java.util.Objects::nonNull)
+            .distinct()
+            .sorted()
+            .collect(java.util.stream.Collectors.toList());
+}
 
 
 
 
 }
+
+
+
+
+
+
+
+
 
 
     

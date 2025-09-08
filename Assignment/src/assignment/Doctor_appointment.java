@@ -27,8 +27,12 @@ public class Doctor_appointment extends javax.swing.JFrame {
     private String specialization;
     private String doctorName;
     private DefaultTableModel apptModel;
+    private java.util.List<Doctor.Appointment> current = java.util.Collections.emptyList();
     private final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/mm/yyyy");
     private final DateTimeFormatter HM  = DateTimeFormatter.ofPattern("HH:mm");
+    private static final java.time.format.DateTimeFormatter DATE_OPT =
+        java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;
+
     /**
      * Creates new form Doctor_appointment
      */
@@ -70,22 +74,59 @@ public class Doctor_appointment extends javax.swing.JFrame {
     private void initDateCombos() {
         cmbFrom.removeAllItems();
         cmbTo.removeAllItems();
+        
         cmbFrom.addItem("All");
         cmbTo.addItem("All");
-        for (LocalDate d : svc.distinctAppointmentDates()) {
-            String s = d.format(DMY);
+        
+        var dates = svc.distinctAppointmentDates();
+        System.out.println("[DEBUG] dates = " + svc.distinctAppointmentDates());
+
+        
+        for (java.time.LocalDate d : svc.distinctAppointmentDates()) {
+            String s = d.format(DATE_OPT);
             cmbFrom.addItem(s);
             cmbTo.addItem(s);
         }
     }
 
-    private LocalDate parseComboDate(JComboBox<String> combo){
-        Object sel = combo.getSelectedItem();
-        if (sel == null) return null;
-        String s = sel.toString();
-        if (s.equalsIgnoreCase("All")) return null;
-        return LocalDate.parse(s, DMY);
+    private java.time.LocalDate parseComboDate(javax.swing.JComboBox<String> combo) {
+    Object sel = combo.getSelectedItem();
+    if (sel == null) return null;
+    String s = sel.toString();
+    if ("All".equalsIgnoreCase(s)) return null;     // treat 'All' as no limit
+    try { return java.time.LocalDate.parse(s, DATE_OPT); }
+    catch (Exception ignore) { return null; }
+}
+
+    private void refreshTable() {
+    if (apptModel == null) return;                          // safety
+    if (current == null) current = java.util.List.of(); // never null
+
+    apptModel.setRowCount(0);
+
+    for (Doctor.Appointment a : current) {
+        String date = (a.dateTime == null)
+                ? "-"
+                : a.dateTime.toLocalDate().format(DMY);          // e.g., dd/MM/yyyy
+
+        String time = (a.dateTime == null)
+                ? "-"
+                : a.dateTime.toLocalTime().format(HM);     // e.g., HH:mm
+
+        apptModel.addRow(new Object[]{
+                a.id,
+                svc.getPatientName(a.patientId),
+                date,
+                time,
+                nz(a.status)                                       // "-" if null/blank
+        });
     }
+}
+
+private static String nz(String s) {
+    return (s == null || s.isBlank()) ? "-" : s;
+}
+
     private JPopupMenu optionsMenu;
     private void initOptionsPopup(){
         optionsMenu = new JPopupMenu();
@@ -324,17 +365,10 @@ public class Doctor_appointment extends javax.swing.JFrame {
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-        LocalDate from = parseComboDate(cmbFrom);
-        LocalDate to   = parseComboDate(cmbTo);
-        if (from != null && to != null && from.isAfter(to)) { // swap if reversed
-            LocalDate t = from; from = to; to = t;
-        }
-        reloadAppointments(from, to);
-        if (apptModel.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(this,"No available patient.",
-            "Search Result",
-            JOptionPane.INFORMATION_MESSAGE);
-        }
+        java.time.LocalDate from = parseComboDate(cmbFrom);
+    java.time.LocalDate to   = parseComboDate(cmbTo);
+    current = svc.listAppointments(from, to);
+    refreshTable();
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
