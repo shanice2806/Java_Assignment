@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.stream.Stream;
+
 
 
 /**
@@ -54,27 +56,87 @@ public class File_Handling_Doctor {
             throw new RuntimeException(e);
         }
     }
-    public List<Map<String, String>> readFileAsTable(String fileName, String delimiterRegex) {
-        List<String> lines = readFile(fileName);
-        List<Map<String, String>> rows = new ArrayList<>();
-        if (lines.isEmpty()) return rows;
+    private static final java.util.Map<String, String[]> SCHEMA = java.util.Map.of(
+    // patient: already added
+    "patient", new String[]{
+        "patientID","userID","fullName","nationality","IC_passport","DOB","gender",
+        "contact_no","email","address","emergency_contact_no","chronicConditions",
+        "allergies","insurance_provider","blood_type"
+    },
+    // appointments (order that your Doctor.loadAppointments expects)
+    "appointments", new String[]{
+        "AppointmentID","PatientID","DoctorID","AppointmentDate","Time","Status","ReasonForVisit"
+    },
+    // medical_records (order your Doctor.loadMedicalRecords expects)
+    "medical_records", new String[]{
+        "recordID","patientID","doctorID","date","diagnosis","doctorNote",
+        "treatmentPlan","followUpRequired","labTestsRequired","referralNeeded","recordStatus"
+    },
+    // prescription (order your Doctor.loadPrescriptions expects)
+    "prescription", new String[]{
+        "preID","itemID","patientID","doctorID","preDate","startDate","endDate",
+        "frequency","dosage","quantity","instructions","dispenseStatus","therapyStatus"
+    },
+    // optional if you use them
+    "supplies",   new String[]{"itemID","name","reorderLevel"},
+    "inventory",  new String[]{"itemID","quantity"}
+);
 
-        String[] cols = lines.get(0).split(delimiterRegex, -1); // header
-        for (int i = 1; i < lines.size(); i++) {
-            String line = lines.get(i);
-            if (line == null || line.isBlank()) continue;
-            String[] vals = line.split(delimiterRegex, -1);
-            Map<String, String> row = new LinkedHashMap<>();
-            for (int j = 0; j < cols.length && j < vals.length; j++) {
-                row.put(cols[j].trim(), vals[j].trim());
-            }
-            rows.add(row);
-        }
-        return rows;
+    public List<Map<String, String>> readFileAsTable(String fileName, String delimiterRegex) {
+    List<String> lines = readFile(fileName);
+    List<Map<String, String>> rows = new ArrayList<>();
+    if (lines.isEmpty()) return rows;
+
+    String first = lines.get(0);
+    String[] firstSplit = first.split(delimiterRegex, -1);
+
+    // Determine a short key for schema lookup (last path segment)
+    String key = fileName.replace("\\", "/");
+    int slash = key.lastIndexOf('/');
+    if (slash >= 0) key = key.substring(slash + 1);
+
+    // Heuristic: if first token looks like a column name we expect, treat as header,
+    // otherwise fall back to known schema (headerless file).
+    boolean looksLikeHeader =
+            firstSplit[0].equalsIgnoreCase("patientID")  // patient file with header
+         || firstSplit[0].equalsIgnoreCase("id")         // some variants we allow
+         || firstSplit[0].equalsIgnoreCase("fullName");
+
+    String[] cols;
+    int startIdx;
+    if (looksLikeHeader) {
+        cols = firstSplit;   // header present
+        startIdx = 1;        // data starts at line 2
+    } else {
+        // headerless: use known schema if we have it; otherwise generate c0..cN
+        cols = SCHEMA.getOrDefault(key, defaultCols(firstSplit.length));
+        startIdx = 0;        // data starts at line 1
     }
+
+    for (int i = startIdx; i < lines.size(); i++) {
+        String line = lines.get(i);
+        if (line == null || line.isBlank()) continue;
+
+        String[] vals = line.split(delimiterRegex, -1);
+        Map<String, String> row = new LinkedHashMap<>();
+        int max = Math.min(cols.length, vals.length);
+        for (int j = 0; j < max; j++) {
+            row.put(cols[j].trim(), vals[j].trim());
+        }
+        rows.add(row);
+    }
+    return rows;
+}
+
+private static String[] defaultCols(int n) {
+    String[] a = new String[n];
+    for (int i = 0; i < n; i++) a[i] = "c" + i;
+    return a;
+}
+
     public String getPatientName(String patientId) {
         List<Map<String,String>> patients =
-            readFileAsTable("patient.txt", "\\|");
+            readFileAsTable("patient", "\\|");
         for (Map<String,String> p : patients) {
             if (patientId.equalsIgnoreCase(p.getOrDefault("patientID",""))) {
                 return p.getOrDefault("fullName", patientId);
@@ -85,7 +147,7 @@ public class File_Handling_Doctor {
 
     public String getMedicineName(String itemId) {
         List<Map<String,String>> supplies =
-            readFileAsTable("supplies.txt", "\\|");
+            readFileAsTable("supplies", "\\|");
         for (Map<String,String> s : supplies) {
             if (itemId.equalsIgnoreCase(s.getOrDefault("itemID",""))) {
                 return s.getOrDefault("name", itemId);
@@ -95,7 +157,7 @@ public class File_Handling_Doctor {
     }
     // Find a doctor row by id (doctorID/DoctorID)
 public Map<String,String> findDoctor(String doctorId) {
-    List<Map<String,String>> rows = readFileAsTable("doctor.txt", "\\|");
+    List<Map<String,String>> rows = readFileAsTable("doctor", "\\|");
     for (Map<String,String> r : rows) {
         String id = r.getOrDefault("doctorID", r.getOrDefault("DoctorID", ""));
         if (doctorId.equalsIgnoreCase(id)) return r;
@@ -112,4 +174,24 @@ public String getDoctorSpecialization(String doctorId) {
     return findDoctor(doctorId).getOrDefault("speciality", "");
 }
 
+public String getBaseFolder() { return baseFolder; }
+public void debugProbe(String fileName) {
+    try {
+        Path p = Paths.get(baseFolder, fileName);
+        System.out.println("[DEBUG] path=" + p.toAbsolutePath()
+                + " exists=" + Files.exists(p));
+
+        if (Files.exists(p)) {
+            // try-with-resources to close the stream and satisfy the compiler
+            try (Stream<String> s = Files.lines(p)) {
+                System.out.println("[DEBUG] lines=" + s.count());
+            }
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
 }
+}
+
+
+
