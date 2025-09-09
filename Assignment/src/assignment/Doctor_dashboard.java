@@ -50,8 +50,8 @@ public Doctor_dashboard() {
         null, "Enter your Doctor ID:", "Doctor Login", JOptionPane.QUESTION_MESSAGE);
 
     if (id == null || id.isBlank()) {
-        // user cancelled or empty – keep app stable
-        id = "D000"; // fallback (or show message & return if you prefer)
+
+        id = "D000"; // fallback 
     }
     id = id.trim();
     Doctor.clearSessionOnStartup();
@@ -61,7 +61,7 @@ public Doctor_dashboard() {
     String name = pick(row, "name", "Name");
     String spec = pick(row, "specialization", "Specialization", "Spec");
 
-    // 3) Set service + fields, then build UI like your real ctor
+    // 3) Set service + fields
     Doctor.Profile p = Doctor.getDoctorProfile(id);
     this.svc = new Doctor(Doctor.DEFAULT_BASE, id);
     this.doctorId = p.id;
@@ -134,7 +134,7 @@ public Doctor_dashboard() {
     return "";
 }
 
-// Load a table by filename (same DELIM you already use)
+// Load a table by filename 
     private List<Map<String,String>> readTable(String file) {
     try { return fhd.readFileAsTable(file, DELIM); }
     catch (Exception e) { return java.util.Collections.emptyList(); }
@@ -142,7 +142,7 @@ public Doctor_dashboard() {
 
 // Find a user row by doctor id with tolerant keys
     private Map<String,String> findUserByDoctorId(String id) {
-    // try common locations/names – keep the one you actually have
+    // try common locations/names
     for (String fname : List.of("user", "users", "doctor")) {
         List<Map<String,String>> rows = readTable(fname);
         if (rows.isEmpty()) continue;
@@ -310,7 +310,8 @@ public Doctor_dashboard() {
 }
 
 // small helpers
-    private static String safe(String[] a, int i) { return (a != null && i >= 0 && i < a.length) ? a[i].trim() : ""; }
+    private static String safe(String[] a, int i) { 
+        return (a != null && i >= 0 && i < a.length) ? a[i].trim() : ""; }
 
 
 
