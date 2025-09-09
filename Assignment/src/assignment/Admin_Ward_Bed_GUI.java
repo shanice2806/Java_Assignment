@@ -390,7 +390,7 @@ private void loadWardPatient() {
     private void btnDischargedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDischargedActionPerformed
     int viewRow = tblWP.getSelectedRow();
     if (viewRow == -1) {
-       JOptionPane.showMessageDialog(this, "Please select a patient to checkout.");
+       JOptionPane.showMessageDialog(this, "Please select a patient to discharge.");
         return;
     }
 
@@ -404,8 +404,8 @@ private void loadWardPatient() {
 
     int ok =JOptionPane.showConfirmDialog(
             this,
-            "Checkout assignment " + assignmentId + " (bed " + bedId + ")?",
-            "Confirm Checkout",
+            "Checkout admission " + assignmentId + " (bed " + bedId + ")?",
+            "Confirm Discharge",
             JOptionPane.YES_NO_OPTION
     );
     if (ok != JOptionPane.YES_OPTION) return;
@@ -468,7 +468,7 @@ private void loadWardPatient() {
     File_Handling.overwrite("bed_assignment", ba);
     File_Handling.overwrite("bed", beds);
 
-    JOptionPane.showMessageDialog(this, "Checkout complete for assignment " + assignmentId + ".");
+    JOptionPane.showMessageDialog(this, "Discharge complete for admission " + assignmentId + ".");
     loadAvaiBed();
     loadWardPatient();
     tblWP.clearSelection();       // TODO add your handling code here:
