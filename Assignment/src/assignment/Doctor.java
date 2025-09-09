@@ -32,17 +32,7 @@ public class Doctor {
     private static final java.util.logging.Logger logger =
         java.util.logging.Logger.getLogger(Doctor.class.getName());
     
-
-
     
-
-
-
-    
-
-
-
-
     
     public static class Appointment {
         public  String id, patientId, doctorId, status, reason;
