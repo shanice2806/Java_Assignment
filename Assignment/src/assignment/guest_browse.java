@@ -14,7 +14,10 @@ import javax.swing.JOptionPane;
 public class guest_browse extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(guest_browse.class.getName());
-
+    
+    private enum Lang { EN, MLY }
+    private Lang currentLang = Lang.EN;
+    private boolean updatingLang = false;
 
     /**
      * Creates new form guest_browse
@@ -23,6 +26,7 @@ public class guest_browse extends javax.swing.JFrame {
         initComponents();
         setTitle("APU Hospital - Guest Browse Page");
         this.setLocationRelativeTo(null); // centre your jframe
+        setLanguage(Lang.EN);
     }
 
     /**
@@ -34,30 +38,32 @@ public class guest_browse extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jSeparator1 = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
         jComboBox1 = new javax.swing.JComboBox<>();
         RoundedPanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
-        jLabel17 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        cboLang = new javax.swing.JComboBox<>();
         jLabel11 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -80,19 +86,8 @@ public class guest_browse extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(194, 208, 223));
         jPanel1.setToolTipText("");
         jPanel1.setMinimumSize(new java.awt.Dimension(900, 800));
-        jPanel1.setPreferredSize(new java.awt.Dimension(900, 800));
+        jPanel1.setPreferredSize(new java.awt.Dimension(905, 800));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jButton1.setBackground(new java.awt.Color(146, 173, 203));
-        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe Express - file.png"))); // NOI18N
-        jButton1.setText("login");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 125, -1));
 
         jComboBox1.setBackground(new java.awt.Color(146, 173, 203));
         jComboBox1.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
@@ -120,9 +115,11 @@ public class guest_browse extends javax.swing.JFrame {
             .addGroup(RoundedPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(RoundedPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(16, Short.MAX_VALUE))
+                    .addGroup(RoundedPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 99, Short.MAX_VALUE))
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         RoundedPanelLayout.setVerticalGroup(
             RoundedPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -134,7 +131,7 @@ public class guest_browse extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jPanel1.add(RoundedPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, 190, 80));
+        jPanel1.add(RoundedPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, 250, 80));
 
         jLabel5.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 51, 204));
@@ -145,27 +142,13 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel8.setText("Emergency Department/Ambulance Service");
         jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 680, -1, -1));
 
-        jLabel10.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 0, 0));
-        jLabel10.setText("+603-5432-0999");
-        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 20, -1, -1));
-
         jLabel12.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel12.setText("WhatsApp");
         jPanel1.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 680, 80, 20));
 
-        jLabel13.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel13.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(51, 102, 255));
-        jLabel13.setText("+6016-313-0888");
-        jPanel1.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 60, -1, -1));
-
         jLabel15.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel15.setText("2, Jalan Bandar Kinara, 59100 Kuala Lumpur, Malaysia");
         jPanel1.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 690, -1, -1));
-
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe_Express_-_file__1_-removebg-preview.png"))); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 0, 50, -1));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download__3_-removebg-preview.png"))); // NOI18N
         jLabel6.setToolTipText("");
@@ -186,9 +169,6 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel16.setText("+6016-313-0888");
         jPanel1.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 700, -1, -1));
 
-        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download__1_-removebg-preview (1).png"))); // NOI18N
-        jPanel1.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(555, 50, -1, -1));
-
         jButton2.setBackground(new java.awt.Color(153, 153, 255));
         jButton2.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jButton2.setText("Admission Guide");
@@ -197,7 +177,7 @@ public class guest_browse extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
-        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 290, 210, 90));
+        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 290, 240, 90));
 
         jButton3.setBackground(new java.awt.Color(153, 153, 255));
         jButton3.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -209,12 +189,42 @@ public class guest_browse extends javax.swing.JFrame {
                 jButton3ActionPerformed(evt);
             }
         });
-        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 290, 190, 90));
+        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 290, 180, 90));
 
         jPanel2.setBackground(new java.awt.Color(142, 217, 255));
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 3, 60)); // NOI18N
         jLabel2.setText("APU Hospital ");
+
+        jButton1.setBackground(new java.awt.Color(146, 173, 203));
+        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe Express - file.png"))); // NOI18N
+        jButton1.setText("login");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jLabel13.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel13.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(51, 102, 255));
+        jLabel13.setText("+6016-313-0888");
+
+        jLabel10.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(255, 0, 0));
+        jLabel10.setText("+603-5432-0999");
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe_Express_-_file__1_-removebg-preview.png"))); // NOI18N
+
+        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/download__1_-removebg-preview (1).png"))); // NOI18N
+
+        cboLang.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "EN", "MLY" }));
+        cboLang.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboLangActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -223,20 +233,52 @@ public class guest_browse extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(66, 66, 66)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel17)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel10)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel13)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cboLang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(47, 47, 47))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel2))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(20, 20, 20)
+                                .addComponent(jLabel10))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                        .addGap(8, 8, 8)
+                        .addComponent(jLabel17))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(10, 10, 10)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cboLang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(56, 56, 56)
+                        .addComponent(jLabel13)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 890, 90));
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 910, 90));
 
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/Adobe_Express.jpg"))); // NOI18N
-        jPanel1.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, -1, 250));
+        jPanel1.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 900, 250));
 
         jLabel18.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         jLabel18.setText("Why Choose APU Hospital Kuala Lumpur?");
@@ -251,7 +293,7 @@ public class guest_browse extends javax.swing.JFrame {
         jTextArea1.setEnabled(false);
         jScrollPane2.setViewportView(jTextArea1);
 
-        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 380, 790, 160));
+        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 380, 810, 160));
 
         jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assignment/Images/845079cc0aae4f422b58e690e99ffaa01.jpg"))); // NOI18N
         jPanel1.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 380, 100, -1));
@@ -286,7 +328,7 @@ public class guest_browse extends javax.swing.JFrame {
         jLabel24.setText("Medical Specialities");
         jPanel3.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(372, 68, -1, -1));
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 540, 790, 110));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 540, 810, 110));
 
         jScrollPane1.setViewportView(jPanel1);
 
@@ -296,34 +338,46 @@ public class guest_browse extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        if (updatingLang) return;
 
-    String choice = (String) jComboBox1.getSelectedItem();
-        if (choice == null || choice.startsWith("--")) return; // ignore placeholder
+        String choice = (String) jComboBox1.getSelectedItem();
+        if (choice == null || choice.startsWith("--")) return; // ignore placeholders
 
-    // Confirm before switching
-    int Yes = JOptionPane.showConfirmDialog(
-        this, "Searching for " + choice + " ?", "Confirm", JOptionPane.YES_NO_OPTION);
-            if (Yes != JOptionPane.YES_OPTION) return;
+        String msg = switch (currentLang) {
+            case EN  -> "Open \"" + choice + "\" ?";
+            case MLY -> "Buka \"" + choice + "\" ?";
+        };
+        String ttl = switch (currentLang) {
+            case EN  -> "Confirm";
+            case MLY -> "Sahkan";
+        };
+        int Yes = JOptionPane.showConfirmDialog(this, msg, ttl, JOptionPane.YES_NO_OPTION);
+        if (Yes != JOptionPane.YES_OPTION) return;
 
-    javax.swing.JFrame myMain;
+        javax.swing.JFrame myMain;
 
-    switch (choice) {
-        case "A Doctor"   -> myMain = new Guest_hospital_services_overview();
-        case "Visitor Information" -> myMain = new Guest_visitor_information ();
-        case "HealthCare programs" -> myMain = new Guest_healthcare_programs ();
-        default -> {
-            JOptionPane.showMessageDialog(this, "Unknown option: " + choice);
-            return;
+        switch (choice) {
+            // EN
+            case "A Doctor"            -> myMain = new Guest_hospital_services_overview();
+            case "Visitor Information" -> myMain = new Guest_visitor_information();
+            case "HealthCare programs" -> myMain = new Guest_healthcare_programs();
+            // MLY
+            case "Doktor"              -> myMain = new Guest_hospital_services_overview();
+            case "Maklumat Pelawat"    -> myMain = new Guest_visitor_information();
+            case "Program Kesihatan"   -> myMain = new Guest_healthcare_programs();
+            
+            default -> {
+                JOptionPane.showMessageDialog(this, "Unknown option: " + choice);
+                return;
+            }
         }
-    }
+
+        myMain.setVisible(true);
+        this.dispose();
+    
 
 
-
-    myMain.setVisible(true);
-    this.dispose();
-
-
-        // TODO add your handling code here:
+   // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -338,6 +392,89 @@ public class guest_browse extends javax.swing.JFrame {
     Guest.openOnCommand(this,new Guest_award());    // TODO add your handling code here:
     // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void cboLangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboLangActionPerformed
+    Object sel = cboLang.getSelectedItem();
+        if (sel == null) return;
+        String s = sel.toString().trim().toUpperCase();
+        if (s.startsWith("EN"))               
+            setLanguage(Lang.EN);
+        else if (s.startsWith("MLY") || s.startsWith("BM")) setLanguage(Lang.MLY);
+
+    
+    // TODO add your handling code here:
+    }//GEN-LAST:event_cboLangActionPerformed
+    private void setLanguage(Lang lang) {       
+        currentLang = lang;
+        updatingLang = true; 
+        try {
+            switch (lang) {
+                case EN  -> applyEnglish();
+                case MLY -> applyMalay();
+            }
+
+            } finally {
+            updatingLang = false;
+        }
+    }
+
+    private void applyEnglish() {
+        setTitle("APU Hospital - Guest Browse Page");
+        jLabel2.setText("APU Hospital");
+        jLabel1.setText("Need Help ?");
+        jLabel4.setText("I'm looking for......");
+        jButton1.setText("Login");
+        jButton2.setText("Admission Guide");
+        jButton3.setText("Our Awards");
+        jLabel18.setText("Why Choose APU Hospital Kuala Lumpur?");
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"A Doctor", "Visitor Information", "HealthCare programs"}));
+
+        jTextArea1.setText("""
+For 5 decades, APU Hospital Kuala Lumpur (APUHKL) has remained the heartbeat of Kuala Lumpur, steadfastly dedicated to delivering
+exceptional care and accessible cutting-edge technology to patients from all walks of life. Our journey began in 1990, with just 60 beds 
+and a team of 15 medical specialists. Fast forward to the present day, we stand as a healthcare icon, licensed for 500 beds and home to 
+over 200 consultants, each specialising in diverse medical and surgical disciplines. At APU Hospital Kuala Lumpur, we are unwavering in 
+our commitment to provide quality healthcare services while fostering clinical research and trials. We take pride in championing clinical 
+excellence, service quality, and operational efficiency. Our pursuit of excellence has earned us accreditations from the Malaysian Society
+for Quality in Health (MSQH) and the Joint Commission International (JCI). Additionally, we are honoured to hold certification as a Baby
+Friendly Hospital and a preferred hospital in Malaysia by the World Health Organization (WHO).  As we celebrate our 35th anniversary, 
+APU Hospital Kuala Lumpur reaffirms its role as a pillar of the city, offering world-class healthcare services, innovative treatments,
+ and a legacy of excellence.
+""");
+    }
+
+    private void applyMalay() {
+        setTitle("APU Hospital - Halaman Pelawat");
+        jLabel2.setText("Hospital APU");
+        jLabel1.setText("Perlukan Bantuan?");
+        jLabel4.setText("Saya sedang mencari...");
+        jButton1.setText("Log Masuk");
+        jButton2.setText("Panduan Kemasukan");
+        jButton3.setText("Anugerah Kami");
+        jLabel18.setText("Mengapa Pilih Hospital APU Kuala Lumpur?");
+        jLabel23.setText("Katil berlesen");
+        jLabel24.setText("Pakar Perubatan");
+        jLabel21.setText("Doktor Pakar");
+        jLabel8.setText("Perkhidmatan Jabatan Kecemasan/Ambulans");
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"Doktor", "Maklumat Pelawat", "Program Kesihatan"}));
+
+        jTextArea1.setText("""
+Selama 5 dekad, APU Hospital Kuala Lumpur (APUHKL) kekal sebagai nadi Kuala Lumpur, berdedikasi teguh untuk menyampaikan penjagaan yang 
+luar biasa dan teknologi canggih yang boleh diakses kepada pesakit dari semua lapisan masyarakat. Perjalanan kami bermula pada tahun 1990, 
+dengan hanya 60 katil dan sepasukan 15 pakar perubatan. Maju pantas hingga ke hari ini, kami berdiri sebagai ikon penjagaan kesihatan, 
+dilesenkan untuk 500 katil dan rumah lebih 200 perunding, masing-masing pakar dalam pelbagai disiplin perubatan dan pembedahan. Di APU 
+Hospital Kuala Lumpur, kami tidak berbelah bahagi komitmen kami untuk menyediakan perkhidmatan penjagaan kesihatan yang berkualiti sambil
+memupuk penyelidikan dan ujian klinikal. Kami berbangga dalam memperjuangkan klinikal kecemerlangan, kualiti perkhidmatan dan kecekapan 
+operasi. Pencapaian kecemerlangan kami telah memperoleh akreditasi daripada Persatuan Malaysia untuk Kualiti dalam Kesihatan (MSQH) dan 
+Suruhanjaya Bersama Antarabangsa (JCI). Selain itu, kami berbesar hati untuk memegang pensijilan sebagai Bayi Hospital Mesra dan hospital 
+pilihan di Malaysia oleh Pertubuhan Kesihatan Sedunia (WHO). Semasa kami menyambut ulang tahun ke-35 kami,Hospital APU Kuala Lumpur 
+mengesahkan peranannya sebagai tonggak bandar, menawarkan perkhidmatan penjagaan kesihatan bertaraf dunia, rawatan inovatif, 
+dan warisan kecemerlangan.
+""");
+    
+    }
     /**
      * @param args the command line arguments
      */
@@ -365,6 +502,7 @@ public class guest_browse extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel RoundedPanel;
+    private javax.swing.JComboBox<String> cboLang;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
@@ -399,6 +537,8 @@ public class guest_browse extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTextArea jTextArea1;
     // End of variables declaration//GEN-END:variables
+
 }

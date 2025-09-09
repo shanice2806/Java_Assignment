@@ -20,9 +20,12 @@ import javax.swing.JOptionPane;
 public class Doctor_med_prescribe extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_med_prescribe.class.getName());
-    private final Doctor svc = new Doctor("data");
+    private final Doctor svc;
     private Doctor.Patient currentPatient;
     private Doctor.Prescription currentRx;
+    private String specialization;
+    private String doctorName;
+    private final Doctor_medical_records_check owner;
     
     private final java.time.format.DateTimeFormatter DMY = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private void fillPatientInfo(Doctor.Patient p) {
@@ -31,39 +34,80 @@ public class Doctor_med_prescribe extends javax.swing.JFrame {
         lblPatientName.setText("-");
         lblPatientAllergy.setText("-");
         lblPatientCondition.setText("-");
-    }
+    }}
+    public java.util.List<assignment.Doctor.Patient> listPatients() {
+    return svc.listPatients();
+
+
     }
     /**
      * Creates new form Doctor_med_prescribe
      */
-    public Doctor_med_prescribe() {
-        initComponents();
+    public Doctor_med_prescribe(Doctor_medical_records_check owner) {
+        if (owner == null) throw new IllegalArgumentException("owner required");
+        this.owner = owner;
+        this.svc   = owner.getService();
+    initComponents();
         initOptionsPopup();
+        JMenuItem mRecords = new JMenuItem("Medical Records");
+        mRecords.addActionListener(e -> openMedicalRecords());
+        optionsMenu.add(mRecords);
+        populateCombos();
+        btnMenu.addActionListener(ev -> optionsMenu.show(btnMenu, 0, btnMenu.getHeight()));
         txtFindPatient.addActionListener(e -> btnSearch.doClick());
     }
+
     private JPopupMenu optionsMenu;
-    private void initOptionsPopup(){
-        optionsMenu = new JPopupMenu();
 
-        JMenuItem mDash = new JMenuItem("Dashboard");
-        mDash.addActionListener(e -> { new Doctor_dashboard().setVisible(true); dispose(); });
+    private void initOptionsPopup() {
+    optionsMenu = new JPopupMenu();
 
-        JMenuItem mRecords = new JMenuItem("Medical Records");
-        mRecords.addActionListener(e -> new Doctor_medical_records_check().setVisible(true));
+    JMenuItem mBack = new JMenuItem("Back to Medical Records");
+    mBack.addActionListener(e -> {
+        if (owner != null) owner.setVisible(true);
+        dispose();
+    });
+    optionsMenu.add(mBack);
+}
 
-        JMenuItem mReport = new JMenuItem("Medical Report");
-        mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
-
-        JMenuItem mAppts = new JMenuItem("Appointments");
-        mAppts.addActionListener(e -> new Doctor_appointment().setVisible(true));
-
-        optionsMenu.add(mDash);
-        optionsMenu.add(mRecords);
-        optionsMenu.add(mReport);
-        optionsMenu.add(mAppts);
-
-        btnMenu.addActionListener(ev -> optionsMenu.show(btnMenu, 0, btnMenu.getHeight()));
+    // Doctor_med_prescribe.java
+    private void populateCombos() {
+    // Medicine: from supplies
+    cmbMedName.removeAllItems();
+    for (String nm : svc.listMedicineNames()) {
+        cmbMedName.addItem(nm);
     }
+
+    // Dosage – sample choices (tweak as you like)
+    cmbDosage.setModel(new javax.swing.DefaultComboBoxModel<>(
+        new String[]{"1 tablet", "1/2 tablet", "2 tablets", "5 ml", "10 ml", "250 mg", "500 mg"}
+    ));
+
+    // Frequency – common shortcuts
+    cmbFrequency.setModel(new javax.swing.DefaultComboBoxModel<>(
+        new String[]{"OD (once daily)", "BD (twice daily)", "TDS (3×/day)", "QID (4×/day)", "PRN (when needed)"}
+    ));
+
+    // Instructions
+    cmbInstructions.setModel(new javax.swing.DefaultComboBoxModel<>(
+        new String[]{"After meals", "Before meals", "With water", "At bedtime", "Morning"}
+    ));
+
+    // Start/End date as date strings for the next 30 days
+    java.time.format.DateTimeFormatter df = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    java.time.LocalDate today = java.time.LocalDate.now();
+
+    var startModel = new javax.swing.DefaultComboBoxModel<String>();
+    var endModel   = new javax.swing.DefaultComboBoxModel<String>();
+    for (int i = 0; i < 30; i++) {
+        String d = today.plusDays(i).format(df);
+        startModel.addElement(d);
+        endModel.addElement(d);
+    }
+    cmbStartDate.setModel(startModel);
+    cmbEndDate.setModel(endModel);
+}
+
 
     private void clearPatientPanel() {
     lblPatientName.setText("-");
@@ -71,19 +115,19 @@ public class Doctor_med_prescribe extends javax.swing.JFrame {
     lblPatientCondition.setText("-");
     }
 
-private void fillPatientPanel(Doctor.Patient p) {
+    private void fillPatientPanel(Doctor.Patient p) {
     lblPatientName.setText(nz(p.name != null ? p.name : p.name));
     lblPatientAllergy.setText(nz(p.allergy));
     lblPatientCondition.setText(nz(p.conditions != null ? p.conditions : p.conditions));
 }
 
-private void setCombo(JComboBox<?> combo, String value) {
+    private void setCombo(JComboBox<?> combo, String value) {
     if (value == null) return;
     combo.setSelectedItem(value);
 }
 
-private static String nz(String s) { return (s == null || s.isEmpty()) ? "-" : s; }
-private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
+    private static String nz(String s) { return (s == null || s.isEmpty()) ? "-" : s; }
+    private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
     // what to show in the list
     String[] display = list.stream()
             .map(p -> String.format("%s  —  %s", p.id, p.name))
@@ -102,42 +146,133 @@ private Doctor.Patient pickPatient(java.util.List<Doctor.Patient> list) {
     }
     return null;
 }
+    // Doctor_med_prescribe.java
     private boolean validateBeforeSave() {
     if (currentPatient == null) {
-        JOptionPane.showMessageDialog(this, "Find a patient first.");
+        javax.swing.JOptionPane.showMessageDialog(this, "Find a patient first.");
         return false;
     }
     if (cmbMedName.getSelectedItem() == null) {
-        JOptionPane.showMessageDialog(this, "Select a medicine.");
+        javax.swing.JOptionPane.showMessageDialog(this, "Select a medicine.");
         return false;
     }
-
-   
-    String allergies = (lblPatientAllergy.getText() == null) ? "" : lblPatientAllergy.getText();
-    String med = String.valueOf(cmbMedName.getSelectedItem());
-    if (!allergies.isEmpty() && allergies.toLowerCase().contains(med.toLowerCase())) {
-        int r = JOptionPane.showConfirmDialog(
-                this,
-                "This patient has an allergy that may conflict with the selected medicine.\nProceed anyway?",
-                "Allergy Warning",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
-        if (r != JOptionPane.YES_OPTION) return false;
-    }
-
     return true;
-
 }
 
+    private void refreshOwner() {
+    if (owner != null && currentPatient != null) {
+        // a small helper you add to the records screen (see below)
+        owner.reloadForPatient(currentPatient.id);
+    }
+}
+    private void closeToOwner() {
+    if (owner != null) {
+        if (currentPatient != null) {
+            owner.reloadForPatient(currentPatient.id);  // you already have this method
+        }
+        owner.setVisible(true);
+    }
+    dispose();
+}
+
+// call closeToOwner() from your Cancel and Save handlers after writing the file
+
+    private void afterSaveOrAdd() {
+    if (owner != null && currentPatient != null) {
+        owner.reloadForPatient(currentPatient.id);
+    }
+}
+
+    private void openMedicalRecords() {
+    try {
+        // use the same Doctor instance/ID you’re already using in this window
+        String docId = svc.getDoctorId();
+        Doctor_medical_records_check f = new Doctor_medical_records_check(docId);
+        f.setVisible(true);
+        dispose();
+    } catch (Throwable t) {
+        t.printStackTrace(); // see console
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Failed to open Medical Records:\n" + t.getMessage(),
+            "Error", javax.swing.JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+
+
+
+   // Load the latest prescription for a patient and fill the form
+    private void fillFromPrescription(Doctor.Prescription rx) {
+    if (rx == null) {
+        // clear combos if nothing to show
+        setCombo(cmbMedName, null);
+        setCombo(cmbDosage, null);
+        setCombo(cmbFrequency, null);
+        setCombo(cmbInstructions, null);
+        setCombo(cmbStartDate, null);
+        return;
+    }
+    // Your collectPrescriptionData() reads strings out of these combos,
+    // so we simply select by the same strings here:
+    setCombo(cmbMedName,     rx.medicineName);
+    setCombo(cmbDosage,      rx.dosage);
+    setCombo(cmbFrequency,   rx.frequency);
+    setCombo(cmbInstructions,rx.instructions);
+    setCombo(cmbStartDate,   rx.startDate);
+}
+
+
+
+    private void doSearch() {
+    String key = txtFindPatient.getText().trim();
+    if (key.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Type a patient name or ID.");
+        txtFindPatient.requestFocus();
+        return;
+    }
+
+    // Try exact id/name first
+    Doctor.Patient p = svc.findPatient(key);
+
+    // If not found, fall back to the small picker using your existing helper
+    if (p == null) {
+        java.util.List<Doctor.Patient> all = new java.util.ArrayList<>(svc.listPatients()); // add this method if you don't have it; see note below
+        // crude filter by contains to make the picker useful
+        all.removeIf(pp -> {
+            String nm = pp.name == null ? "" : pp.name;
+            return !(pp.id.equalsIgnoreCase(key) || nm.toLowerCase().contains(key.toLowerCase()));
+        });
+        if (all.isEmpty()) {
+            clearPatientPanel();
+            JOptionPane.showMessageDialog(this, "No matching patient found.");
+            return;
+        }
+        p = pickPatient(all);
+        if (p == null) { // user cancelled picker
+            return;
+        }
+    }
+
+    currentPatient = p;
+    fillPatientPanel(p);
+
+    // preload latest prescription for this patient (if any)
+    currentRx = svc.latestPrescription(p.id);
+    fillFromPrescription(currentRx);
+}
+
+
     // --- Helper: collect all prescription details from form ---
-private Doctor.Prescription collectPrescriptionData() {
+    private Doctor.Prescription collectPrescriptionData() {
     if (currentPatient == null) return null;
 
     Doctor.Prescription rx = new Doctor.Prescription();
 
     rx.patientId    = currentPatient.id;
     rx.doctorId     = svc.getDoctorId();   // adjust if your Doctor class stores differently
-    rx.medicineName     = String.valueOf(cmbMedName.getSelectedItem());
+    String medName = String.valueOf(cmbMedName.getSelectedItem());
+    rx.medicineName     = medName;
     rx.dosage       = String.valueOf(cmbDosage.getSelectedItem());
     rx.frequency    = String.valueOf(cmbFrequency.getSelectedItem());
     rx.instructions = String.valueOf(cmbInstructions.getSelectedItem());
@@ -165,8 +300,8 @@ private Doctor.Prescription collectPrescriptionData() {
     private void initComponents() {
 
         jLabel9 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
         btnHome = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
         btnMenu = new javax.swing.JButton();
         btnCancelPrescription = new javax.swing.JButton();
         btnSavePrescription = new javax.swing.JButton();
@@ -188,15 +323,13 @@ private Doctor.Prescription collectPrescriptionData() {
         lblPatientCondition = new javax.swing.JLabel();
         txtFindPatient = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         btnAddPrescription = new javax.swing.JButton();
 
         jLabel9.setText("jLabel9");
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(194, 208, 223));
-
-        jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
         btnHome.setText("Home");
         btnHome.addActionListener(new java.awt.event.ActionListener() {
@@ -204,6 +337,11 @@ private Doctor.Prescription collectPrescriptionData() {
                 btnHomeActionPerformed(evt);
             }
         });
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(194, 208, 223));
+
+        jPanel1.setBackground(new java.awt.Color(194, 208, 223));
 
         btnMenu.setText("Menu");
 
@@ -233,7 +371,7 @@ private Doctor.Prescription collectPrescriptionData() {
 
         jLabel7.setText("Start Date");
 
-        lblPatientName.setText("Name");
+        lblPatientName.setText("-");
 
         cmbMedName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -247,9 +385,9 @@ private Doctor.Prescription collectPrescriptionData() {
 
         cmbEndDate.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        lblPatientAllergy.setText("Allergies");
+        lblPatientAllergy.setText("-");
 
-        lblPatientCondition.setText("Conditions");
+        lblPatientCondition.setText("-");
 
         txtFindPatient.setText("Find Patient");
 
@@ -260,6 +398,12 @@ private Doctor.Prescription collectPrescriptionData() {
             }
         });
 
+        jLabel2.setText("Name :");
+
+        jLabel5.setText("Allergies :");
+
+        jLabel8.setText("Conditions :");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -269,10 +413,14 @@ private Doctor.Prescription collectPrescriptionData() {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblPatientName)
-                            .addComponent(lblPatientAllergy)
-                            .addComponent(lblPatientCondition))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 81, Short.MAX_VALUE)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel2)
+                                .addComponent(lblPatientName, javax.swing.GroupLayout.DEFAULT_SIZE, 74, Short.MAX_VALUE)
+                                .addComponent(jLabel5)
+                                .addComponent(lblPatientAllergy, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblPatientCondition, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabel8))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 202, Short.MAX_VALUE)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel4)
                             .addComponent(jLabel3)
@@ -311,27 +459,31 @@ private Doctor.Prescription collectPrescriptionData() {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(cmbMedName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPatientName))
+                    .addComponent(jLabel2))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(cmbDosage, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPatientAllergy))
+                    .addComponent(lblPatientName))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblFrequency)
                     .addComponent(cmbFrequency, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPatientCondition))
+                    .addComponent(jLabel5))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(cmbInstructions, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbInstructions, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPatientAllergy))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
                     .addComponent(cmbStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(17, Short.MAX_VALUE))
+                    .addComponent(cmbEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel8))
+                .addGap(28, 28, 28)
+                .addComponent(lblPatientCondition)
+                .addContainerGap(124, Short.MAX_VALUE))
         );
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
@@ -349,43 +501,39 @@ private Doctor.Prescription collectPrescriptionData() {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(btnHome)
-                .addGap(126, 126, 126)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnMenu)
-                .addGap(44, 44, 44))
-            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(172, 172, 172)
-                        .addComponent(btnCancelPrescription)
-                        .addGap(77, 77, 77)
-                        .addComponent(btnSavePrescription)
-                        .addGap(50, 50, 50)
-                        .addComponent(btnAddPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(43, 43, 43)
+                        .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(195, 195, 195)
+                        .addComponent(jLabel1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(94, 94, 94)
+                        .addGap(163, 163, 163)
+                        .addComponent(btnCancelPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(98, 98, 98)
+                        .addComponent(btnSavePrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(96, 96, 96)
+                        .addComponent(btnAddPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(95, 95, 95)
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(56, Short.MAX_VALUE))
+                .addContainerGap(117, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnHome)
-                    .addComponent(btnMenu)
-                    .addComponent(jLabel1))
+                    .addComponent(jLabel1)
+                    .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(29, 29, 29)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCancelPrescription)
-                    .addComponent(btnSavePrescription)
-                    .addComponent(btnAddPrescription))
-                .addGap(21, 21, 21))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnSavePrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancelPrescription, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnAddPrescription, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -404,43 +552,12 @@ private Doctor.Prescription collectPrescriptionData() {
 
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
         // TODO add your handling code here:
-        new Doctor_dashboard().setVisible(true);
-        dispose();
+
     }//GEN-LAST:event_btnHomeActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-        String key = txtFindPatient.getText().trim();
-    if (key.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Type a patient name or ID.");
-        txtFindPatient.requestFocus();
-        return;
-    }
-
-    Doctor.Patient p = svc.findPatient(key);
-java.util.List<Doctor.Patient> matches =
-        (p == null) ? java.util.Collections.emptyList() : java.util.List.of(p);
-
-
-    if (matches.isEmpty()) {
-        clearPatientPanel();
-        JOptionPane.showMessageDialog(this, "No matching patient found.");
-        return;
-    }
-    Doctor.Patient selected;
-    if (matches.size() == 1) {
-        selected = matches.get(0);
-    } else {
-        selected = pickPatient(matches);   // show a small picker dialog
-        if (selected == null) {
-            // user cancelled the picker
-            return;
-        }
-    }
-
-    currentPatient = selected;
-    fillPatientPanel(currentPatient);
-
+    doSearch();
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnCancelPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelPrescriptionActionPerformed
@@ -461,18 +578,20 @@ java.util.List<Doctor.Patient> matches =
     private void btnSavePrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSavePrescriptionActionPerformed
         // TODO add your handling code here:
         if (!validateBeforeSave()) return;
-
     Doctor.Prescription rx = collectPrescriptionData();
     if (rx == null) return;
 
     try {
-        // Replace existing active prescription for this patient & same medicine (upsert)
-        svc.saveOrUpdatePrescription(rx);
-        currentRx = rx;   // remember what was saved
-        JOptionPane.showMessageDialog(this, "Prescription saved.");
+        svc.saveOrUpdatePrescription(rx); // upsert
+        currentRx = rx;
+        if (owner != null) {
+            owner.reloadForPatient(rx.patientId);
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, "Prescription saved.");
+        refreshOwner();
     } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this, "Failed to save: " + ex.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
+        javax.swing.JOptionPane.showMessageDialog(this, "Failed to save: " + ex.getMessage(),
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
     }
     }//GEN-LAST:event_btnSavePrescriptionActionPerformed
 
@@ -480,17 +599,20 @@ java.util.List<Doctor.Patient> matches =
         // TODO add your handling code here:
 
     if (!validateBeforeSave()) return;
-
     Doctor.Prescription rx = collectPrescriptionData();
     if (rx == null) return;
 
     try {
-        svc.saveOrUpdatePrescription(rx);   // always append
+        svc.saveOrUpdatePrescription(rx);   // always appends/updates via your upsert
         currentRx = rx;
-        JOptionPane.showMessageDialog(this, "Prescription added.");
+        if (owner != null) {
+            owner.reloadForPatient(rx.patientId);
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, "Prescription added.");
+        refreshOwner();
     } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this, "Failed to add: " + ex.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
+        javax.swing.JOptionPane.showMessageDialog(this, "Failed to add: " + ex.getMessage(),
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
     }
 
 
@@ -518,7 +640,11 @@ java.util.List<Doctor.Patient> matches =
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Doctor_med_prescribe().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+        Doctor_medical_records_check owner = new Doctor_medical_records_check("D000");
+        owner.setVisible(true);              // optional for testing
+        new Doctor_med_prescribe(owner).setVisible(true);
+    });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -535,10 +661,13 @@ java.util.List<Doctor.Patient> matches =
     private javax.swing.JComboBox<String> cmbMedName;
     private javax.swing.JComboBox<String> cmbStartDate;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

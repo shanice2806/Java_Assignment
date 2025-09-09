@@ -128,7 +128,7 @@ public class File_Handling_Doctor {
     return rows;
 }
 
-private static String[] defaultCols(int n) {
+    private static String[] defaultCols(int n) {
     String[] a = new String[n];
     for (int i = 0; i < n; i++) a[i] = "c" + i;
     return a;
@@ -156,7 +156,7 @@ private static String[] defaultCols(int n) {
         return itemId;
     }
     // Find a doctor row by id (doctorID/DoctorID)
-public Map<String,String> findDoctor(String doctorId) {
+    public Map<String,String> findDoctor(String doctorId) {
     List<Map<String,String>> rows = readFileAsTable("doctor", "\\|");
     for (Map<String,String> r : rows) {
         String id = r.getOrDefault("doctorID", r.getOrDefault("DoctorID", ""));
@@ -165,17 +165,17 @@ public Map<String,String> findDoctor(String doctorId) {
     return java.util.Collections.emptyMap();
 }
 
-public String getDoctorName(String doctorId) {
+    public String getDoctorName(String doctorId) {
     return findDoctor(doctorId).getOrDefault("doctorName", "");
 }
 
-public String getDoctorSpecialization(String doctorId) {
+    public String getDoctorSpecialization(String doctorId) {
     // Your column seems to be "speciality"
     return findDoctor(doctorId).getOrDefault("speciality", "");
 }
 
-public String getBaseFolder() { return baseFolder; }
-public void debugProbe(String fileName) {
+    public String getBaseFolder() { return baseFolder; }
+    public void debugProbe(String fileName) {
     try {
         Path p = Paths.get(baseFolder, fileName);
         System.out.println("[DEBUG] path=" + p.toAbsolutePath()
@@ -191,6 +191,23 @@ public void debugProbe(String fileName) {
         e.printStackTrace();
     }
 }
+// Very small heuristic: take the last comma-separated chunk of the address as the region
+    public static String guessRegion(String address) {
+    if (address == null) return "";
+    String a = address.trim();
+    if (a.isEmpty()) return "";
+
+    // Split by comma or pipe if you sometimes use '|' in your files
+    String[] parts = a.split("[,|]");
+    String last = parts[parts.length - 1].trim();
+
+    // Optional normalization
+    if (last.equalsIgnoreCase("Kuala Lumpur")) return "Kuala Lumpur";
+    if (last.equalsIgnoreCase("Selangor"))      return "Selangor";
+
+    return last;
+}
+
 }
 
 

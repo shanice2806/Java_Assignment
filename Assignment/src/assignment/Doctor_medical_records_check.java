@@ -21,6 +21,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Doctor_medical_records_check.class.getName());
     private final Doctor svc;
+    private final String doctorId;
     private Doctor.Patient currentPatient;
     private Doctor.Prescription currentRx;
     private Doctor.MedicalRecord currentRecord;
@@ -84,6 +85,12 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 }
 
     private String nz(String s){ return (s==null||s.isEmpty()) ? "-" : s; }
+    public Doctor getService(){
+        return svc;
+    }
+    private void openPrescribe(){
+        new Doctor_med_prescribe(this).setVisible(true);
+    }
 
 
 
@@ -94,6 +101,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
      * Creates new form Doctor_medical_records_check
      */
     public Doctor_medical_records_check(String doctorId) {
+        this.doctorId = doctorId;
         this.svc = new Doctor(Doctor.DEFAULT_BASE, doctorId);
         
 
@@ -147,6 +155,12 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
 
 }
+    public String getDoctorId() {
+    return svc.getDoctorId();     // your Doctor already has this
+}
+
+
+
     private void clearPatientPanel(){
         currentPatient = null;          // if you keep a selected patient
         currentRecord  = null;
@@ -170,10 +184,10 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         mAppt.addActionListener (e -> new Doctor_appointment().setVisible(true));
 
         JMenuItem mReport = new JMenuItem("Medical Report");
-        mReport.addActionListener(e -> new Doctor_generate_med_report().setVisible(true));
+        mReport.addActionListener(e -> new Doctor_generate_med_report(doctorId).setVisible(true));
 
         JMenuItem mRx = new JMenuItem("Prescribe Medicine");
-        mRx.addActionListener(e -> new Doctor_med_prescribe().setVisible(true));
+        mRx.addActionListener(e -> openPrescribe());
 
         optionsMenu.add(mDash);
         optionsMenu.add(mReport);
@@ -182,6 +196,20 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
         btnMore.addActionListener(ev -> optionsMenu.show(btnMore, 0, btnMore.getHeight()));
     }
+
+    public void reloadForPatient(String patientId) {
+    Doctor.Patient p = svc.findPatient(patientId);
+    
+    if (p==null){
+        clearPatientPanel();
+        return;
+    }
+    currentPatient = p;
+    fillPatientInfo(p);                                  // already in this class
+    fillMedicalRecord(svc.latestMedicalRecord(patientId));
+    fillPrescription(svc.latestPrescription(patientId));
+}
+
     
     
     
