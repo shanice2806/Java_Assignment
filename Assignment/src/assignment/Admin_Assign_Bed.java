@@ -82,7 +82,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         jLabel7.setText("Bed ID :");
 
         jLabel11.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
-        jLabel11.setText("Addmission ID :");
+        jLabel11.setText(" Admission ID :");
 
         jLabel19.setFont(new java.awt.Font("Times New Roman", 0, 15)); // NOI18N
         jLabel19.setText("Patient ID :");
@@ -119,19 +119,15 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
                     .addGroup(lblPD2Layout.createSequentialGroup()
                         .addGap(145, 145, 145)
                         .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(lblPD2Layout.createSequentialGroup()
-                                .addGap(35, 35, 35)
-                                .addComponent(jLabel19)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, lblPD2Layout.createSequentialGroup()
-                                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel11)
-                                    .addComponent(jLabel7))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(lblBID)
-                                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                            .addComponent(jLabel11)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel19))
+                        .addGap(12, 12, 12)
+                        .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tfPID, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblBID)
+                                .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(204, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, lblPD2Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
@@ -150,9 +146,9 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
                     .addComponent(lblBID, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7))
                 .addGap(18, 18, 18)
-                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel11)
-                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tfAID, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11))
                 .addGap(18, 18, 18)
                 .addGroup(lblPD2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel19)
@@ -200,7 +196,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
     // No empty field
     if (bedId.isEmpty() || admId.isEmpty() || patient.isEmpty()) {
         JOptionPane.showMessageDialog(this,
-            "Please fill Bed ID, Admission ID and Patient ID.");
+            "Please fill Admission ID and Patient ID.");
         return;
     }
 
