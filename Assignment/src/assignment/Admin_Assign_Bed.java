@@ -159,7 +159,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
                     .addComponent(btnAssign))
                 .addGap(85, 85, 85)
                 .addComponent(jLabel6)
-                .addGap(217, 217, 217))
+                .addContainerGap(203, Short.MAX_VALUE))
         );
 
         lblPD2Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {lblBID, tfAID, tfPID});
@@ -174,7 +174,7 @@ public class Admin_Assign_Bed extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblPD2, javax.swing.GroupLayout.DEFAULT_SIZE, 613, Short.MAX_VALUE)
+            .addComponent(lblPD2, javax.swing.GroupLayout.PREFERRED_SIZE, 598, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
