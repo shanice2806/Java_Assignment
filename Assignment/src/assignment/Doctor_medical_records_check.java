@@ -25,6 +25,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     private Doctor.Patient currentPatient;
     private Doctor.Prescription currentRx;
     private Doctor.MedicalRecord currentRecord;
+    
     private void fillPatientInfo(Doctor.Patient p) {
     // safely handle nulls
     if (p == null) {
@@ -122,9 +123,9 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
     }
      Doctor.Patient p = svc.findPatient(key);
     if (p == null) {
-    clearPatientPanel();              // your method that sets "-" etc
+    clearPatientPanel();              
     JOptionPane.showMessageDialog(this, "Patient not found.");
-    return;                           // <-- important
+    return;                          
    
 }
     Doctor.MedicalRecord latestR = svc.findRecord(p.id);
@@ -156,16 +157,16 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
 
 }
     public String getDoctorId() {
-    return svc.getDoctorId();     // your Doctor already has this
+    return svc.getDoctorId();     
 }
 
 
 
     private void clearPatientPanel(){
-        currentPatient = null;          // if you keep a selected patient
+        currentPatient = null;         
         currentRecord  = null;
         currentRx      = null;
-        fillPatientInfo(null);          // your methods should already handle null
+        fillPatientInfo(null);          
         fillMedicalRecord(null);
         fillPrescription(null);
 
@@ -197,7 +198,7 @@ public class Doctor_medical_records_check extends javax.swing.JFrame {
         btnMore.addActionListener(ev -> optionsMenu.show(btnMore, 0, btnMore.getHeight()));
     }
 
-public void reloadForPatient(String patientId) {
+    public void reloadForPatient(String patientId) {
     Doctor.Patient p = svc.findPatient(patientId);
     
     if (p==null){
@@ -205,7 +206,7 @@ public void reloadForPatient(String patientId) {
         return;
     }
     currentPatient = p;
-    fillPatientInfo(p);                                  // already in this class
+    fillPatientInfo(p);                                  
     fillMedicalRecord(svc.latestMedicalRecord(patientId));
     fillPrescription(svc.latestPrescription(patientId));
 }

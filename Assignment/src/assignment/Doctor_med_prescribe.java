@@ -26,8 +26,9 @@ public class Doctor_med_prescribe extends javax.swing.JFrame {
     private String specialization;
     private String doctorName;
     private final Doctor_medical_records_check owner;
-    
     private final java.time.format.DateTimeFormatter DMY = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    
+    
     private void fillPatientInfo(Doctor.Patient p) {
     // safely handle nulls
     if (p == null) {
@@ -59,7 +60,7 @@ public class Doctor_med_prescribe extends javax.swing.JFrame {
 
     private JPopupMenu optionsMenu;
 
-private void initOptionsPopup() {
+    private void initOptionsPopup() {
     optionsMenu = new JPopupMenu();
 
     JMenuItem mBack = new JMenuItem("Back to Medical Records");
@@ -70,20 +71,20 @@ private void initOptionsPopup() {
     optionsMenu.add(mBack);
 }
 
-    // Doctor_med_prescribe.java
-private void populateCombos() {
+    
+    private void populateCombos() {
     // Medicine: from supplies
     cmbMedName.removeAllItems();
     for (String nm : svc.listMedicineNames()) {
         cmbMedName.addItem(nm);
     }
 
-    // Dosage – sample choices (tweak as you like)
+    // Dosage
     cmbDosage.setModel(new javax.swing.DefaultComboBoxModel<>(
         new String[]{"1 tablet", "1/2 tablet", "2 tablets", "5 ml", "10 ml", "250 mg", "500 mg"}
     ));
 
-    // Frequency – common shortcuts
+    // Frequency
     cmbFrequency.setModel(new javax.swing.DefaultComboBoxModel<>(
         new String[]{"OD (once daily)", "BD (twice daily)", "TDS (3×/day)", "QID (4×/day)", "PRN (when needed)"}
     ));
@@ -146,8 +147,8 @@ private void populateCombos() {
     }
     return null;
 }
-    // Doctor_med_prescribe.java
-private boolean validateBeforeSave() {
+    
+    private boolean validateBeforeSave() {
     if (currentPatient == null) {
         javax.swing.JOptionPane.showMessageDialog(this, "Find a patient first.");
         return false;
@@ -159,39 +160,38 @@ private boolean validateBeforeSave() {
     return true;
 }
 
-private void refreshOwner() {
+    private void refreshOwner() {
     if (owner != null && currentPatient != null) {
-        // a small helper you add to the records screen (see below)
         owner.reloadForPatient(currentPatient.id);
     }
 }
-private void closeToOwner() {
+    private void closeToOwner() {
     if (owner != null) {
         if (currentPatient != null) {
-            owner.reloadForPatient(currentPatient.id);  // you already have this method
+            owner.reloadForPatient(currentPatient.id);  
         }
         owner.setVisible(true);
     }
     dispose();
 }
 
-// call closeToOwner() from your Cancel and Save handlers after writing the file
 
-private void afterSaveOrAdd() {
+
+    private void afterSaveOrAdd() {
     if (owner != null && currentPatient != null) {
         owner.reloadForPatient(currentPatient.id);
     }
 }
 
-private void openMedicalRecords() {
+    private void openMedicalRecords() {
     try {
-        // use the same Doctor instance/ID you’re already using in this window
+        // uses the same DoctorID 
         String docId = svc.getDoctorId();
         Doctor_medical_records_check f = new Doctor_medical_records_check(docId);
         f.setVisible(true);
         dispose();
     } catch (Throwable t) {
-        t.printStackTrace(); // see console
+        t.printStackTrace(); 
         javax.swing.JOptionPane.showMessageDialog(
             this, "Failed to open Medical Records:\n" + t.getMessage(),
             "Error", javax.swing.JOptionPane.ERROR_MESSAGE
@@ -205,7 +205,7 @@ private void openMedicalRecords() {
    // Load the latest prescription for a patient and fill the form
     private void fillFromPrescription(Doctor.Prescription rx) {
     if (rx == null) {
-        // clear combos if nothing to show
+        
         setCombo(cmbMedName, null);
         setCombo(cmbDosage, null);
         setCombo(cmbFrequency, null);
@@ -213,8 +213,7 @@ private void openMedicalRecords() {
         setCombo(cmbStartDate, null);
         return;
     }
-    // Your collectPrescriptionData() reads strings out of these combos,
-    // so we simply select by the same strings here:
+    
     setCombo(cmbMedName,     rx.medicineName);
     setCombo(cmbDosage,      rx.dosage);
     setCombo(cmbFrequency,   rx.frequency);
@@ -235,10 +234,9 @@ private void openMedicalRecords() {
     // Try exact id/name first
     Doctor.Patient p = svc.findPatient(key);
 
-    // If not found, fall back to the small picker using your existing helper
+    // If not found, fall back to the small picker using helper
     if (p == null) {
-        java.util.List<Doctor.Patient> all = new java.util.ArrayList<>(svc.listPatients()); // add this method if you don't have it; see note below
-        // crude filter by contains to make the picker useful
+        java.util.List<Doctor.Patient> all = new java.util.ArrayList<>(svc.listPatients());
         all.removeIf(pp -> {
             String nm = pp.name == null ? "" : pp.name;
             return !(pp.id.equalsIgnoreCase(key) || nm.toLowerCase().contains(key.toLowerCase()));
@@ -249,7 +247,7 @@ private void openMedicalRecords() {
             return;
         }
         p = pickPatient(all);
-        if (p == null) { // user cancelled picker
+        if (p == null) { 
             return;
         }
     }
@@ -257,20 +255,20 @@ private void openMedicalRecords() {
     currentPatient = p;
     fillPatientPanel(p);
 
-    // preload latest prescription for this patient (if any)
+    // preload latest prescription for this patient 
     currentRx = svc.latestPrescription(p.id);
     fillFromPrescription(currentRx);
 }
 
 
     // --- Helper: collect all prescription details from form ---
-private Doctor.Prescription collectPrescriptionData() {
+    private Doctor.Prescription collectPrescriptionData() {
     if (currentPatient == null) return null;
 
     Doctor.Prescription rx = new Doctor.Prescription();
 
     rx.patientId    = currentPatient.id;
-    rx.doctorId     = svc.getDoctorId();   // adjust if your Doctor class stores differently
+    rx.doctorId     = svc.getDoctorId();   
     String medName = String.valueOf(cmbMedName.getSelectedItem());
     rx.medicineName     = medName;
     rx.dosage       = String.valueOf(cmbDosage.getSelectedItem());
@@ -278,13 +276,13 @@ private Doctor.Prescription collectPrescriptionData() {
     rx.instructions = String.valueOf(cmbInstructions.getSelectedItem());
     rx.startDate    = String.valueOf(cmbStartDate.getSelectedItem());
 
-    // optional extra combo for end date
+    
     if (cmbStartDate != null) {
         rx.endDate = String.valueOf(cmbStartDate.getSelectedItem());
     }
 
     rx.preDate        = java.time.LocalDate.now().toString();
-    rx.quantity       = "1";          // default if not filled
+    rx.quantity       = "1";          
     rx.dispenseStatus = "PENDING";
     rx.therapyStatus  = "ACTIVE";
 

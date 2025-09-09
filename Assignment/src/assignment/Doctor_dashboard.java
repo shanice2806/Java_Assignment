@@ -50,8 +50,8 @@ public Doctor_dashboard() {
         null, "Enter your Doctor ID:", "Doctor Login", JOptionPane.QUESTION_MESSAGE);
 
     if (id == null || id.isBlank()) {
-        // user cancelled or empty – keep app stable
-        id = "D000"; // fallback (or show message & return if you prefer)
+
+        id = "D000"; // fallback 
     }
     id = id.trim();
     Doctor.clearSessionOnStartup();
@@ -61,7 +61,7 @@ public Doctor_dashboard() {
     String name = pick(row, "name", "Name");
     String spec = pick(row, "specialization", "Specialization", "Spec");
 
-    // 3) Set service + fields, then build UI like your real ctor
+    // 3) Set service + fields
     Doctor.Profile p = Doctor.getDoctorProfile(id);
     this.svc = new Doctor(Doctor.DEFAULT_BASE, id);
     this.doctorId = p.id;
@@ -126,7 +126,7 @@ public Doctor_dashboard() {
 }
 
     // Try multiple key spellings safely
-private static String pick(Map<String,String> row, String... keys) {
+    private static String pick(Map<String,String> row, String... keys) {
     for (String k : keys) {
         String v = row.get(k);
         if (v != null && !v.isBlank()) return v.trim();
@@ -134,15 +134,15 @@ private static String pick(Map<String,String> row, String... keys) {
     return "";
 }
 
-// Load a table by filename (same DELIM you already use)
-private List<Map<String,String>> readTable(String file) {
+// Load a table by filename 
+    private List<Map<String,String>> readTable(String file) {
     try { return fhd.readFileAsTable(file, DELIM); }
     catch (Exception e) { return java.util.Collections.emptyList(); }
 }
 
 // Find a user row by doctor id with tolerant keys
-private Map<String,String> findUserByDoctorId(String id) {
-    // try common locations/names – keep the one you actually have
+    private Map<String,String> findUserByDoctorId(String id) {
+    // try common locations/names
     for (String fname : List.of("user", "users", "doctor")) {
         List<Map<String,String>> rows = readTable(fname);
         if (rows.isEmpty()) continue;
@@ -157,7 +157,7 @@ private Map<String,String> findUserByDoctorId(String id) {
 
     /* =============== LEFT CARD =============== */
     // Show (doctorId, doctorName, specialization) on the header label
-private void refreshDoctorHeader() {
+    private void refreshDoctorHeader() {
     String id   = (doctorId == null || doctorId.isBlank()) ? "-" : doctorId.trim();
     String name = (doctorName == null || doctorName.isBlank()) ? "-" : doctorName.trim();
     String spec = (specialization == null || specialization.isBlank()) ? "-" : specialization.trim();
@@ -168,7 +168,7 @@ private void refreshDoctorHeader() {
 }
 
     // Put this next to your other methods in Doctor_dashboard.java
-private void loadNextAppointment() {
+    private void loadNextAppointment() {
     List<String> lines = fhd.readFile("appointments");
 
     DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -233,7 +233,7 @@ private void loadNextAppointment() {
     /* =============== MIDDLE CARD =============== */
     // Middle card: show how many appointments are pending for this doctor
 // ===== Middle card: Pending approvals count/list =====
-private void loadPendingApprovals() {
+    private void loadPendingApprovals() {
     // appointments.txt (no header):
     // ApptID|PatientID|ScheduleID|DoctorName|AppointmentDate|Time|Status|ReasonForVisit[|CreatedAt]
     List<String> apptLines = fhd.readFile("appointments");
@@ -310,14 +310,15 @@ private void loadPendingApprovals() {
 }
 
 // small helpers
-private static String safe(String[] a, int i) { return (a != null && i >= 0 && i < a.length) ? a[i].trim() : ""; }
+    private static String safe(String[] a, int i) { 
+        return (a != null && i >= 0 && i < a.length) ? a[i].trim() : ""; }
 
 
 
 
     /* =============== RIGHT CARD =============== */
     // Stock card: list meds with reorderLevel < threshold (from supplies.txt)
-private void loadLowReorderSupplies(int threshold) {
+    private void loadLowReorderSupplies(int threshold) {
     List<String> result = new ArrayList<>();
 
     for (String raw : fhd.readFile("supplies")) {
@@ -348,7 +349,7 @@ private void loadLowReorderSupplies(int threshold) {
     }
 }
 
-private static int safeInt(String s, int def) {
+    private static int safeInt(String s, int def) {
     try { return Integer.parseInt(s.trim()); } catch (Exception e) { return def; }
 }
 
@@ -697,8 +698,8 @@ private static int safeInt(String s, int def) {
     private void btnAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAppointmentsActionPerformed
         // TODO add your handling code here:
         // from Dashboard "Appointments" button:
-new Doctor_appointment(this.doctorId).setVisible(true);
-dispose();
+        new Doctor_appointment(this.doctorId).setVisible(true);
+        dispose();
 
     }//GEN-LAST:event_btnAppointmentsActionPerformed
 

@@ -1,5 +1,5 @@
 U001|Alice Tan|alice123|ADMIN
-U002|Mike Ong|mike456|ADMIN
+U002|Mike Ong|mike123|ADMIN
 U003|John Smith|john123|DOCTOR
 U004|Sarah Lee|sarah456|DOCTOR
 U005|Jackson Wang|jackson789|DOCTOR
@@ -18,4 +18,4 @@ U017|Nicky Lee|nicky222|NURSE
 U018|Michelle Low|mic222|NURSE
 U020|Louis|33213|PATIENT
 U021|Marcus|marcus123|PATIENT
-U023|jack|jack123|PATIENT
+U025|Calvin Tan|12345|ADMIN

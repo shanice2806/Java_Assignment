@@ -50,7 +50,7 @@ public class Doctor_generate_med_report extends javax.swing.JFrame {
     fillCombo(cmbGender,  java.util.Arrays.asList("All", "M", "F"));
     fillCombo(cmbRegion,  new java.util.ArrayList<>(svc.distinctRegions()));
 
-java.awt.event.ItemListener l =
+    java.awt.event.ItemListener l =
             e -> { if (e.getStateChange() == java.awt.event.ItemEvent.SELECTED) refreshReport(); };
     cmbCondition.addItemListener(l);
     cmbGender.addItemListener(l);
@@ -60,13 +60,13 @@ java.awt.event.ItemListener l =
 }
 
 // tiny helpers
-private void fillCombo(javax.swing.JComboBox<String> combo, java.util.List<String> items) {
+    private void fillCombo(javax.swing.JComboBox<String> combo, java.util.List<String> items) {
     combo.removeAllItems();
     combo.addItem("All");
     for (String s : items) combo.addItem(s); // sorted unique
 }
 
-private String sel(javax.swing.JComboBox<String> cb) {
+    private String sel(javax.swing.JComboBox<String> cb) {
     Object o = cb.getSelectedItem();
     return (o == null) ? "All" : o.toString();
 
@@ -96,8 +96,8 @@ private String sel(javax.swing.JComboBox<String> cb) {
     cmbGender.addActionListener(al);
     cmbRegion.addActionListener(al);
 }
-    // in Doctor_generate_med_report.java
-private String getGender(String pid) {
+
+    private String getGender(String pid) {
     return svc.patientGender(pid);   // delegate to the service
 }
 
@@ -119,18 +119,18 @@ private String getGender(String pid) {
 
     /* ==== helpers that feed the combos / report ==== */
 
-// Replace your old file-reading version of this method
-public java.util.List<String> distinctDiseases() {
+
+    public java.util.List<String> distinctDiseases() {
     return new java.util.ArrayList<>(svc.distinctDiseases());
 }
 
-public java.util.List<String> distinctRegions() {
+    public java.util.List<String> distinctRegions() {
     return new java.util.ArrayList<>(svc.distinctRegions());
 }
 
 
 // New: use the service to resolve a patient's region from id
-private String patientRegion(String pid) {
+    private String patientRegion(String pid) {
     return svc.patientRegion(pid);
 }
 

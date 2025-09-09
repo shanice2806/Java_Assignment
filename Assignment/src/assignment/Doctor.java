@@ -32,17 +32,7 @@ public class Doctor {
     private static final java.util.logging.Logger logger =
         java.util.logging.Logger.getLogger(Doctor.class.getName());
     
-
-
     
-
-
-
-    
-
-
-
-
     
     public static class Appointment {
         public  String id, patientId, doctorId, status, reason;
@@ -135,7 +125,7 @@ public class Doctor {
         store.debugProbe(Doctor.FN_PATIENT);
         System.out.println("[DEBUG] reading patients...");
         System.out.println("[DEBUG] loaded patients: " + patient.size());
-        System.out.println("[DEBUG] patient ids: " + patient.keySet());        // should print ".../src/assignment/Data/supplies exists? true"
+        System.out.println("[DEBUG] patient ids: " + patient.keySet());
         debugDumpFirstLines();
         loadAll();
     }
@@ -156,12 +146,12 @@ public class Doctor {
     }
     return "";
 }
-// --- Doctor-specific helpers (safe: won't affect other files) ---
-private static String docTok(String[] a, int i) {
+
+    private static String docTok(String[] a, int i) {
     return (a != null && i >= 0 && i < a.length) ? a[i].trim() : "";
 }
 
-private static boolean docIsHeaderLike(String line, String... mustContainLower) {
+    private static boolean docIsHeaderLike(String line, String... mustContainLower) {
     if (line == null) return false;
     String s = line.toLowerCase(java.util.Locale.ROOT);
     for (String k : mustContainLower) if (!s.contains(k)) return false;
@@ -175,7 +165,7 @@ private static boolean docIsHeaderLike(String line, String... mustContainLower) 
     if (!doctorById.isEmpty()) return;
     File_Handling_Doctor fhd = new File_Handling_Doctor(Doctor.DEFAULT_BASE);
 
-    // ===== A) Try header-aware (doctor.txt) =====
+    // ===== A) Try header-aware doctor file =====
     try {
         for (java.util.Map<String,String> r : fhd.readFileAsTable(FN_DOCTOR, DELIM)) {
             String did   = val(r, "doctorID", "id", "ID");
@@ -188,7 +178,7 @@ private static boolean docIsHeaderLike(String line, String... mustContainLower) 
         if (!doctorById.isEmpty()) return;
     } catch (Exception ignore) {}
 
-    // ===== B) Try header-aware users table (user.txt) =====
+    // ===== B) Try header-aware users file =====
     try {
         java.util.List<String> lines = fhd.readFile(FN_DOCTOR);
         for (String line : lines) {
@@ -199,7 +189,6 @@ private static boolean docIsHeaderLike(String line, String... mustContainLower) 
 
             String[] a  = t.split("\\|", -1);
             String did  = docTok(a, 0);         // doctorID   (e.g., D001)
-            /*String uid = docTok(a, 1);*/       // userID     (e.g., U003) — not used here
             String name = docTok(a, 2);         // doctorName (e.g., John Smith)
             String spec = docTok(a, 3);         // speciality (e.g., Pulmonology)
 
@@ -209,9 +198,6 @@ private static boolean docIsHeaderLike(String line, String... mustContainLower) 
         if (!doctorById.isEmpty()) return;
     } catch (Exception ignore) {}
 
-    // (Optional) If doctor.txt is missing completely, you could infer doctors
-    // from user.txt by role=DOCTOR, but you will NOT have a doctorID (D001).
-    // We skip that to avoid wrong mappings.
 }
 
 // small utilities used above
@@ -269,7 +255,7 @@ public static Profile getDoctorProfile(String doctorId) {
     }
     if (!patient.isEmpty()) return; // parsed with header
 
-    // ---- No-header fallback (fixed positions) ----
+    // ---- No-header fallback  ----
     java.util.List<String> lines = store.readFile(FN_PATIENT);
     for (String line : lines) {
         if (isHeaderLine(line, "patientid","fullname","gender")) continue;
@@ -289,7 +275,7 @@ public static Profile getDoctorProfile(String doctorId) {
 
     private void loadAppointments() {
     appt.clear();// get the display name for this doctor id (used when file has DoctorName instead of DoctorID)
-    Doctor.Profile prof = getDoctorProfile(doctorId);   // or Doctor.getDoctorProfile(...) if static
+    Doctor.Profile prof = getDoctorProfile(doctorId);   
     String myName = (prof != null ? prof.name : "");
 
 
@@ -308,7 +294,7 @@ public static Profile getDoctorProfile(String doctorId) {
 // keep rows for this doctor by ID OR by name (file may have only DoctorName)
     if (!allDoctors()) {
     boolean byId   = eq(did,   doctorId);
-    boolean byName = eq(dname, myName);   // doctorName is your instance field
+    boolean byName = eq(dname, myName);   
     if (!(byId || byName)) continue;
 }
 
@@ -342,7 +328,6 @@ public static Profile getDoctorProfile(String doctorId) {
         return;
     }
 
-    // ===== Fixed-position fallback (no header) =====
     // ---------- No-header fallback (fixed positions) ----------
 java.util.List<String> lines = store.readFile(FN_APPOINTMENT);
 for (String line : lines) {
@@ -351,22 +336,22 @@ for (String line : lines) {
 
     String[] a = line.split("\\|", -1);
 
-    String apptId = tok(a, 0);
-    String pid    = tok(a, 1);
-    String did    = tok(a, 2);   // S001 (staff/doctor id in your file)
+    String apptId = tok(a, 0);   // A001 (app0intment id in file)
+    String pid    = tok(a, 1);   // P001 (patient id in file)
+    String did    = tok(a, 2);   // S001/D001 (staff/doctor id in file)
     String dname  = tok(a, 3);   // "John Smith"
     String date   = tok(a, 4);   // YYYY-MM-DD
-    String time   = tok(a, 5);   // HH:mm (may be blank)
-    String status = tok(a, 6);
+    String time   = tok(a, 5);   // HH:mm 
+    String status = tok(a, 6);   // Confirmed/Cancelled/Complete
     String reason = tok(a, 7);
     status = sessionApptStatus.getOrDefault(apptId, status);
-    status = sessionStatus(apptId, status);    // <- overlay session value
+    status = sessionStatus(apptId, status);  
 
 
     // keep only this doctor's rows (by id OR by display name)
     if (!allDoctors()) {
         boolean byId    = eq(did, doctorId);
-        boolean byName  = eq(dname, myName);     // myName you computed above
+        boolean byName  = eq(dname, myName);    
         if (!byId && !byName) continue;
     }
 
@@ -427,8 +412,6 @@ appt.sort(java.util.Comparator.comparing(a -> a.dateTime,
     DateTimeFormatter df = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     for (java.util.Map<String,String> r : rows) {
         String did = val(r, "doctorID", "DoctorID");
-        //if (!doctorId.equalsIgnoreCase(did)) continue;    // keep only this doctor’s
-
         LocalDate d = parseDate(val(r, "date", "Date"), df);
         record.add(new MedicalRecord(
                 val(r, "recordID","RecordID"),
@@ -486,8 +469,6 @@ appt.sort(java.util.Comparator.comparing(a -> a.dateTime,
 
     for (java.util.Map<String,String> r : rows) {
         String did = val(r,"doctorID","DoctorID");
-        //if (!doctorId.equalsIgnoreCase(did)) continue;
-
         Prescription rx = new Prescription();
         rx.preId          = val(r,"preID","PreID");
         rx.itemId         = val(r,"itemID","ItemID");
@@ -529,7 +510,7 @@ appt.sort(java.util.Comparator.comparing(a -> a.dateTime,
     key = key.trim();
     if (key.isEmpty()) return null;
 
-    // Fast path: if you store patients by id in the map, use it.
+    // Fast path: search by id
     Patient byId = patient.get(key);
     if (byId != null) return byId;
 
@@ -633,7 +614,6 @@ public Prescription findPrescription( String patientId) {
     /* ---------- Writing prescriptions ---------- */
 
     public void saveOrUpdatePrescription(Prescription rx) {
-        // upsert by (patientId, itemId)
         for (int i=0; i<prescription.size(); i++) {
             Prescription p = prescription.get(i);
             if (eq(p.patientId, rx.patientId) && eq(p.itemId, rx.itemId)) {
@@ -754,7 +734,6 @@ private static String normalizeStatus(String s) {
 public java.util.List<Appointment> listAppointments(
         java.time.LocalDate from, java.time.LocalDate to) {
     if (appt.isEmpty()) loadAppointments();
-
     return appt.stream()
         .filter(a -> a != null && a.dateTime != null)
         .filter(a -> from == null || !a.dateTime.toLocalDate().isBefore(from))
@@ -776,12 +755,11 @@ public java.util.List<java.time.LocalDate> listAppointmentDates() {
 }
 
 
-// inside Doctor.java
 public String getPatientName(String patientId) {
     if (patientId == null || patientId.isBlank()) return "-";
-    return store.getPatientName(patientId);   // 'store' is your File_Handling_Doctor
+    return store.getPatientName(patientId);
 }
-// In Doctor.java
+
 public java.util.List<java.time.LocalDate> distinctAppointmentDates() {
     if (appt.isEmpty()) loadAppointments();
     return appt.stream()
@@ -811,7 +789,7 @@ public void applySessionOverlayToMemory(String apptId) {
 }
     public static synchronized void clearSessionOnStartup() {
     if (sessionCleared) return;
-    sessionApptStatus.clear();   // your existing map
+    sessionApptStatus.clear(); 
     sessionCleared = true;
 }
 
@@ -867,12 +845,12 @@ public Prescription findLatestPrescriptionForPatient(String patientId) {
         .max(Comparator.comparing(rx -> parseDateSafe(rx.preDate)))
         .orElse(null);
 }
-// in Doctor.java
+
 public java.util.List<Patient> listPatients() {
     // Patient is the nested class Doctor.Patient
     return new java.util.ArrayList<>(patient.values());
 }
-// Doctor.java
+
 public java.util.List<String> listMedicineNames() {
     return itemNameById.values().stream()
             .sorted(String.CASE_INSENSITIVE_ORDER)
@@ -883,7 +861,7 @@ public String findItemIdByName(String name) {
     for (var e : itemNameById.entrySet()) {
         if (e.getValue().equalsIgnoreCase(name)) return e.getKey();
     }
-    return ""; // not found
+    return ""; 
 }
 private java.time.LocalDateTime parseApptDateTime(java.util.Map<String,String> r) {
     String dt = val(r, "dateTime", "datetime", "appointmentDateTime");
@@ -905,12 +883,11 @@ private java.time.LocalDateTime parseApptDateTime(java.util.Map<String,String> r
 public static final class ReportRow{
     public String patientId, name, gender, region, diagnosis, date;
 }
-// Doctor.java (or File_Handling_Doctor.java — pick ONE place)
+
 private static String guessRegion(String address) {
     if (address == null) return "";
     String s = address.trim();
     if (s.isEmpty()) return "";
-    // take the part after the last comma (or | if you want to support both)
     int idx = Math.max(s.lastIndexOf(','), s.lastIndexOf('|'));
     return (idx >= 0 && idx + 1 < s.length())
             ? s.substring(idx + 1).trim()
@@ -922,7 +899,7 @@ public java.util.List<ReportRow> buildReportRows() {
     if (patient.isEmpty()) loadPatients();
 
     java.util.List<ReportRow> out = new java.util.ArrayList<>();
-    for (var mr : record) { // mr: your MedicalRecord model
+    for (var mr : record) { 
         ReportRow r = new ReportRow();
         r.patientId = mr.patientId;
         var p = patient.get(mr.patientId);
@@ -931,7 +908,7 @@ public java.util.List<ReportRow> buildReportRows() {
         r.gender = (p == null ? "" : (p.gender == null ? "" : p.gender));
         r.region = patientRegion(mr.patientId); 
         r.diagnosis = (mr.diagnosis == null ? "" : mr.diagnosis);
-        r.date = (mr.date == null ? "" : mr.date.toString()); // adapt if your model holds a String already
+        r.date = (mr.date == null ? "" : mr.date.toString());
 
         out.add(r);
     }
@@ -984,7 +961,7 @@ public java.util.List<ReportRow> filterReport(String disease, String gender, Str
     }
     return out;
 }
-// Normalize a free-form address/region, keep last comma part if present
+// Normalize a free-form address/region
 private static String normalizeRegion(String s) {
     if (s == null) return "";
     s = s.trim();
@@ -993,7 +970,7 @@ private static String normalizeRegion(String s) {
     return s;
 }
 
-/** Return a patient's region/state/city from the patients file, regardless of column name. */
+/** Return a patient's region/state/city from the patients file */
 public String patientRegion(String patientId) {
     try {
         // Read as table so we can fetch by header names the file actually has
@@ -1018,17 +995,17 @@ private ReportRow makeRow(MedicalRecord mr) {
     r.patientId = mr.patientId;
     r.name      = getPatientName(mr.patientId);
     r.gender = patientGender(r.patientId);
-    var p       = findPatientRow(mr.patientId);     // your helper that reads patient row
-    String addr = val(p, "Address", "address");     // use your actual field/key
+    var p       = findPatientRow(mr.patientId);    
+    String addr = val(p, "Address", "address");     
     r.region    = guessRegion(addr);
     r.diagnosis = mr.diagnosis;
     r.date      = (mr.date == null) ? "" : mr.date.toString();
     return r;
 }
-// in Doctor.java
+
 public String patientGender(String pid) {
-    var p = patient.get(pid);     // your existing Map<String, Patient> patient
-    return (p == null) ? "" : p.gender;   // use the actual field name in Patient
+    var p = patient.get(pid);    
+    return (p == null) ? "" : p.gender;  
 }
 
 
@@ -1040,7 +1017,7 @@ private static String guessRegionFromAddress(String address) {
     String[] parts = a.split("[,|]");
     return parts[parts.length - 1].trim();
 }
-// keep your match(...) helper as-is
+
 private boolean match(String filter, String value) {
     if (filter == null || filter.equalsIgnoreCase("All")) return true;
     return value != null && value.equalsIgnoreCase(filter);
