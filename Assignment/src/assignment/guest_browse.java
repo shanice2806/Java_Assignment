@@ -240,9 +240,7 @@ public class guest_browse extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel10)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel13)))
+                    .addComponent(jLabel13))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -344,8 +342,8 @@ public class guest_browse extends javax.swing.JFrame {
         if (choice == null || choice.startsWith("--")) return; // ignore placeholders
 
         String msg = switch (currentLang) {
-            case EN  -> "Open \"" + choice + "\" ?";
-            case MLY -> "Buka \"" + choice + "\" ?";
+            case EN  -> "Searching for  \"" + choice + "\" ?";
+            case MLY -> "cari  \"" + choice + "\" ?";
         };
         String ttl = switch (currentLang) {
             case EN  -> "Confirm";
